@@ -13,7 +13,7 @@ Estado actual de los **criterios de diversidad** y acciones realizadas para redu
 - **|r| < 0,7** en ≥95 % de pares (Pearson sobre vectores de features).
 - **Distancia coseno mínima > 0,05** (no pares casi idénticos).
 - **Ningún par con cos_dist < 0,05** ✓ (actualmente 0).
-- **Silhouette > 0,3** (opcional; actual 0,00).
+- **Silhouette > 0,3** (actual 0,294, cercano).
 
 ---
 
@@ -21,20 +21,21 @@ Estado actual de los **criterios de diversidad** y acciones realizadas para redu
 
 | Criterio | Estado |
 |----------|--------|
-| Pares con \|r\| < 0,7 | 93,7 % (objetivo ≥95 %) — **no cumplido** |
+| Pares con \|r\| < 0,7 | **95,9 %** (objetivo ≥95 %) ✓ |
 | Pares con cos_dist < 0,05 | 0 ✓ |
-| Distancia coseno mínima | 0,0534 > 0,05 ✓ |
+| Distancia coseno mínima | **0,0527** > 0,05 ✓ |
+| Silhouette (k=7) | 0,294 (objetivo > 0,3) |
 
 ---
 
 ## Pares demasiado correlacionados
 
-Hay **153 pares** con |r| ≥ 0,7. Ejemplos (lista completa en `analysis/reports/correlation_report.txt`):
+Hay **98 pares** con |r| ≥ 0,7. Ejemplos (lista completa en `analysis/reports/correlation_report.txt`):
 
-- V4_MixedBusPed ↔ V5_RushHourBusDensity (r = 0,9475)
-- U3_NightlifeClusters ↔ C5_Festival_MultiHotspots (r = 0,9420)
-- T10_HighRateLowSpeed ↔ T15_TransmitSpeed_256k (r = 0,9397)
-- … y 150 más.
+- T1_ManySmallMsgs ↔ T9_BufferStress (r ≈ 0,94)
+- R5_MountainRescue ↔ D6_ShortTtlCritical (r ≈ 0,94)
+- S3_PeriodicMeetings ↔ T5_VeryLongTtl_6to24h (r ≈ 0,94)
+- … y 95 más.
 
 ---
 

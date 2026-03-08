@@ -4,7 +4,7 @@
 
 ---
 
-Summary of the main results and links to more detailed pages. All numbers refer to **corpus_v1** with **70 scenarios** and **33 features**.
+Summary of the main results and links to more detailed pages. All numbers refer to **corpus_v1** with **70 scenarios** and **46 features**.
 
 ---
 
@@ -13,7 +13,7 @@ Summary of the main results and links to more detailed pages. All numbers refer 
 | Item | Value |
 |------|--------|
 | Scenarios (n) | 70 |
-| Features (d) | 33 |
+| Features (d) | 46 |
 | Normalisation | Z-score per feature |
 
 ---
@@ -22,13 +22,13 @@ Summary of the main results and links to more detailed pages. All numbers refer 
 
 | Metric | Value |
 |--------|--------|
-| **max \|r\|** | 0.9475 |
-| **mean \|r\|** | 0.2842 |
+| **max \|r\|** | **0.938** |
+| **mean \|r\|** | 0.2666 |
 | **Total pairs** | 2415 |
-| **Pairs with \|r\| ≥ 0.7** | 153 (6.3%) |
-| **Pairs with \|r\| < 0.7** | 93.7% |
+| **Pairs with \|r\| ≥ 0.7** | **98 (4.1%)** |
+| **Pairs with \|r\| < 0.7** | **95.9%** ✓ |
 | **Target** | ≥95% with \|r\| < 0.7 |
-| **Criterion met?** | No (93.7% < 95%) |
+| **Criterion met?** | Yes ✓ |
 
 ---
 
@@ -36,9 +36,9 @@ Summary of the main results and links to more detailed pages. All numbers refer 
 
 | Metric | Value |
 |--------|--------|
-| max \|r\| | 0.9980 |
-| mean \|r\| | 0.3920 |
-| Pairs with \|r\| ≥ 0.7 | 275 |
+| max \|r\| | 0.9991 |
+| mean \|r\| | 0.3720 |
+| Pairs with \|r\| ≥ 0.7 | 266 |
 
 ---
 
@@ -46,10 +46,11 @@ Summary of the main results and links to more detailed pages. All numbers refer 
 
 | Metric | Value |
 |--------|--------|
-| **Cosine distance** | min = 0.0534, mean = 0.3003 |
-| **Euclidean distance** | min = 0.8761, mean = 6.8000 |
-| **Pairs with cos_dist < 0.05** | 0 (target: 0) |
+| **Cosine distance** | min = **0.0527**, mean = 1.006 |
+| **Euclidean distance** | min = 0.5765, mean = 7.32 |
+| **Pairs with cos_dist < 0.05** | 0 (target: 0) ✓ |
 | **Min cosine target** | > 0.05 ✓ |
+| **Silhouette (k=7)** | 0.294 (target > 0.3) |
 
 ---
 
@@ -65,9 +66,9 @@ Summary of the main results and links to more detailed pages. All numbers refer 
 
 ## Multiple comparisons
 
-- **FDR (Benjamini–Hochberg, α=0.05):** 609 rejections; 153 pairs with \|r\| ≥ 0.7 and significant.
-- **Bonferroni (α/2415):** 181 rejections; 153 pairs with \|r\| ≥ 0.7 and significant.
-- **Goal:** No pair with high \|r\| and significant after correction — **not met** (153 such pairs).
+- **FDR (Benjamini–Hochberg, α=0.05):** 688 rejections; 98 pairs with \|r\| ≥ 0.7 and significant.
+- **Bonferroni (α/2415):** 224 rejections; 98 pairs with \|r\| ≥ 0.7 and significant.
+- **Goal:** No pair with high \|r\| and significant after correction — **not met** (98 such pairs).
 
 ---
 
@@ -75,11 +76,11 @@ Summary of the main results and links to more detailed pages. All numbers refer 
 
 *(From correlation_report.txt; max 5 shown.)*
 
-1. V4_MixedBusPed ↔ V5_RushHourBusDensity — r = 0.9475  
-2. U3_NightlifeClusters ↔ C5_Festival_MultiHotspots — r = 0.9420  
-3. T10_HighRateLowSpeed ↔ T15_TransmitSpeed_256k — r = 0.9397  
-4. U2_RetailHeavy ↔ V6_CarOwnership_0 — r = 0.9392  
-5. S3_PeriodicMeetings ↔ T5_VeryLongTtl — r = 0.9354  
+1. T1_ManySmallMsgs ↔ T9_BufferStress — r ≈ 0.94  
+2. R5_MountainRescue ↔ D6_ShortTtlCritical — r ≈ 0.94  
+3. S3_PeriodicMeetings ↔ T5_VeryLongTtl — r ≈ 0.94  
+4. U6_DenseDowntown ↔ U7_MicroMobility — r ≈ 0.93  
+5. T10_HighRateLowSpeed ↔ T15_TransmitSpeed_256k — r ≈ 0.93  
 
 Full list and diversification status: see `analysis/reports/correlation_report.txt` and [Diversity status](Diversity-status).
 

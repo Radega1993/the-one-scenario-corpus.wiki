@@ -4,7 +4,7 @@
 
 ---
 
-Resumen de los resultados principales y enlaces a páginas más detalladas. Todos los números corresponden a **corpus_v1** con **70 escenarios** y **33 features**.
+Resumen de los resultados principales y enlaces a páginas más detalladas. Todos los números corresponden a **corpus_v1** con **70 escenarios** y **46 features**.
 
 ---
 
@@ -13,7 +13,7 @@ Resumen de los resultados principales y enlaces a páginas más detalladas. Todo
 | Concepto | Valor |
 |----------|--------|
 | Escenarios (n) | 70 |
-| Features (d) | 33 |
+| Features (d) | 46 |
 | Normalización | Z-score por feature |
 
 ---
@@ -22,13 +22,13 @@ Resumen de los resultados principales y enlaces a páginas más detalladas. Todo
 
 | Métrica | Valor |
 |--------|--------|
-| **max \|r\|** | 0,9475 |
-| **media \|r\|** | 0,2842 |
+| **max \|r\|** | **0,938** |
+| **media \|r\|** | 0,2666 |
 | **Total pares** | 2415 |
-| **Pares con \|r\| ≥ 0,7** | 153 (6,3 %) |
-| **Pares con \|r\| < 0,7** | 93,7 % |
+| **Pares con \|r\| ≥ 0,7** | **98 (4,1 %)** |
+| **Pares con \|r\| < 0,7** | **95,9 %** ✓ |
 | **Objetivo** | ≥95 % con \|r\| < 0,7 |
-| **¿Criterio cumplido?** | No (93,7 % < 95 %) |
+| **¿Criterio cumplido?** | Sí ✓ |
 
 ---
 
@@ -46,10 +46,11 @@ Resumen de los resultados principales y enlaces a páginas más detalladas. Todo
 
 | Métrica | Valor |
 |--------|--------|
-| **Distancia coseno** | mín = 0,0534, media = 0,3003 |
-| **Distancia euclídea** | mín = 0,8761, media = 6,8000 |
-| **Pares con cos_dist < 0,05** | 0 (objetivo: 0) |
+| **Distancia coseno** | mín = **0,0527**, media = 1,006 |
+| **Distancia euclídea** | mín = 0,5765, media = 7,32 |
+| **Pares con cos_dist < 0,05** | 0 (objetivo: 0) ✓ |
 | **Objetivo mín. coseno** | > 0,05 ✓ |
+| **Silhouette (k=7)** | 0,294 (objetivo > 0,3) |
 
 ---
 

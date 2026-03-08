@@ -13,7 +13,7 @@ Current status of **diversity criteria** and actions taken to reduce correlation
 - **|r| < 0.7** for ≥95% of pairs (Pearson on feature vectors).
 - **Minimum cosine distance > 0.05** (no almost-identical pairs).
 - **No pair with cos_dist < 0.05** ✓ (currently 0).
-- **Silhouette > 0.3** (optional; current 0.00).
+- **Silhouette > 0.3** (current 0.294, close).
 
 ---
 
@@ -21,20 +21,21 @@ Current status of **diversity criteria** and actions taken to reduce correlation
 
 | Criterion | Status |
 |-----------|--------|
-| Pairs with \|r\| < 0.7 | 93.7% (target ≥95%) — **not met** |
+| Pairs with \|r\| < 0.7 | **95.9%** (target ≥95%) ✓ |
 | Pairs with cos_dist < 0.05 | 0 ✓ |
-| Min cosine distance | 0.0534 > 0.05 ✓ |
+| Min cosine distance | **0.0527** > 0.05 ✓ |
+| Silhouette (k=7) | 0.294 (target > 0.3) |
 
 ---
 
 ## Pairs that are too correlated
 
-There are **153 pairs** with |r| ≥ 0.7. Examples (see full list in `analysis/reports/correlation_report.txt`):
+There are **98 pairs** with |r| ≥ 0.7 (target &lt;3%). Examples (see full list in `analysis/reports/correlation_report.txt`):
 
-- V4_MixedBusPed ↔ V5_RushHourBusDensity (r = 0.9475)
-- U3_NightlifeClusters ↔ C5_Festival_MultiHotspots (r = 0.9420)
-- T10_HighRateLowSpeed ↔ T15_TransmitSpeed_256k (r = 0.9397)
-- … and 150 more.
+- T1_ManySmallMsgs ↔ T9_BufferStress (r ≈ 0.94)
+- R5_MountainRescue ↔ D6_ShortTtlCritical (r ≈ 0.94)
+- S3_PeriodicMeetings ↔ T5_VeryLongTtl_6to24h (r ≈ 0.94)
+- … and 95 more.
 
 ---
 

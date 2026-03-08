@@ -31,7 +31,7 @@ El objetivo es ofrecer un **benchmark reproducible** con **escenarios diversos y
 | **Corpus** | corpus_v1 |
 | **Escenarios** | 70 |
 | **Familias** | 7 (Urban, Campus, Vehicles, Rural, Disaster, Social, Traffic) |
-| **Features por escenario** | 33 |
+| **Features por escenario** | 46 |
 | **Implementado** | Extracción de features, normalización, correlación Pearson/Spearman, distancia coseno y euclídea, clustering Ward, figuras, métricas de salida, dashboard |
 
 ---
@@ -41,17 +41,16 @@ El objetivo es ofrecer un **benchmark reproducible** con **escenarios diversos y
 | Métrica | Valor |
 |--------|--------|
 | **Escenarios** | 70 |
-| **Features (d)** | 33 |
-| **Pearson max \|r\|** | 0,9475 |
-| **Pearson media \|r\|** | 0,2842 |
-| **Pares con \|r\| ≥ 0,7** | 153 (6,3 %) |
-| **Pares con \|r\| < 0,7** | 93,7 % |
-| **Objetivo** | \|r\| < 0,7 en ≥95 % de pares |
-| **Distancia coseno (mín)** | 0,0534 (objetivo > 0,05) |
-| **Pares con cos_dist < 0,05** | 0 |
-| **Silhouette (k=7)** | 0,00 (objetivo > 0,3) |
+| **Features (d)** | 46 |
+| **Pearson max \|r\|** | **0,938** |
+| **Pares con \|r\| ≥ 0,7** | **98 (4,1 %)** |
+| **Pares con \|r\| < 0,7** | **95,9 %** ✓ |
+| **Objetivo** | \|r\| < 0,7 en ≥95 % de pares ✓ |
+| **Distancia coseno (mín)** | **0,0527** ✓ |
+| **Pares con cos_dist < 0,05** | 0 ✓ |
+| **Silhouette (k=7)** | 0,294 (objetivo > 0,3, cercano) |
 
-**Criterios de diversidad:** Actualmente **no** cumplidos del todo: 93,7 % de pares tienen |r| < 0,7 (objetivo ≥95 %). La distancia coseno mínima está por encima de 0,05 (no hay pares casi idénticos). El trabajo continúa para diversificar los pares más correlacionados.
+**Criterios de diversidad (esta versión):** ≥95 % de pares con \|r\| < 0,7 ✓. Distancia coseno mínima > 0,05 ✓. Ningún par con cos_dist < 0,05 ✓. Diversificación estructural (worldSize, N) aplicada en pares de alta correlación; cada escenario sigue en su grupo (carpeta de familia).
 
 ---
 
@@ -84,6 +83,7 @@ Las 7 figuras se generan con el pipeline y están en `scenarios/analysis/figures
 |--------|-------------|
 | [Quickstart](Quickstart-es) | Instalar, ejecutar escenarios, pipeline, dashboard |
 | [Metodología](Methodology-es) | Diseño de escenarios y features; correlación, distancia, clustering |
+| [Referencia de features](Features-reference-es) | Los 46 features (descripción, origen); settings no usados y por qué |
 | [Resumen de resultados](Results-overview-es) | Hallazgos principales y enlaces a resultados detallados |
 | [Figuras](Figures-es) | Las 7 figuras, informes y datos (con imágenes) |
 | [Visión del corpus](Corpus-overview-es) | Familias y diseño global del corpus |

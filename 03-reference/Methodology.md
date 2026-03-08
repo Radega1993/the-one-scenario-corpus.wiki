@@ -26,9 +26,9 @@ This section describes how the corpus is **designed** and **evaluated**: scenari
   2. **Contact:** transmit range, contact-rate proxy (density × range² × speed).
   3. **Traffic:** event interval mean, event size mean, msgTtl, traffic pattern (uniform / burst / hub_target), number of event generators.
   4. **Resources:** buffer size, transmit speed.
-  5. **WDM (WorkingDayMovement):** workDayLength, timeDiffSTD, probGoShoppingAfterWork, nrOfMeetingSpots, nrOfOffices (when applicable).
+  5. **WDM (WorkingDayMovement):** workDayLength, timeDiffSTD, probGoShoppingAfterWork, nrOfMeetingSpots, nrOfOffices, officeSize, nrOfShops, ownCarProb, shopSize, officeWaitTime_mean, shoppingWaitTime_mean, eveningGroupSize_mean, eveningWaitTime_mean (when applicable).
 
-- **Current count:** 33 features per scenario. The exact list is in `scenarios/analysis/` (see [Analysis pipeline reference](Analysis-pipeline-reference) or repo README).
+- **Current count:** 46 features per scenario (including mm_Linear, clusterRange_mean, afterShoppingStopTime_mean, event2_interval_mean, event2_size_mean). Full list with descriptions and origin settings: **[Features reference](Features-reference)**. Which settings are not used and why (definitive discard) is in that page and in `reports/features_decision.md`.
 
 ---
 

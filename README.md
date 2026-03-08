@@ -1,81 +1,82 @@
 # Wiki content — the-one-scenario-corpus
 
-This folder contains **Markdown pages** for the project's **GitHub Wiki**, in **English and Spanish**.
+This folder (`.wiki-clone`) contains **Markdown pages** for the project's **GitHub Wiki**, in **English and Spanish**. The structure below makes it easy to find the file you need.
+
+---
+
+## Structure (where to find what)
+
+| Folder | Content | Files (EN + ES) |
+|--------|---------|------------------|
+| **01-home** | Entry point, overview, key results | Home, Home-es |
+| **02-guide** | How to run and reproduce | Quickstart, Installation, Reproducibility, Roadmap |
+| **03-reference** | Methodology and feature/resource reference | Methodology, Features-reference, Analysis-pipeline-reference |
+| **04-results** | Correlation, diversity, figures | Results-overview, Diversity-status, Figures |
+| **05-corpus** | Corpus design and scenario index | Corpus-overview, Directory-structure, Scenario-catalog |
+| **06-families** | One page per scenario family | Urban, Campus, Vehicle, Rural, Disaster, Social, Traffic |
+
+Each topic has an English (e.g. `Home.md`) and a Spanish (e.g. `Home-es.md`) file.
+
+---
+
+## Quick file list
+
+- **Home / estado del benchmark:** `01-home/Home.md`, `01-home/Home-es.md`
+- **Resultados y diversidad:** `04-results/Results-overview.md`, `04-results/Diversity-status.md` (+ `-es`)
+- **Referencia de features (46):** `03-reference/Features-reference.md` (+ `-es`)
+- **Metodología:** `03-reference/Methodology.md` (+ `-es`)
+- **Guía rápida / instalación:** `02-guide/Quickstart.md`, `02-guide/Installation.md` (+ `-es`)
+- **Catálogo y familias:** `05-corpus/Scenario-catalog.md`, `06-families/*.md` (+ `-es`)
 
 ---
 
 ## How to publish to GitHub Wiki
 
-### Option 1: Clone the wiki repo and copy files
+GitHub Wiki uses a **flat** list of pages. Links in the markdown use page names without path (e.g. `[Quickstart](Quickstart)`).
 
-1. Clone the wiki (GitHub creates it when you open the Wiki tab):
+1. **Clone the wiki repo** (if you use a separate wiki repo):
    ```bash
-   git clone https://github.com/Radega1993/the-one-scenario-corpus.wiki.git
-   cd the-one-scenario-corpus.wiki
+   git clone https://github.com/USER/REPO.wiki.git
+   cd REPO.wiki
    ```
-2. Copy the `.md` files from this `wiki/` folder into the wiki repo. In GitHub Wiki:
-   - **Home** is the page that shows by default — rename or create `Home.md` as the main page.
-   - Other pages: create a file named like `Quickstart.md`, `Methodology.md`, etc. (spaces in the name become `-` in the URL, e.g. `Results-overview.md` → "Results-overview").
-3. Commit and push:
+2. **Copy all `.md` files from every subfolder to the wiki root** (flatten). So:
+   - `01-home/Home.md` → `Home.md`
+   - `02-guide/Quickstart.md` → `Quickstart.md`
+   - etc.
+   You can use a script or:
    ```bash
-   git add .
-   git commit -m "Add wiki pages (EN+ES)"
-   git push origin master
+   for d in 01-home 02-guide 03-reference 04-results 05-corpus 06-families; do cp .wiki-clone/$d/*.md .; done
    ```
+   (run from the wiki repo root, adjusting the path to `.wiki-clone`).
+3. **Set the wiki Home:** In GitHub Wiki settings, the default page is "Home" — so `Home.md` is the main page.
+4. Commit and push the wiki.
 
-### Option 2: Create pages manually in the GitHub web interface
-
-1. In the repo, open the **Wiki** tab.
-2. Create a new page for each file (e.g. "Home", "Quickstart", "Methodology", "Results-overview", "Corpus-overview", "Diversity-status", "Analysis-pipeline-reference", "Scenario-catalog").
-3. For Spanish versions, create pages with suffix `-es` (e.g. "Home-es", "Quickstart-es") and paste the content from the corresponding `*-es.md` files.
-
-### Option 3: Use a script to sync
-
-You can write a small script that copies `wiki/*.md` into the cloned wiki repo and renames if needed (e.g. `Home.md` → `Home.md` for wiki home). Then run it before pushing.
+Internal links like `[Results overview](Results-overview)` will work because the page name is the file name without `.md`.
 
 ---
 
 ## Page list (EN + ES)
 
-| English (main) | Spanish |
-|----------------|--------|
-| Home | Home-es |
-| Quickstart | Quickstart-es |
-| Installation | Installation-es |
-| Reproducibility | Reproducibility-es |
-| Methodology | Methodology-es |
-| Results-overview | Results-overview-es |
-| Figures | Figures-es |
-| Corpus-overview | Corpus-overview-es |
-| Diversity-status | Diversity-status-es |
-| Analysis-pipeline-reference | Analysis-pipeline-reference-es |
-| Scenario-catalog | Scenario-catalog-es |
-| Directory-structure | Directory-structure-es |
-| Roadmap | Roadmap-es |
-
----
-
-## Setting the wiki home page
-
-In GitHub Wiki, the **Home** page is the one named **Home**. So:
-
-- Copy `Home.md` to the wiki repo as `Home.md` (it will become the main page).
-- Copy `Home-es.md` as `Home-es.md` so the Spanish version is at "Home-es".
-
----
-
-## Links between pages
-
-Links in the markdown use names like `[Quickstart](Quickstart)` or `[Results overview](Results-overview)`. In GitHub Wiki, page names are the file names without `.md`. So:
-
-- `Quickstart.md` → page "Quickstart", link `[Quickstart](Quickstart)`
-- `Results-overview.md` → page "Results-overview", link `[Results overview](Results-overview)`
-
-Internal links should work as-is. Links to the main repo (e.g. README, ROADMAP) use full GitHub URLs.
-
----
-
-## Adding family and scenario pages later
-
-- **Family pages:** Create e.g. `Urban-scenarios.md`, `Campus-scenarios.md`, … (and `-es` versions) with a table of scenarios and short descriptions. Linked from [Corpus-overview](Corpus-overview).
-- **Scenario catalog:** The page [Scenario-catalog](Scenario-catalog) is an index; you can add subpages per scenario (e.g. `U1-CBD-Commuting`) over time.
+| English | Spanish | Folder |
+|---------|---------|--------|
+| Home | Home-es | 01-home |
+| Quickstart | Quickstart-es | 02-guide |
+| Installation | Installation-es | 02-guide |
+| Reproducibility | Reproducibility-es | 02-guide |
+| Roadmap | Roadmap-es | 02-guide |
+| Methodology | Methodology-es | 03-reference |
+| Features-reference | Features-reference-es | 03-reference |
+| Analysis-pipeline-reference | Analysis-pipeline-reference-es | 03-reference |
+| Results-overview | Results-overview-es | 04-results |
+| Diversity-status | Diversity-status-es | 04-results |
+| Figures | Figures-es | 04-results |
+| Corpus-overview | Corpus-overview-es | 05-corpus |
+| Directory-structure | Directory-structure-es | 05-corpus |
+| Scenario-catalog | Scenario-catalog-es | 05-corpus |
+| Urban-scenarios | Urban-scenarios-es | 06-families |
+| Campus-scenarios | Campus-scenarios-es | 06-families |
+| Vehicle-scenarios | Vehicle-scenarios-es | 06-families |
+| Rural-scenarios | Rural-scenarios-es | 06-families |
+| Disaster-scenarios | Disaster-scenarios-es | 06-families |
+| Social-scenarios | Social-scenarios-es | 06-families |
+| Traffic-scenarios | Traffic-scenarios-es | 06-families |

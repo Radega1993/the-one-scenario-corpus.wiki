@@ -26,9 +26,9 @@ Esta sección describe cómo se **diseña** y **evalúa** el corpus: diseño de 
   2. **Contacto:** rango de transmisión, proxy de tasa de contacto (densidad × rango² × velocidad).
   3. **Tráfico:** intervalo medio de eventos, tamaño medio de mensaje, msgTtl, patrón de tráfico (uniform / burst / hub_target), número de generadores de eventos.
   4. **Recursos:** tamaño de buffer, velocidad de transmisión.
-  5. **WDM (WorkingDayMovement):** workDayLength, timeDiffSTD, probGoShoppingAfterWork, nrOfMeetingSpots, nrOfOffices (cuando aplica).
+  5. **WDM (WorkingDayMovement):** workDayLength, timeDiffSTD, probGoShoppingAfterWork, nrOfMeetingSpots, nrOfOffices, officeSize, nrOfShops, ownCarProb, shopSize, officeWaitTime_mean, shoppingWaitTime_mean, eveningGroupSize_mean, eveningWaitTime_mean (cuando aplica).
 
-- **Número actual:** 33 features por escenario. La lista exacta está en `scenarios/analysis/` (ver [Referencia del pipeline](Analysis-pipeline-reference-es) o README del repo).
+- **Número actual:** 46 features por escenario (incl. mm_Linear, clusterRange_mean, afterShoppingStopTime_mean, event2_interval_mean, event2_size_mean). Lista completa: **[Referencia de features](Features-reference-es)**. Los settings no usados y su descarte definitivo están en esa página y en `reports/features_decision.md`.
 
 ---
 
