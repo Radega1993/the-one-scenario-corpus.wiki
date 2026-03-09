@@ -12,30 +12,31 @@ Estado actual de los **criterios de diversidad** y acciones realizadas para redu
 
 - **|r| < 0,7** en ≥95 % de pares (Pearson sobre vectores de features).
 - **Distancia coseno mínima > 0,05** (no pares casi idénticos).
-- **Ningún par con cos_dist < 0,05** ✓ (actualmente 0).
-- **Silhouette > 0,3** (actual 0,294, cercano).
+- **Silhouette > 0,3** (Ward k=7).
 
 ---
 
-## Estado actual
+## Estado actual (46 features completos)
 
 | Criterio | Estado |
 |----------|--------|
-| Pares con \|r\| < 0,7 | **95,9 %** (objetivo ≥95 %) ✓ |
-| Pares con cos_dist < 0,05 | 0 ✓ |
-| Distancia coseno mínima | **0,0527** > 0,05 ✓ |
-| Silhouette (k=7) | 0,294 (objetivo > 0,3) |
+| Pares con \|r\| < 0,7 | **96,2 %** (objetivo ≥95 %) ✓ |
+| Pares con \|r\| ≥ 0,7 | 92 (3,8 %) |
+| Distancia coseno mínima | **0,0402** (3 pares &lt; 0,05) |
+| Silhouette (k=7) | **0,333** (objetivo > 0,3) ✓ |
+
+**Ablación (17 vs 24 vs 46):** El core 24 da la mejor Silhouette (0,41); el conjunto completo de 46 da menos pares con |r| alto (3,8 %). Ver `analysis/reports/ablation_report.txt` y `data/ablation_metrics.csv`.
 
 ---
 
 ## Pares demasiado correlacionados
 
-Hay **98 pares** con |r| ≥ 0,7. Ejemplos (lista completa en `analysis/reports/correlation_report.txt`):
+Hay **92 pares** con |r| ≥ 0,7. Ejemplos (lista completa en `analysis/reports/correlation_report.txt`):
 
-- T1_ManySmallMsgs ↔ T9_BufferStress (r ≈ 0,94)
-- R5_MountainRescue ↔ D6_ShortTtlCritical (r ≈ 0,94)
-- S3_PeriodicMeetings ↔ T5_VeryLongTtl_6to24h (r ≈ 0,94)
-- … y 95 más.
+- T1_ManySmallMsgs ↔ T9_BufferStress (r ≈ 0,96)
+- R5_MountainRescue ↔ D6_ShortTtlCritical (r ≈ 0,95)
+- S3_PeriodicMeetings ↔ T5_VeryLongTtl_6to24h (r ≈ 0,96)
+- … y 89 más.
 
 ---
 

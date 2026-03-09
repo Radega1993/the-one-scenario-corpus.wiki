@@ -12,25 +12,26 @@ Current status of **diversity criteria** and actions taken to reduce correlation
 
 - **|r| < 0.7** for ≥95% of pairs (Pearson on feature vectors).
 - **Minimum cosine distance > 0.05** (no almost-identical pairs).
-- **No pair with cos_dist < 0.05** ✓ (currently 0).
-- **Silhouette > 0.3** (current 0.294, close).
+- **Silhouette > 0.3** (Ward k=7).
 
 ---
 
-## Current status
+## Current status (full 46 features)
 
 | Criterion | Status |
 |-----------|--------|
-| Pairs with \|r\| < 0.7 | **95.9%** (target ≥95%) ✓ |
-| Pairs with cos_dist < 0.05 | 0 ✓ |
-| Min cosine distance | **0.0527** > 0.05 ✓ |
-| Silhouette (k=7) | 0.294 (target > 0.3) |
+| Pairs with \|r\| < 0.7 | **96.2%** (target ≥95%) ✓ |
+| Pairs with \|r\| ≥ 0.7 | 92 (3.8%) |
+| Min cosine distance | **0.0402** (3 pairs &lt; 0.05) |
+| Silhouette (k=7) | **0.333** (target > 0.3) ✓ |
+
+**Ablation (17 vs 24 vs 46):** Core 24 gives the best Silhouette (0.41); full 46 gives the fewest high-|r| pairs (3.8%). See `analysis/reports/ablation_report.txt` and `data/ablation_metrics.csv`.
 
 ---
 
 ## Pairs that are too correlated
 
-There are **98 pairs** with |r| ≥ 0.7 (target &lt;3%). Examples (see full list in `analysis/reports/correlation_report.txt`):
+There are **92 pairs** with |r| ≥ 0.7 (target &lt;3%). Examples (see full list in `analysis/reports/correlation_report.txt`):
 
 - T1_ManySmallMsgs ↔ T9_BufferStress (r ≈ 0.94)
 - R5_MountainRescue ↔ D6_ShortTtlCritical (r ≈ 0.94)

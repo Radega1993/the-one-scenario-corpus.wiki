@@ -22,22 +22,21 @@ Esta sección describe cómo se **diseña** y **evalúa** el corpus: diseño de 
 - Cada `.settings` se **parsea** y se convierte en un **vector de features** de longitud fija.
 - Los features son **estables** (reproducibles a partir del fichero) y **reportables** (útiles para papers).
 - **Grupos de features:**
-  1. **Movilidad / espacio:** tamaño del mundo (Wx, Wy), número de nodos (N), densidad, velocidad media, ratio de pausa, wait mean, one-hot de modelo de movimiento (WDM, RWP, MapRoute, Cluster, Bus, ShortestPath, External).
+  1. **Movilidad / espacio:** **world_area** (Wx×Wy), **aspect_ratio** (min(Wx,Wy)/max(Wx,Wy) ∈ (0,1]), número de nodos (N), densidad (excluida del core por redundancia), velocidad media, ratio de pausa, wait mean, one-hot de modelo de movimiento (WDM, RWP, MapRoute, Cluster, Bus, ShortestPath, External, Linear).
   2. **Contacto:** rango de transmisión, proxy de tasa de contacto (densidad × rango² × velocidad).
   3. **Tráfico:** intervalo medio de eventos, tamaño medio de mensaje, msgTtl, patrón de tráfico (uniform / burst / hub_target), número de generadores de eventos.
   4. **Recursos:** tamaño de buffer, velocidad de transmisión.
   5. **WDM (WorkingDayMovement):** workDayLength, timeDiffSTD, probGoShoppingAfterWork, nrOfMeetingSpots, nrOfOffices, officeSize, nrOfShops, ownCarProb, shopSize, officeWaitTime_mean, shoppingWaitTime_mean, eveningGroupSize_mean, eveningWaitTime_mean (cuando aplica).
 
-- **Número actual:** 46 features por escenario (incl. mm_Linear, clusterRange_mean, afterShoppingStopTime_mean, event2_interval_mean, event2_size_mean). Lista completa: **[Referencia de features](Features-reference-es)**. Los settings no usados y su descarte definitivo están en esa página y en `reports/features_decision.md`.
+- **Número actual:** 46 features por escenario. Se usa un **conjunto core de 24** para validación de diversidad y paper; los **46 extendidos** para exploración y dashboard. Metodología (core vs extended, política NaN, ablación): `analysis/reports/features_core_vs_extended.md`. Lista completa: **[Referencia de features](Features-reference-es)**. Settings no usados: esa página y `reports/features_decision.md`.
 
 ---
 
 ## Normalización
 
-- Tras la extracción, la matriz de features **X** (una fila por escenario, una columna por feature) se **normaliza con z-score** por feature:
-  - \( Z_{s,j} = (X_{s,j} - \mu_j) / \sigma_j \)
-- Si un feature tiene varianza cero, se deja en 0.
-- **Salida:** `features_normalized.csv` y `normalization_params.csv` (medias y desviaciones típicas). La correlación y la distancia se calculan sobre **Z**.
+- Tras la extracción, la matriz **X** se **normaliza con z-score** por feature usando solo valores no-NaN para μ_j y σ_j. Luego los **NaN se imputan a 0** en el espacio estandarizado (las features condicionales actúan como neutras fuera de su familia). Ver `analysis/reports/features_core_vs_extended.md` §4.
+  - \( Z_{s,j} = (X_{s,j} - \mu_j) / \sigma_j \); después NaN → 0.
+- **Salida:** `features_normalized.csv`, `normalization_params.csv`, `features_core.csv` (24), `features_reduced.csv` (17). La correlación y la distancia se calculan sobre **Z**.
 
 ---
 

@@ -6,20 +6,20 @@
 
 This page documents the **46 features** used for correlation and diversity analysis, and the **settings that are not used** in the feature vector, with the reason for each.
 
-The feature vector is extracted from each scenario `.settings` file by `run_analysis.py` (phase `features`). The report is generated with `--phase features_report` and also written to `analysis/reports/features_report.txt` and `features_report.md` in the repository.
+We distinguish a **core set of 24 features** (used for diversity validation and paper) and the **extended set of 46** (for exploration and dashboard). Methodology: `analysis/reports/features_core_vs_extended.md`. The feature vector is extracted by `run_analysis.py` (phase `features`). The report is generated with `--phase features_report` and written to `analysis/reports/features_report.txt` and `features_report.md`.
 
 ---
 
-## Features used (41)
+## Features used (46)
 
-These form the per-scenario vector used for Pearson/Spearman correlation, cosine distance, clustering, and figures.
+These form the per-scenario vector used for Pearson/Spearman correlation, cosine distance, clustering, and figures. Space is encoded as **world_area** and **aspect_ratio** (not Wx, Wy separately).
 
 | Feature | Description | Origin (setting) |
 |---------|-------------|------------------|
-| Wx | World width (m) | MovementModel.worldSize |
-| Wy | World height (m) | MovementModel.worldSize |
+| world_area | World area Wx×Wy (m²) | MovementModel.worldSize |
+| aspect_ratio | Aspect ratio min(Wx,Wy)/max(Wx,Wy) ∈ (0,1] | MovementModel.worldSize |
 | N | Number of hosts | Scenario.nrofHostGroups, Group*.nrofHosts |
-| density | Density proxy (hosts/km²) | N, Wx, Wy (derived) |
+| density | Density proxy (hosts/km²); excluded from core (redundant with N, world_area) | N, world_area (derived) |
 | speed_mean | Mean speed (m/s) | Group*.speed |
 | pause_ratio | Pause/(move+pause) ratio | Group*.waitTime (derived) |
 | wait_mean | Mean wait time (s) | Group*.waitTime |
@@ -30,6 +30,7 @@ These form the per-scenario vector used for Pearson/Spearman correlation, cosine
 | mm_Bus | Uses BusMovement (0/1) | Group*.movementModel |
 | mm_ShortestPath | Uses ShortestPathMapBasedMovement (0/1) | Group*.movementModel |
 | mm_External | Uses External/ExternalPathMovement (0/1) | Group*.movementModel |
+| mm_Linear | Uses LinearMovement (0/1) | Group*.movementModel |
 | transmitRange | Transmission range (m) | bt0.transmitRange / interface.transmitRange |
 | contact_rate_proxy | Contact rate proxy | density, transmitRange, speed (derived) |
 | event_interval_mean | Mean message interval (s) | Events1.interval |
@@ -54,6 +55,10 @@ These form the per-scenario vector used for Pearson/Spearman correlation, cosine
 | shoppingWaitTime_mean | Mean shopping wait time (s); NaN if not WDM | Group*.shoppingMinWaitTime, shoppingMaxWaitTime |
 | eveningGroupSize_mean | Evening activity group size mean; NaN if not WDM | Group*.minGroupSize, maxGroupSize |
 | eveningWaitTime_mean | Evening activity wait time mean (s); NaN if not WDM | Group*.minWaitTime, maxWaitTime |
+| afterShoppingStopTime_mean | Mean stop time after shopping (s); NaN if not WDM | Group*.minAfterShoppingStopTime, maxAfterShoppingStopTime |
+| clusterRange_mean | Mean cluster radius (m); NaN if not ClusterMovement | Group*.clusterRange |
+| event2_interval_mean | Mean interval 2nd event stream (s); NaN if Events.nrof&lt;2 or filePath | Events2.interval |
+| event2_size_mean | Mean size 2nd event stream (bytes); NaN if Events.nrof&lt;2 or filePath | Events2.size |
 | Scenario.endTime | Simulation duration (s) | Scenario.endTime |
 | nrofHostGroups | Number of host groups | Scenario.nrofHostGroups |
 | has_active_times | Groups with activeTimes defined (0/1) | Group*.activeTimes |

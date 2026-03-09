@@ -22,22 +22,21 @@ This section describes how the corpus is **designed** and **evaluated**: scenari
 - Each `.settings` file is **parsed** and converted into a **feature vector** of fixed length.
 - Features are **stable** (reproducible from the file) and **reportable** (suitable for papers).
 - **Groups of features:**
-  1. **Mobility / space:** world size (Wx, Wy), number of nodes (N), density, speed mean, pause ratio, wait mean, movement-model one-hot (WDM, RWP, MapRoute, Cluster, Bus, ShortestPath, External).
+  1. **Mobility / space:** **world_area** (Wx×Wy), **aspect_ratio** (min(Wx,Wy)/max(Wx,Wy) ∈ (0,1]), number of nodes (N), density (excluded from core as redundant), speed mean, pause ratio, wait mean, movement-model one-hot (WDM, RWP, MapRoute, Cluster, Bus, ShortestPath, External, Linear).
   2. **Contact:** transmit range, contact-rate proxy (density × range² × speed).
   3. **Traffic:** event interval mean, event size mean, msgTtl, traffic pattern (uniform / burst / hub_target), number of event generators.
   4. **Resources:** buffer size, transmit speed.
   5. **WDM (WorkingDayMovement):** workDayLength, timeDiffSTD, probGoShoppingAfterWork, nrOfMeetingSpots, nrOfOffices, officeSize, nrOfShops, ownCarProb, shopSize, officeWaitTime_mean, shoppingWaitTime_mean, eveningGroupSize_mean, eveningWaitTime_mean (when applicable).
 
-- **Current count:** 46 features per scenario (including mm_Linear, clusterRange_mean, afterShoppingStopTime_mean, event2_interval_mean, event2_size_mean). Full list with descriptions and origin settings: **[Features reference](Features-reference)**. Which settings are not used and why (definitive discard) is in that page and in `reports/features_decision.md`.
+- **Current count:** 46 features per scenario. We use a **core set of 24** for diversity validation and the paper; the full **extended 46** for exploration and dashboard. Methodology (core vs extended, NaN policy, ablation): `analysis/reports/features_core_vs_extended.md`. Full list: **[Features reference](Features-reference)**. Settings not used: that page and `reports/features_decision.md`.
 
 ---
 
 ## Normalization
 
-- After extraction, the feature matrix **X** (one row per scenario, one column per feature) is **z-score normalized** per feature:
-  - \( Z_{s,j} = (X_{s,j} - \mu_j) / \sigma_j \)
-- If a feature has zero variance, it is set to 0.
-- **Output:** `features_normalized.csv` and `normalization_params.csv` (means and standard deviations). Correlation and distance are computed on **Z**.
+- After extraction, the feature matrix **X** (one row per scenario, one column per feature) is **z-score normalized** per feature using only non-NaN values for μ_j and σ_j. Then **NaNs are imputed as 0** in the standardized space (conditional features act as neutral outside their scenario family). See `analysis/reports/features_core_vs_extended.md` §4.
+  - \( Z_{s,j} = (X_{s,j} - \mu_j) / \sigma_j \); then NaN → 0.
+- **Output:** `features_normalized.csv`, `normalization_params.csv`, `features_core.csv` (24), `features_reduced.csv` (17). Correlation and distance are computed on **Z**.
 
 ---
 
