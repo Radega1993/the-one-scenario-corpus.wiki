@@ -12,7 +12,7 @@ This folder (`.wiki-clone`) contains **Markdown pages** for the project's **GitH
 | **02-guide** | How to run and reproduce | Quickstart, Installation, Reproducibility, Roadmap |
 | **03-reference** | Methodology and feature/resource reference | Methodology, Features-reference, Analysis-pipeline-reference |
 | **04-results** | Correlation, diversity, figures | Results-overview, Diversity-status, Figures |
-| **05-corpus** | Corpus design and scenario index | Corpus-overview, Directory-structure, Scenario-catalog |
+| **05-corpus** | Corpus design and scenario index | Corpus-overview, Directory-structure, Scenario-catalog, Scenario-details |
 | **06-families** | One page per scenario family | Urban, Campus, Vehicle, Rural, Disaster, Social, Traffic |
 
 Each topic has an English (e.g. `Home.md`) and a Spanish (e.g. `Home-es.md`) file.
@@ -26,7 +26,7 @@ Each topic has an English (e.g. `Home.md`) and a Spanish (e.g. `Home-es.md`) fil
 - **Referencia de features (46):** `03-reference/Features-reference.md` (+ `-es`)
 - **Metodología:** `03-reference/Methodology.md` (+ `-es`)
 - **Guía rápida / instalación:** `02-guide/Quickstart.md`, `02-guide/Installation.md` (+ `-es`)
-- **Catálogo y familias:** `05-corpus/Scenario-catalog.md`, `06-families/*.md` (+ `-es`)
+- **Catálogo y detalle de escenarios:** `05-corpus/Scenario-catalog.md`, `05-corpus/Scenario-details.md` (60 escenarios uno a uno), `06-families/*.md` (+ `-es`)
 
 ---
 
@@ -45,7 +45,7 @@ GitHub Wiki uses a **flat** list of pages. Links in the markdown use page names 
    - etc.
    You can use a script or:
    ```bash
-   for d in 01-home 02-guide 03-reference 04-results 05-corpus 06-families; do cp .wiki-clone/$d/*.md .; done
+   for d in 01-home 02-guide 03-reference 04-results 05-corpus 06-families; do cp .wiki-clone/$d/*.md . 2>/dev/null; done
    ```
    (run from the wiki repo root, adjusting the path to `.wiki-clone`).
 3. **Set the wiki Home:** In GitHub Wiki settings, the default page is "Home" — so `Home.md` is the main page.
@@ -73,6 +73,7 @@ Internal links like `[Results overview](Results-overview)` will work because the
 | Corpus-overview | Corpus-overview-es | 05-corpus |
 | Directory-structure | Directory-structure-es | 05-corpus |
 | Scenario-catalog | Scenario-catalog-es | 05-corpus |
+| Scenario-details | Scenario-details-es | 05-corpus |
 | Urban-scenarios | Urban-scenarios-es | 06-families |
 | Campus-scenarios | Campus-scenarios-es | 06-families |
 | Vehicle-scenarios | Vehicle-scenarios-es | 06-families |

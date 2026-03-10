@@ -4,7 +4,7 @@
 
 ---
 
-The corpus **corpus_v1** contains **70 scenarios** in **7 families**. Each scenario is one `.settings` file for the [The ONE](https://akeranen.github.io/the-one/) simulator. The families are chosen to cover different **mobility regimes**, **traffic patterns**, and **resource conditions** so that routing protocols can be evaluated on a diverse benchmark.
+The corpus **corpus_v1** contains **60 scenarios** in **7 families**. Each scenario is one `.settings` file for the [The ONE](https://akeranen.github.io/the-one/) simulator. The families are chosen to cover different **mobility regimes**, **traffic patterns**, and **resource conditions** so that routing protocols can be evaluated on a diverse benchmark.
 
 ---
 
@@ -26,14 +26,16 @@ Together they avoid a single “one size fits all” scenario and force protocol
 
 | Family | Folder | Count | IDs |
 |--------|--------|-------|-----|
-| **Urban** | 01_urban | 12 | U1–U12 |
-| **Campus** | 02_campus | 8 | C1–C8 |
-| **Vehicles** | 03_vehicles | 8 | V1–V8 |
+| **Urban** | 01_urban | 7 | U1, U5, U7, U8, U9, U11, U12 |
+| **Campus** | 02_campus | 6 | C1–C4, C7, C8 |
+| **Vehicles** | 03_vehicles | 5 | V1–V3, V6, V7 |
 | **Rural** | 04_rural | 12 | R1–R12 |
 | **Disaster** | 05_disaster | 9 | D1–D9 |
 | **Social** | 06_social | 6 | S1–S6 |
 | **Traffic** | 07_traffic | 15 | T1–T15 |
-| **Total** | — | **70** | — |
+| **Total** | — | **60** | — |
+
+*10 scenarios (C5, C6, U2, U3, U4, U6, U10, V4, V5, V8) were moved to `corpus_dropped_v1/` due to high correlation and narrative redundancy.*
 
 ---
 
@@ -51,9 +53,9 @@ Together they avoid a single “one size fits all” scenario and force protocol
 
 *(One page per family with scenario table and short description of each.)*
 
-- [Urban scenarios](Urban-scenarios) — U1–U12  
-- [Campus scenarios](Campus-scenarios) — C1–C8  
-- [Vehicle scenarios](Vehicle-scenarios) — V1–V8  
+- [Urban scenarios](Urban-scenarios) — U1, U5, U7, U8, U9, U11, U12  
+- [Campus scenarios](Campus-scenarios) — C1–C4, C7, C8  
+- [Vehicle scenarios](Vehicle-scenarios) — V1–V3, V6, V7  
 - [Rural scenarios](Rural-scenarios) — R1–R12  
 - [Disaster scenarios](Disaster-scenarios) — D1–D9  
 - [Social scenarios](Social-scenarios) — S1–S6  
@@ -63,7 +65,7 @@ Together they avoid a single “one size fits all” scenario and force protocol
 
 ## Scenario catalog
 
-For a **detailed list and per-scenario pages** (ID, name, family, purpose, key parameters, .settings path): see [Scenario catalog](Scenario-catalog).
+For a **detailed list and per-scenario pages**: see [Scenario catalog](Scenario-catalog). For a **description of each of the 60 scenarios** (purpose, mobility, parameters, traffic): see [Scenario details](Scenario-details).
 
 ---
 

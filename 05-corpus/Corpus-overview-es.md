@@ -4,7 +4,7 @@
 
 ---
 
-El corpus **corpus_v1** contiene **70 escenarios** en **7 familias**. Cada escenario es un fichero `.settings` para el simulador [The ONE](https://akeranen.github.io/the-one/). Las familias se han elegido para cubrir distintos **regímenes de movilidad**, **patrones de tráfico** y **condiciones de recursos**, de modo que los protocolos de enrutamiento se evalúen en un benchmark diverso.
+El corpus **corpus_v1** contiene **60 escenarios** en **7 familias**. Cada escenario es un fichero `.settings` para el simulador [The ONE](https://akeranen.github.io/the-one/). Las familias se han elegido para cubrir distintos **regímenes de movilidad**, **patrones de tráfico** y **condiciones de recursos**, de modo que los protocolos de enrutamiento se evalúen en un benchmark diverso.
 
 ---
 
@@ -26,14 +26,16 @@ En conjunto evitan un único escenario “válido para todo” y obligan a los p
 
 | Familia | Carpeta | Cantidad | IDs |
 |---------|---------|----------|-----|
-| **Urban** | 01_urban | 12 | U1–U12 |
-| **Campus** | 02_campus | 8 | C1–C8 |
-| **Vehicles** | 03_vehicles | 8 | V1–V8 |
+| **Urban** | 01_urban | 7 | U1, U5, U7, U8, U9, U11, U12 |
+| **Campus** | 02_campus | 6 | C1–C4, C7, C8 |
+| **Vehicles** | 03_vehicles | 5 | V1–V3, V6, V7 |
 | **Rural** | 04_rural | 12 | R1–R12 |
 | **Disaster** | 05_disaster | 9 | D1–D9 |
 | **Social** | 06_social | 6 | S1–S6 |
 | **Traffic** | 07_traffic | 15 | T1–T15 |
-| **Total** | — | **70** | — |
+| **Total** | — | **60** | — |
+
+*10 escenarios (C5, C6, U2, U3, U4, U6, U10, V4, V5, V8) se movieron a `corpus_dropped_v1/` por alta correlación y redundancia narrativa.*
 
 ---
 
@@ -51,9 +53,9 @@ En conjunto evitan un único escenario “válido para todo” y obligan a los p
 
 *(Una página por familia con tabla de escenarios y descripción breve de cada uno.)*
 
-- [Escenarios urbanos](Urban-scenarios-es) — U1–U12  
-- [Escenarios campus](Campus-scenarios-es) — C1–C8  
-- [Escenarios vehículos](Vehicle-scenarios-es) — V1–V8  
+- [Escenarios urbanos](Urban-scenarios-es) — U1, U5, U7, U8, U9, U11, U12  
+- [Escenarios campus](Campus-scenarios-es) — C1–C4, C7, C8  
+- [Escenarios vehículos](Vehicle-scenarios-es) — V1–V3, V6, V7  
 - [Escenarios rurales](Rural-scenarios-es) — R1–R12  
 - [Escenarios desastre](Disaster-scenarios-es) — D1–D9  
 - [Escenarios sociales](Social-scenarios-es) — S1–S6  
@@ -63,7 +65,7 @@ En conjunto evitan un único escenario “válido para todo” y obligan a los p
 
 ## Catálogo de escenarios
 
-Para el **listado detallado y fichas por escenario** (ID, nombre, familia, propósito, parámetros clave, ruta .settings): ver [Catálogo de escenarios](Scenario-catalog-es).
+Para el **listado detallado**: ver [Catálogo de escenarios](Scenario-catalog-es). Para la **descripción de cada uno de los 60 escenarios** (propósito, movilidad, parámetros, tráfico): ver [Detalle de escenarios](Scenario-details-es).
 
 ---
 

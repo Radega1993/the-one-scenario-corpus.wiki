@@ -4,7 +4,7 @@
 
 ---
 
-Summary of the main results and links to more detailed pages. All numbers refer to **corpus_v1** with **70 scenarios** and **46 features**.
+Summary of the main results and links to more detailed pages. All numbers refer to **corpus_v1** with **60 scenarios** and **24 core features** (diversity reference); extended space has 46 features. Justification of core vs discarded: [features_core_vs_extended.md](../../analysis/docs/features_core_vs_extended.md), [features_decision.md](../../analysis/docs/features_decision.md). Single reference: [RESULTADOS_ACTUALES.md](../../analysis/reports/RESULTADOS_ACTUALES.md).
 
 ---
 
@@ -12,45 +12,47 @@ Summary of the main results and links to more detailed pages. All numbers refer 
 
 | Item | Value |
 |------|--------|
-| Scenarios (n) | 70 |
-| Features (d) | 46 |
-| Normalisation | Z-score per feature |
+| Scenarios (n) | 60 |
+| Core features (diversity) | 24 |
+| Extended features (exploration) | 46 |
+| Normalisation | Z-score per feature (NaN → 0 after z-score) |
 
 ---
 
-## Correlation results (Pearson)
+## Correlation results — Core 24 (Pearson)
+
+*Reference space for diversity and paper.*
 
 | Metric | Value |
 |--------|--------|
-| **max \|r\|** | **0.938** |
-| **mean \|r\|** | 0.2666 |
-| **Total pairs** | 2415 |
-| **Pairs with \|r\| ≥ 0.7** | **98 (4.1%)** |
-| **Pairs with \|r\| < 0.7** | **95.9%** ✓ |
+| **max \|r\|** | **0.9708** (U11↔U12) |
+| **Total pairs** | 1770 |
+| **Pairs with \|r\| ≥ 0.7** | **88 (5.0%)** |
+| **Pairs with \|r\| < 0.7** | **95.0%** |
 | **Target** | ≥95% with \|r\| < 0.7 |
-| **Criterion met?** | Yes ✓ |
+
+Full 46-feature space: 54 pairs (3.1%) with \|r\| ≥ 0.7; max \|r\| 0.9357. See `analysis/reports/correlation_core24_report.txt` and `correlation_report.txt`.
 
 ---
 
 ## Spearman (rank correlation)
 
+*(Core 24; see reports for full 46.)*
+
 | Metric | Value |
 |--------|--------|
-| max \|r\| | 0.9991 |
-| mean \|r\| | 0.3720 |
-| Pairs with \|r\| ≥ 0.7 | 266 |
+| max \|r\| | (see correlation_report.txt) |
+| Pairs with \|r\| ≥ 0.7 | (see reports) |
 
 ---
 
-## Distance and similarity
+## Distance and similarity (core 24)
 
 | Metric | Value |
 |--------|--------|
-| **Cosine distance** | min = **0.0527**, mean = 1.006 |
-| **Euclidean distance** | min = 0.5765, mean = 7.32 |
-| **Pairs with cos_dist < 0.05** | 0 (target: 0) ✓ |
-| **Min cosine target** | > 0.05 ✓ |
-| **Silhouette (k=7)** | 0.294 (target > 0.3) |
+| **Cosine distance** | min = **0.0295**, mean (see reports) |
+| **Euclidean distance** | (see reports) |
+| **Silhouette (Ward k=7)** | **0.3227** |
 
 ---
 
@@ -58,31 +60,16 @@ Summary of the main results and links to more detailed pages. All numbers refer 
 
 | Metric | Value |
 |--------|--------|
-| Silhouette | 0.0000 |
-| Target | > 0.3 |
+| Silhouette (core 24) | 0.3227 |
 | Use | Cluster assignments in `cluster_assignments.csv` |
 
 ---
 
-## Multiple comparisons
+## Top correlated pairs (core 24)
 
-- **FDR (Benjamini–Hochberg, α=0.05):** 688 rejections; 98 pairs with \|r\| ≥ 0.7 and significant.
-- **Bonferroni (α/2415):** 224 rejections; 98 pairs with \|r\| ≥ 0.7 and significant.
-- **Goal:** No pair with high \|r\| and significant after correction — **not met** (98 such pairs).
+*(From correlation_core24_report.txt.)*
 
----
-
-## Top correlated pairs (examples)
-
-*(From correlation_report.txt; max 5 shown.)*
-
-1. T1_ManySmallMsgs ↔ T9_BufferStress — r ≈ 0.94  
-2. R5_MountainRescue ↔ D6_ShortTtlCritical — r ≈ 0.94  
-3. S3_PeriodicMeetings ↔ T5_VeryLongTtl — r ≈ 0.94  
-4. U6_DenseDowntown ↔ U7_MicroMobility — r ≈ 0.93  
-5. T10_HighRateLowSpeed ↔ T15_TransmitSpeed_256k — r ≈ 0.93  
-
-Full list and diversification status: see `analysis/reports/correlation_report.txt` and [Diversity status](Diversity-status).
+Highest: U11 ↔ U12 (r ≈ 0.97). Full list: `analysis/reports/correlation_core24_report.txt`. Diversification status: [Diversity status](Diversity-status) and `scenarios_to_diversify_core24.txt`.
 
 ---
 

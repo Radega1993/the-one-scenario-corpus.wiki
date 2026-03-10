@@ -4,7 +4,7 @@
 
 ---
 
-Index of all **70 scenarios** in corpus_v1. Each scenario is one `.settings` file. Detailed per-scenario pages (ID, name, family, purpose, key parameters, .settings path) can be added over time.
+Index of all **60 scenarios** in corpus_v1. Each scenario is one `.settings` file. For a **detailed description of each scenario** (purpose, mobility, key parameters, traffic): see **[Scenario details](Scenario-details)**.
 
 ---
 
@@ -12,13 +12,14 @@ Index of all **70 scenarios** in corpus_v1. Each scenario is one `.settings` fil
 
 | Family | Count | Scenario IDs | Folder |
 |--------|-------|---------------|--------|
-| Urban | 12 | U1–U12 | corpus_v1/01_urban/ |
-| Campus | 8 | C1–C8 | corpus_v1/02_campus/ |
-| Vehicles | 8 | V1–V8 | corpus_v1/03_vehicles/ |
+| Urban | 7 | U1, U5, U7, U8, U9, U11, U12 | corpus_v1/01_urban/ |
+| Campus | 6 | C1–C4, C7, C8 | corpus_v1/02_campus/ |
+| Vehicles | 5 | V1–V3, V6, V7 | corpus_v1/03_vehicles/ |
 | Rural | 12 | R1–R12 | corpus_v1/04_rural/ |
 | Disaster | 9 | D1–D9 | corpus_v1/05_disaster/ |
 | Social | 6 | S1–S6 | corpus_v1/06_social/ |
 | Traffic | 15 | T1–T15 | corpus_v1/07_traffic/ |
+| **Total** | **60** | — | — |
 
 ---
 
@@ -34,19 +35,17 @@ Index of all **70 scenarios** in corpus_v1. Each scenario is one `.settings` fil
 
 ---
 
-## Per-scenario template (for future pages)
+## Detailed description of each scenario
 
-When adding a page per scenario, include:
+**[Scenario details](Scenario-details)** lists all 60 scenarios one by one with:
 
-- **Scenario ID** (e.g. U1, D2)
-- **Name** (e.g. U1_CBD_Commuting_HelsinkiMedium)
-- **Family**
 - **Purpose** — What the scenario models
-- **Mobility model** — e.g. WorkingDayMovement, RandomWaypoint
+- **Mobility** — e.g. WorkingDayMovement, RandomWaypoint, MapRoute
 - **Key parameters** — speed, waitTime, transmitRange, workDayLength, TTL, buffer, etc.
-- **Traffic profile** — interval, size, TTL
-- **Resource constraints** — buffer, transmit speed
-- **Settings file** — path in repo (e.g. `corpus_v1/01_urban/U1_CBD_Commuting_HelsinkiMedium.settings`)
+- **Traffic** — interval, size, pattern (uniform, burst, hub-target)
+- **Settings file** — path in repo
+
+Entries are filled in progressively; *(pending)* means the description is still to be written.
 
 ---
 

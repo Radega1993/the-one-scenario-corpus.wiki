@@ -8,7 +8,7 @@
 
 **the-one-scenario-corpus** es un **corpus de escenarios y pipeline de análisis** para el simulador [The ONE](https://akeranen.github.io/the-one/) (Opportunistic Network Environment). Proporciona:
 
-- **70 escenarios de simulación** (ficheros `.settings`) organizados en 7 familias
+- **60 escenarios de simulación** (ficheros `.settings`) organizados en 7 familias
 - **Extracción de features, análisis de correlación, clustering y validación basada en outputs**
 - **Un dashboard interactivo** para explorar resultados
 
@@ -29,28 +29,30 @@ El objetivo es ofrecer un **benchmark reproducible** con **escenarios diversos y
 | Concepto | Valor |
 |----------|--------|
 | **Corpus** | corpus_v1 |
-| **Escenarios** | 70 |
+| **Escenarios** | 60 |
 | **Familias** | 7 (Urban, Campus, Vehicles, Rural, Disaster, Social, Traffic) |
-| **Features por escenario** | 46 |
+| **Features core (diversidad)** | 24 |
+| **Features extendidas** | 46 |
 | **Implementado** | Extracción de features, normalización, correlación Pearson/Spearman, distancia coseno y euclídea, clustering Ward, figuras, métricas de salida, dashboard |
 
 ---
 
-## Resultados clave (ejecución actual)
+## Resultados clave (ejecución actual — core 24)
+
+La referencia de diversidad y benchmark usa las **24 features core** (ver [Referencia de features](Features-reference-es)).
 
 | Métrica | Valor |
 |--------|--------|
-| **Escenarios** | 70 |
-| **Features (d)** | 46 |
-| **Pearson max \|r\|** | **0,938** |
-| **Pares con \|r\| ≥ 0,7** | **98 (4,1 %)** |
-| **Pares con \|r\| < 0,7** | **95,9 %** ✓ |
-| **Objetivo** | \|r\| < 0,7 en ≥95 % de pares ✓ |
-| **Distancia coseno (mín)** | **0,0527** ✓ |
-| **Pares con cos_dist < 0,05** | 0 ✓ |
-| **Silhouette (k=7)** | 0,294 (objetivo > 0,3, cercano) |
+| **Escenarios** | 60 |
+| **Features core (d)** | 24 |
+| **Pearson max \|r\|** | **0,9708** (U11↔U12) |
+| **Pares con \|r\| ≥ 0,7** | **88 (5,0 %)** |
+| **Pares con \|r\| < 0,7** | **95,0 %** |
+| **Objetivo** | \|r\| < 0,7 en ≥95 % de pares |
+| **Distancia coseno mín.** | **0,0295** |
+| **Silhouette (k=7)** | **0,3227** |
 
-**Criterios de diversidad (esta versión):** ≥95 % de pares con \|r\| < 0,7 ✓. Distancia coseno mínima > 0,05 ✓. Ningún par con cos_dist < 0,05 ✓. Diversificación estructural (worldSize, N) aplicada en pares de alta correlación; cada escenario sigue en su grupo (carpeta de familia).
+**Criterios de diversidad:** Evaluados en espacio core 24. 10 escenarios se movieron a `corpus_dropped_v1/` (alta correlación / redundancia narrativa). Ver [Resumen de resultados](Results-overview-es) y [Estado de diversidad](Diversity-status-es).
 
 ---
 

@@ -4,7 +4,7 @@
 
 ---
 
-Índice de los **70 escenarios** de corpus_v1. Cada escenario es un fichero `.settings`. Las fichas detalladas por escenario (ID, nombre, familia, propósito, parámetros clave, ruta .settings) se pueden ir añadiendo con el tiempo.
+Índice de los **60 escenarios** de corpus_v1. Cada escenario es un fichero `.settings`. Para la **descripción detallada de cada escenario** (propósito, movilidad, parámetros clave, tráfico): ver **[Detalle de escenarios](Scenario-details-es)**.
 
 ---
 
@@ -12,13 +12,14 @@
 
 | Familia | Cantidad | IDs | Carpeta |
 |---------|----------|-----|---------|
-| Urban | 12 | U1–U12 | corpus_v1/01_urban/ |
-| Campus | 8 | C1–C8 | corpus_v1/02_campus/ |
-| Vehicles | 8 | V1–V8 | corpus_v1/03_vehicles/ |
+| Urban | 7 | U1, U5, U7, U8, U9, U11, U12 | corpus_v1/01_urban/ |
+| Campus | 6 | C1–C4, C7, C8 | corpus_v1/02_campus/ |
+| Vehicles | 5 | V1–V3, V6, V7 | corpus_v1/03_vehicles/ |
 | Rural | 12 | R1–R12 | corpus_v1/04_rural/ |
 | Disaster | 9 | D1–D9 | corpus_v1/05_disaster/ |
 | Social | 6 | S1–S6 | corpus_v1/06_social/ |
 | Traffic | 15 | T1–T15 | corpus_v1/07_traffic/ |
+| **Total** | **60** | — | — |
 
 ---
 
@@ -34,19 +35,9 @@
 
 ---
 
-## Plantilla por escenario (para páginas futuras)
+## Descripción detallada de cada escenario
 
-Al añadir una página por escenario, incluir:
-
-- **ID** (p. ej. U1, D2)
-- **Nombre** (p. ej. U1_CBD_Commuting_HelsinkiMedium)
-- **Familia**
-- **Propósito** — Qué modela el escenario
-- **Modelo de movilidad** — p. ej. WorkingDayMovement, RandomWaypoint
-- **Parámetros clave** — speed, waitTime, transmitRange, workDayLength, TTL, buffer, etc.
-- **Perfil de tráfico** — interval, size, TTL
-- **Restricciones de recursos** — buffer, transmit speed
-- **Fichero .settings** — ruta en el repo (p. ej. `corpus_v1/01_urban/U1_CBD_Commuting_HelsinkiMedium.settings`)
+**[Detalle de escenarios](Scenario-details-es)** lista los 60 escenarios uno a uno con: **Propósito**, **Movilidad**, **Parámetros clave**, **Tráfico**, **Fichero .settings**. Las entradas se completan de forma progresiva; *(pendiente)* indica que la descripción está por escribir.
 
 ---
 
