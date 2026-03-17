@@ -84,7 +84,7 @@ Using the **24-core feature space** (`correlation_pearson_core24.csv`):
   - V4_CarOwnership_0_HelsinkiMedium (internally V6\_CarOwnership\_0\_HelsinkiMedium) — r ≈ **0.94**  
   - U6_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.90**  
 - **Most different (top 3)** (smallest \|r\|):
-  - C6_EmergencyDrill_Evacuation — r ≈ **0.00**  
+  - C8_EmergencyDrill_Evacuation — r ≈ **0.00**  
   - R2_VillagesTrails_ThreeClusters — r ≈ **-0.03**  
   - V1_TaxiLow_HelsinkiMedium — r ≈ **0.04**
 

@@ -31,8 +31,8 @@ Las páginas en inglés están en `scenarios-en/ID...` y las versiones en españ
 | C2_ExamDay_LongStays | [C2 EN](C2_ExamDay_LongStays) | [C2 ES](C2_ExamDay_LongStays-es) |
 | C3_Hackathon_24h | [C3 EN](C3_Hackathon_24h) | [C3 ES](C3_Hackathon_24h-es) |
 | C4_Stadium_IngressEgress | [C4 EN](C4_Stadium_IngressEgress) | [C4 ES](C4_Stadium_IngressEgress-es) |
-| C5_Library_Quiet | [C5 EN](C5_Library_Quiet) | [C5 ES](C5_Library_Quiet-es) |
-| C6_EmergencyDrill_Evacuation | [C6 EN](C6_EmergencyDrill_Evacuation) | [C6 ES](C6_EmergencyDrill_Evacuation-es) |
+| C7_Library_Quiet | [C7 EN](C5_Library_Quiet) | [C7 ES](C5_Library_Quiet-es) |
+| C8_EmergencyDrill_Evacuation | [C8 EN](C6_EmergencyDrill_Evacuation) | [C8 ES](C6_EmergencyDrill_Evacuation-es) |
 
 ## Vehicles (5)
 

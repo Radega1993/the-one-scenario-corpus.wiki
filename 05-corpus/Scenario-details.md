@@ -30,8 +30,8 @@ This page is an **index of the 60 scenarios** in corpus_v1 and links to one page
 | C2_ExamDay_LongStays | [C2 page](scenarios-en/C2_ExamDay_LongStays) | `corpus_v1/02_campus/C2_ExamDay_LongStays.settings` |
 | C3_Hackathon_24h | [C3 page](scenarios-en/C3_Hackathon_24h) | `corpus_v1/02_campus/C3_Hackathon_24h.settings` |
 | C4_Stadium_IngressEgress | [C4 page](scenarios-en/C4_Stadium_IngressEgress) | `corpus_v1/02_campus/C4_Stadium_IngressEgress.settings` |
-| C5_Library_Quiet | [C5 page](scenarios-en/C5_Library_Quiet) | `corpus_v1/02_campus/C5_Library_Quiet.settings` |
-| C6_EmergencyDrill_Evacuation | [C6 page](scenarios-en/C6_EmergencyDrill_Evacuation) | `corpus_v1/02_campus/C6_EmergencyDrill_Evacuation.settings` |
+| C7_Library_Quiet | [C7 page](scenarios-en/C5_Library_Quiet) | `corpus_v1/02_campus/C5_Library_Quiet.settings` |
+| C8_EmergencyDrill_Evacuation | [C8 page](scenarios-en/C6_EmergencyDrill_Evacuation) | `corpus_v1/02_campus/C6_EmergencyDrill_Evacuation.settings` |
 
 ## Vehicles (5)
 
