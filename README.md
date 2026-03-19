@@ -31,7 +31,7 @@ Each topic has an English (e.g. `Home.md`) and a Spanish (e.g. `Home-es.md`) fil
 
 ## How to publish to GitHub Wiki
 
-GitHub Wiki uses page names for links. Top-level pages use flat names (e.g. `[Quickstart](Quickstart)`). Scenario pages use nested paths (e.g. `scenarios-en/urban/U1_CBD_Commuting_HelsinkiMedium`) for child pages.
+GitHub Wiki uses a flat structure: all pages are `.md` files in the root. Links use the page name (e.g. `[Quickstart](Quickstart)`, `[U1](U1_CBD_Commuting_HelsinkiMedium)`).
 
 1. **Clone the wiki repo** (if you use a separate wiki repo):
    ```bash
@@ -47,14 +47,14 @@ GitHub Wiki uses page names for links. Top-level pages use flat names (e.g. `[Qu
      cp $WIKI_ROOT/$d/*.md . 2>/dev/null
    done
 
-   # Scenario pages (preserve directory structure for child-page links)
-   cp -r $WIKI_ROOT/05-corpus/scenarios-en . 2>/dev/null
-   cp -r $WIKI_ROOT/05-corpus/scenarios-es . 2>/dev/null
+   # Scenario pages (flatten to root)
+   find $WIKI_ROOT/05-corpus/scenarios-en -name "*.md" -exec cp {} . \;
+   find $WIKI_ROOT/05-corpus/scenarios-es -name "*.md" -exec cp {} . \;
    ```
 3. **Set the wiki Home:** In GitHub Wiki settings, the default page is "Home" — so `Home.md` is the main page.
 4. Commit and push the wiki.
 
-Internal links like `[Results overview](Results-overview)` work because the page name is the file name without `.md`. Scenario links like `[U1](scenarios-en/urban/U1_CBD_Commuting_HelsinkiMedium)` work because GitHub Wiki supports child pages with slashes in the path.
+Internal links use flat page names (e.g. `[U1](U1_CBD_Commuting_HelsinkiMedium)`). The publish script flattens scenario pages to the wiki root so these links work.
 
 ---
 
