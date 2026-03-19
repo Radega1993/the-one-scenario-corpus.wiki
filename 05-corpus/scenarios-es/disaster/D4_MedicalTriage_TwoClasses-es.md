@@ -95,7 +95,7 @@ Usando el espacio de **24 features core** (`analysis/data/correlation_pearson_co
 - **Más diferentes (top 3)** (menor |r|):
   - T1_ManySmallMsgs_HighRate — r ≈ **-0.03**
   - C3_Hackathon_24h — r ≈ **-0.03**
-  - C7_Library_Quiet — r ≈ **-0.03**
+  - C5_Library_Quiet — r ≈ **-0.03**
 
 Referencias: `analysis/reports/correlation_core24_report.txt` y `analysis/data/correlation_pearson_core24.csv`.
 

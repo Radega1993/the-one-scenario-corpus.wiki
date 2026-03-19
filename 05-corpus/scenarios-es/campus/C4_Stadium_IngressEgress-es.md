@@ -105,7 +105,7 @@ Usando el espacio de **24 features core** (`analysis/data/correlation_pearson_co
 - **Más diferentes (top 3)** (menor \|r\|):
   - T14_Buffer_200M — r ≈ **0.00**  
   - R8_IntermittentPower — r ≈ **0.00**  
-  - C7_Library_Quiet — r ≈ **0.01**
+  - C5_Library_Quiet — r ≈ **0.01**
 
 Referencias: `analysis/reports/correlation_core24_report.txt` y `analysis/data/correlation_pearson_core24.csv`.
 

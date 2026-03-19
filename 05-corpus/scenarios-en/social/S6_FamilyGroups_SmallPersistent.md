@@ -85,7 +85,7 @@ Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.c
   - R2_VillagesTrails_ThreeClusters — r ≈ **0.56**
 - **Most different (top 3)** (smallest |r|):
   - R4_ParkRangers_HelsinkiMedium — r ≈ **-0.01**
-  - C7_Library_Quiet — r ≈ **-0.02**
+  - C5_Library_Quiet — r ≈ **-0.02**
   - R3_WildlifeTracking — r ≈ **-0.02**
 
 Full pairwise correlations are available in `analysis/reports/correlation_core24_report.txt` and `analysis/data/correlation_pearson_core24.csv`.

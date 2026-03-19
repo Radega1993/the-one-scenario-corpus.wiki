@@ -1,9 +1,9 @@
-## Scenario C7 — C7_Library_Quiet
+## Scenario C5 — C5_Library_Quiet
 
 ### 1. Overview
 
-- **Scenario ID:** C7  
-- **Name:** C7_Library_Quiet  
+- **Scenario ID:** C5  
+- **Name:** C5_Library_Quiet  
 - **Family:** Campus  
 - **Settings file:** `corpus_v1/02_campus/C5_Library_Quiet.settings`
 
@@ -98,9 +98,9 @@ It complements exam-day (C2) and hackathon (C3) by providing a “quiet” long-
   - C2_ExamDay_LongStays — r ≈ **0.83**  
   - R3_WildlifeTracking — r ≈ **0.60**
 - **Most different (top 3):**
-  - U5_SparseSuburb_HelsinkiMedium — r ≈ **-0.50**  
+  - U2_SparseSuburb_HelsinkiMedium — r ≈ **-0.50**  
   - U1_CBD_Commuting_HelsinkiMedium — r ≈ **-0.46**  
-  - U8_CongestionHotspot_HelsinkiMedium — r ≈ **-0.41**
+  - U4_CongestionHotspot_HelsinkiMedium — r ≈ **-0.41**
 
 **Interpretation**
 

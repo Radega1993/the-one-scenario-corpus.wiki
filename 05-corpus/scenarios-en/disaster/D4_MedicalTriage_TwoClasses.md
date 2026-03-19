@@ -95,7 +95,7 @@ Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.c
 - **Most different (top 3)** (smallest |r|):
   - T1_ManySmallMsgs_HighRate — r ≈ **-0.03**
   - C3_Hackathon_24h — r ≈ **-0.03**
-  - C7_Library_Quiet — r ≈ **-0.03**
+  - C5_Library_Quiet — r ≈ **-0.03**
 
 Full pairwise correlations are available in `analysis/reports/correlation_core24_report.txt` and `analysis/data/correlation_pearson_core24.csv`.
 

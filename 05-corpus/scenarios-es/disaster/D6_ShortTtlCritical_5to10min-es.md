@@ -95,7 +95,7 @@ Usando el espacio de **24 features core** (`analysis/data/correlation_pearson_co
 - **Más diferentes (top 3)** (menor |r|):
   - R1_Rural_RandomWaypoint — r ≈ **0.01**
   - D8_InfrastructureReturns_BackboneLinks — r ≈ **0.01**
-  - C7_Library_Quiet — r ≈ **0.02**
+  - C5_Library_Quiet — r ≈ **0.02**
 
 Referencias: `analysis/reports/correlation_core24_report.txt` y `analysis/data/correlation_pearson_core24.csv`.
 

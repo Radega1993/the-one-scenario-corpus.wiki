@@ -1,9 +1,9 @@
-## Scenario V6 — V6_CarOwnership_0_HelsinkiMedium
+## Scenario V4 — V4_CarOwnership_0_HelsinkiMedium
 
 ### 1. Overview
 
-- **Scenario ID:** V6
-- **Name:** V6_CarOwnership_0_HelsinkiMedium
+- **Scenario ID:** V4
+- **Name:** V4_CarOwnership_0_HelsinkiMedium
 - **Family:** Vehicles
 - **Settings file:** `corpus_v1/03_vehicles/V4_CarOwnership_0_HelsinkiMedium.settings`
 
@@ -80,12 +80,12 @@ This scenario represents a **vehicular communication regime** contributing diver
 Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.csv`):
 
 - **Most similar (top 3):**
-  - U11_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.96**
+  - U6_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.96**
   - U1_CBD_Commuting_HelsinkiMedium — r ≈ **0.94**
-  - U8_CongestionHotspot_HelsinkiMedium — r ≈ **0.94**
+  - U4_CongestionHotspot_HelsinkiMedium — r ≈ **0.94**
 - **Most different (top 3)** (smallest |r|):
   - D5_UAVMule_FastRoute_HelsinkiMedium — r ≈ **-0.01**
-  - C8_EmergencyDrill_Evacuation — r ≈ **0.03**
+  - C6_EmergencyDrill_Evacuation — r ≈ **0.03**
   - S6_FamilyGroups_SmallPersistent — r ≈ **-0.03**
 
 Full pairwise correlations are available in `analysis/reports/correlation_core24_report.txt` and `analysis/data/correlation_pearson_core24.csv`.

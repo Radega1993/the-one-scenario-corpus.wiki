@@ -1,9 +1,9 @@
-## Scenario U12 — U12_HighTimeVariance_HelsinkiMedium
+## Scenario U7 — U7_HighTimeVariance_HelsinkiMedium
 
 ### 1. Overview
 
-- **Scenario ID:** U12
-- **Name:** U12_HighTimeVariance_HelsinkiMedium
+- **Scenario ID:** U7
+- **Name:** U7_HighTimeVariance_HelsinkiMedium
 - **Family:** Urban
 - **Settings file:** `corpus_v1/01_urban/U7_HighTimeVariance_HelsinkiMedium.settings`
 
@@ -80,12 +80,12 @@ This scenario represents an **urban communication regime** contributing diversit
 Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.csv`):
 
 - **Most similar (top 3):**
-  - U11_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.97**
-  - V6_CarOwnership_0_HelsinkiMedium — r ≈ **0.90**
-  - U7_MicroMobility_HelsinkiMedium — r ≈ **0.84**
+  - U6_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.97**
+  - V4_CarOwnership_0_HelsinkiMedium — r ≈ **0.90**
+  - U3_MicroMobility_HelsinkiMedium — r ≈ **0.84**
 - **Most different (top 3)** (smallest |r|):
   - S1_StrongCommunities_SeparateClusters — r ≈ **0.01**
-  - C8_EmergencyDrill_Evacuation — r ≈ **-0.02**
+  - C6_EmergencyDrill_Evacuation — r ≈ **-0.02**
   - T10_HighRateLowSpeed_Congestion — r ≈ **-0.03**
 
 Full pairwise correlations are available in `analysis/reports/correlation_core24_report.txt` and `analysis/data/correlation_pearson_core24.csv`.

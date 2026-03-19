@@ -93,9 +93,9 @@ Usando el espacio de **24 features core** (`analysis/data/correlation_pearson_co
   - V2_TaxiHigh_HelsinkiMedium — r ≈ **0.69**
   - V1_TaxiLow_HelsinkiMedium — r ≈ **0.68**
 - **Más diferentes (top 3)** (menor |r|):
-  - U11_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.00**
-  - U7_MicroMobility_HelsinkiMedium — r ≈ **-0.00**
-  - V6_CarOwnership_0_HelsinkiMedium — r ≈ **-0.01**
+  - U6_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.00**
+  - U3_MicroMobility_HelsinkiMedium — r ≈ **-0.00**
+  - V4_CarOwnership_0_HelsinkiMedium — r ≈ **-0.01**
 
 Referencias: `analysis/reports/correlation_core24_report.txt` y `analysis/data/correlation_pearson_core24.csv`.
 

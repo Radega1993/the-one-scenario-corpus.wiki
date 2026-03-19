@@ -84,7 +84,7 @@ Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.c
   - T11_TTL_1min — r ≈ **0.84**
   - D9_Critical_1minTTL — r ≈ **0.81**
 - **Most different (top 3)** (smallest |r|):
-  - U7_MicroMobility_HelsinkiMedium — r ≈ **0.01**
+  - U3_MicroMobility_HelsinkiMedium — r ≈ **0.01**
   - R6_SparseLongRange — r ≈ **-0.01**
   - T15_TransmitSpeed_256k — r ≈ **-0.01**
 

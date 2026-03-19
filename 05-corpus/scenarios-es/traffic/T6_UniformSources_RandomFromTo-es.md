@@ -84,7 +84,7 @@ Usando el **espacio de 24 features core** (`analysis/data/correlation_pearson_co
   - R10_TinyRange_5m — r ≈ **0.71**
   - T1_ManySmallMsgs_HighRate — r ≈ **0.70**
 - **Más diferentes (top 3)** (menor |r|):
-  - C8_EmergencyDrill_Evacuation — r ≈ **0.01**
+  - C6_EmergencyDrill_Evacuation — r ≈ **0.01**
   - D2_PartitionedCity_MuleBridge — r ≈ **-0.03**
   - C2_ExamDay_LongStays — r ≈ **0.03**
 

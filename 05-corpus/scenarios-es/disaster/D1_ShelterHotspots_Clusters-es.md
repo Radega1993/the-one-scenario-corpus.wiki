@@ -95,7 +95,7 @@ Usando el espacio de **24 features core** (`analysis/data/correlation_pearson_co
 - **Más diferentes (top 3)** (menor |r|):
   - T15_TransmitSpeed_256k — r ≈ **-0.01**
   - T10_HighRateLowSpeed_Congestion — r ≈ **0.01**
-  - C8_EmergencyDrill_Evacuation — r ≈ **-0.02**
+  - C6_EmergencyDrill_Evacuation — r ≈ **-0.02**
 
 Referencias: `analysis/reports/correlation_core24_report.txt` y `analysis/data/correlation_pearson_core24.csv`.
 

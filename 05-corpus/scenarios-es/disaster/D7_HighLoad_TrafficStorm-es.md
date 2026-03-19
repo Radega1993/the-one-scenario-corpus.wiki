@@ -95,7 +95,7 @@ Usando el espacio de **24 features core** (`analysis/data/correlation_pearson_co
 - **Más diferentes (top 3)** (menor |r|):
   - R7_SparseTinyBuffer — r ≈ **-0.00**
   - T12_TTL_Infinite_Buffer200M — r ≈ **-0.00**
-  - U7_MicroMobility_HelsinkiMedium — r ≈ **0.00**
+  - U3_MicroMobility_HelsinkiMedium — r ≈ **0.00**
 
 Referencias: `analysis/reports/correlation_core24_report.txt` y `analysis/data/correlation_pearson_core24.csv`.
 

@@ -85,8 +85,8 @@ Usando el **espacio de 24 features core** (`analysis/data/correlation_pearson_co
   - D5_UAVMule_FastRoute_HelsinkiMedium — r ≈ **0.69**
 - **Más diferentes (top 3)** (menor |r|):
   - R2_VillagesTrails_ThreeClusters — r ≈ **0.01**
-  - U7_MicroMobility_HelsinkiMedium — r ≈ **-0.02**
-  - C8_EmergencyDrill_Evacuation — r ≈ **0.03**
+  - U3_MicroMobility_HelsinkiMedium — r ≈ **-0.02**
+  - C6_EmergencyDrill_Evacuation — r ≈ **0.03**
 
 Correlaciones completas en `analysis/reports/correlation_core24_report.txt` y `analysis/data/correlation_pearson_core24.csv`.
 

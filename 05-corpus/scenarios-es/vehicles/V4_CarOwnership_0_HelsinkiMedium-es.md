@@ -1,9 +1,9 @@
-## Escenario V6 — V6_CarOwnership_0_HelsinkiMedium
+## Escenario V4 — V4_CarOwnership_0_HelsinkiMedium
 
 ### 1. Visión general
 
-- **Scenario ID:** V6
-- **Nombre:** V6_CarOwnership_0_HelsinkiMedium
+- **Scenario ID:** V4
+- **Nombre:** V4_CarOwnership_0_HelsinkiMedium
 - **Familia:** Vehicles
 - **Fichero settings:** `corpus_v1/03_vehicles/V4_CarOwnership_0_HelsinkiMedium.settings`
 
@@ -80,12 +80,12 @@ Este escenario representa un **régimen de comunicación vehicular** que contrib
 Usando el **espacio de 24 features core** (`analysis/data/correlation_pearson_core24.csv`):
 
 - **Más similares (top 3):**
-  - U11_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.96**
+  - U6_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.96**
   - U1_CBD_Commuting_HelsinkiMedium — r ≈ **0.94**
-  - U8_CongestionHotspot_HelsinkiMedium — r ≈ **0.94**
+  - U4_CongestionHotspot_HelsinkiMedium — r ≈ **0.94**
 - **Más diferentes (top 3)** (menor |r|):
   - D5_UAVMule_FastRoute_HelsinkiMedium — r ≈ **-0.01**
-  - C8_EmergencyDrill_Evacuation — r ≈ **0.03**
+  - C6_EmergencyDrill_Evacuation — r ≈ **0.03**
   - S6_FamilyGroups_SmallPersistent — r ≈ **-0.03**
 
 Correlaciones completas en `analysis/reports/correlation_core24_report.txt` y `analysis/data/correlation_pearson_core24.csv`.

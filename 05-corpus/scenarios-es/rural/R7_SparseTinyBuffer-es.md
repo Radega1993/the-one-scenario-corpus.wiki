@@ -85,8 +85,8 @@ Usando el espacio de **24 features core** (`analysis/data/correlation_pearson_co
   - T4_VeryShortTtl_5to10min — r ≈ **0.78**
 - **Más diferentes (top 3)** (menor |r|):
   - D7_HighLoad_TrafficStorm — r ≈ **-0.00**
-  - U7_MicroMobility_HelsinkiMedium — r ≈ **0.00**
-  - U5_SparseSuburb_HelsinkiMedium — r ≈ **0.00**
+  - U3_MicroMobility_HelsinkiMedium — r ≈ **0.00**
+  - U2_SparseSuburb_HelsinkiMedium — r ≈ **0.00**
 
 Referencias: `analysis/reports/correlation_core24_report.txt` y `analysis/data/correlation_pearson_core24.csv`.
 

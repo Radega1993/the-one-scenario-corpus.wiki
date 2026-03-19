@@ -102,7 +102,7 @@ It serves as a reference for **burst-driven load and mixing**, complementary to 
 - **Most different (top 3):**
   - T14_Buffer_200M — r ≈ **0.00**  
   - R8_IntermittentPower — r ≈ **0.00**  
-  - C7_Library_Quiet — r ≈ **0.01**
+  - C5_Library_Quiet — r ≈ **0.01**
 
 ### 9. Cluster assignment
 

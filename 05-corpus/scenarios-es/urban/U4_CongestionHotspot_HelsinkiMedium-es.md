@@ -1,9 +1,9 @@
-## Escenario U8 — U8_CongestionHotspot_HelsinkiMedium
+## Escenario U4 — U4_CongestionHotspot_HelsinkiMedium
 
 ### 1. Visión general
 
-- **Scenario ID:** U8
-- **Nombre:** U8_CongestionHotspot_HelsinkiMedium
+- **Scenario ID:** U4
+- **Nombre:** U4_CongestionHotspot_HelsinkiMedium
 - **Familia:** Urban
 - **Fichero settings:** `corpus_v1/01_urban/U4_CongestionHotspot_HelsinkiMedium.settings`
 
@@ -81,11 +81,11 @@ Usando el **espacio de 24 features core** (`analysis/data/correlation_pearson_co
 
 - **Más similares (top 3):**
   - U1_CBD_Commuting_HelsinkiMedium — r ≈ **0.95**
-  - V6_CarOwnership_0_HelsinkiMedium — r ≈ **0.94**
-  - U11_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.87**
+  - V4_CarOwnership_0_HelsinkiMedium — r ≈ **0.94**
+  - U6_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.87**
 - **Más diferentes (top 3)** (menor |r|):
   - D5_UAVMule_FastRoute_HelsinkiMedium — r ≈ **-0.01**
-  - C8_EmergencyDrill_Evacuation — r ≈ **0.02**
+  - C6_EmergencyDrill_Evacuation — r ≈ **0.02**
   - S6_FamilyGroups_SmallPersistent — r ≈ **-0.04**
 
 Correlaciones completas en `analysis/reports/correlation_core24_report.txt` y `analysis/data/correlation_pearson_core24.csv`.

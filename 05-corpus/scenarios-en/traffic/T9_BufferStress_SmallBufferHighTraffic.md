@@ -85,7 +85,7 @@ Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.c
   - D7_HighLoad_TrafficStorm — r ≈ **0.71**
 - **Most different (top 3)** (smallest |r|):
   - T8_BurstTraffic_TimeWindows — r ≈ **-0.02**
-  - C8_EmergencyDrill_Evacuation — r ≈ **0.02**
+  - C6_EmergencyDrill_Evacuation — r ≈ **0.02**
   - C2_ExamDay_LongStays — r ≈ **-0.03**
 
 Full pairwise correlations are available in `analysis/reports/correlation_core24_report.txt` and `analysis/data/correlation_pearson_core24.csv`.

@@ -84,7 +84,7 @@ Usando el espacio de **24 features core** (`analysis/data/correlation_pearson_co
   - D6_ShortTtlCritical_5to10min — r ≈ **0.83**
   - T13_Buffer_256k — r ≈ **0.77**
 - **Más diferentes (top 3)** (menor |r|):
-  - C7_Library_Quiet — r ≈ **-0.01**
+  - C5_Library_Quiet — r ≈ **-0.01**
   - T12_TTL_Infinite_Buffer200M — r ≈ **0.01**
   - C4_Stadium_IngressEgress — r ≈ **0.02**
 

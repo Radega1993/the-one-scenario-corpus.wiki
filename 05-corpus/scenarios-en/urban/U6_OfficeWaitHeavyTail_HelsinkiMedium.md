@@ -1,9 +1,9 @@
-## Scenario U11 — U11_OfficeWaitHeavyTail_HelsinkiMedium
+## Scenario U6 — U6_OfficeWaitHeavyTail_HelsinkiMedium
 
 ### 1. Overview
 
-- **Scenario ID:** U11
-- **Name:** U11_OfficeWaitHeavyTail_HelsinkiMedium
+- **Scenario ID:** U6
+- **Name:** U6_OfficeWaitHeavyTail_HelsinkiMedium
 - **Family:** Urban
 - **Settings file:** `corpus_v1/01_urban/U6_OfficeWaitHeavyTail_HelsinkiMedium.settings`
 
@@ -80,11 +80,11 @@ This scenario represents an **urban communication regime** contributing diversit
 Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.csv`):
 
 - **Most similar (top 3):**
-  - U12_HighTimeVariance_HelsinkiMedium — r ≈ **0.97**
-  - V6_CarOwnership_0_HelsinkiMedium — r ≈ **0.96**
+  - U7_HighTimeVariance_HelsinkiMedium — r ≈ **0.97**
+  - V4_CarOwnership_0_HelsinkiMedium — r ≈ **0.96**
   - U1_CBD_Commuting_HelsinkiMedium — r ≈ **0.90**
 - **Most different (top 3)** (smallest |r|):
-  - C8_EmergencyDrill_Evacuation — r ≈ **-0.00**
+  - C6_EmergencyDrill_Evacuation — r ≈ **-0.00**
   - D5_UAVMule_FastRoute_HelsinkiMedium — r ≈ **0.00**
   - S1_StrongCommunities_SeparateClusters — r ≈ **0.04**
 

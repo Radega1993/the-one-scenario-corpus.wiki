@@ -100,7 +100,7 @@ Usando el espacio de **24 features core** (`analysis/data/correlation_pearson_co
 
 - **Más similares (top 3):**
   - C2_ExamDay_LongStays — r ≈ **0.91**  
-  - C7_Library_Quiet — r ≈ **0.88**  
+  - C5_Library_Quiet — r ≈ **0.88**  
   - R3_WildlifeTracking — r ≈ **0.69**
 - **Más diferentes (top 3)** (menor \|r\|):
   - D2_PartitionedCity_MuleBridge — r ≈ **0.00**  
@@ -117,7 +117,7 @@ La alta similitud con **C2** y **C7** se debe al perfil compartido: campus, Rand
 
 En el clustering Ward k=7 sobre el espacio core 24 (`analysis/data/cluster_assignments_core24.csv`):
 
-- **Cluster 7** — escenarios de estancias largas / baja movilidad / estrés (con C2, C7, C8, R1, R3 y varios T/D).
+- **Cluster 7** — escenarios de estancias largas / baja movilidad / estrés (con C2, C5, C6, R1, R3 y varios T/D).
 
 ### 10. Outputs de simulación (opcional)
 

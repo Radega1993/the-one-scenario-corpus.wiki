@@ -1,9 +1,9 @@
-## Scenario U7 — U7_MicroMobility_HelsinkiMedium
+## Scenario U3 — U3_MicroMobility_HelsinkiMedium
 
 ### 1. Overview
 
-- **Scenario ID:** U7
-- **Name:** U7_MicroMobility_HelsinkiMedium
+- **Scenario ID:** U3
+- **Name:** U3_MicroMobility_HelsinkiMedium
 - **Family:** Urban
 - **Settings file:** `corpus_v1/01_urban/U3_MicroMobility_HelsinkiMedium.settings`
 
@@ -80,9 +80,9 @@ This scenario represents an **urban communication regime** contributing diversit
 Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.csv`):
 
 - **Most similar (top 3):**
-  - U12_HighTimeVariance_HelsinkiMedium — r ≈ **0.84**
-  - V6_CarOwnership_0_HelsinkiMedium — r ≈ **0.82**
-  - U11_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.81**
+  - U7_HighTimeVariance_HelsinkiMedium — r ≈ **0.84**
+  - V4_CarOwnership_0_HelsinkiMedium — r ≈ **0.82**
+  - U6_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.81**
 - **Most different (top 3)** (smallest |r|):
   - D5_UAVMule_FastRoute_HelsinkiMedium — r ≈ **-0.00**
   - R7_SparseTinyBuffer — r ≈ **0.00**

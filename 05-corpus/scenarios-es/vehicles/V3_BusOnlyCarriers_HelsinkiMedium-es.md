@@ -80,13 +80,13 @@ Este escenario representa un **régimen de comunicación vehicular** que contrib
 Usando el **espacio de 24 features core** (`analysis/data/correlation_pearson_core24.csv`):
 
 - **Más similares (top 3):**
-  - U5_SparseSuburb_HelsinkiMedium — r ≈ **0.70**
+  - U2_SparseSuburb_HelsinkiMedium — r ≈ **0.70**
   - U1_CBD_Commuting_HelsinkiMedium — r ≈ **0.55**
-  - U11_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.48**
+  - U6_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.48**
 - **Más diferentes (top 3)** (menor |r|):
   - R11_SpeedExtremeLow — r ≈ **0.00**
   - R6_SparseLongRange — r ≈ **-0.01**
-  - C8_EmergencyDrill_Evacuation — r ≈ **-0.03**
+  - C6_EmergencyDrill_Evacuation — r ≈ **-0.03**
 
 Correlaciones completas en `analysis/reports/correlation_core24_report.txt` y `analysis/data/correlation_pearson_core24.csv`.
 

@@ -95,7 +95,7 @@ Usando el espacio de **24 features core** (`analysis/data/correlation_pearson_co
 - **Más diferentes (top 3)** (menor |r|):
   - T7_TargetedToHubs_FewDestinations — r ≈ **0.02**
   - T2_FewHugeMsgs_LowRate — r ≈ **-0.02**
-  - U7_MicroMobility_HelsinkiMedium — r ≈ **-0.03**
+  - U3_MicroMobility_HelsinkiMedium — r ≈ **-0.03**
 
 Referencias: `analysis/reports/correlation_core24_report.txt` y `analysis/data/correlation_pearson_core24.csv`.
 

@@ -100,7 +100,7 @@ Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.c
 
 - **Most similar (top 3):**
   - C3_Hackathon_24h — r ≈ **0.91**  
-  - C7_Library_Quiet — r ≈ **0.83**  
+  - C5_Library_Quiet — r ≈ **0.83**  
   - D3_Aftershock_ErraticMobility — r ≈ **0.64**  
 - **Most different (top 3)** (smallest \|r\|):
   - T15_TransmitSpeed_256k — r ≈ **-0.01**  
@@ -111,13 +111,13 @@ Full pairwise correlations: `analysis/reports/correlation_core24_report.txt` and
 
 **Interpretation**
 
-High similarity with **C3_Hackathon_24h** and **C7_Library_Quiet** is driven by shared core profile: same campus family, RandomWaypoint, free space, similar node count scale, and traffic/interval in a comparable regime. All three have long stays or sustained presence (exam room, hackathon, library). Near-zero correlation with T15/T10/T7 reflects different levers (transmit speed, congestion, hub-target traffic) that do not align with C2’s mobility-and-wait dominated design.
+High similarity with **C3_Hackathon_24h** and **C5_Library_Quiet** is driven by shared core profile: same campus family, RandomWaypoint, free space, similar node count scale, and traffic/interval in a comparable regime. All three have long stays or sustained presence (exam room, hackathon, library). Near-zero correlation with T15/T10/T7 reflects different levers (transmit speed, congestion, hub-target traffic) that do not align with C2’s mobility-and-wait dominated design.
 
 ### 9. Cluster assignment
 
 In the **Ward k=7 clustering** on the 24-core feature space (`analysis/data/cluster_assignments_core24.csv`), this scenario belongs to:
 
-- **Cluster 7** — long-stay / low-mobility / stress scenarios (interpretation based on cluster composition: C2, C3, C7, C8, R1, R3, various T and D scenarios).
+- **Cluster 7** — long-stay / low-mobility / stress scenarios (interpretation based on cluster composition: C2, C3, C5, C6, R1, R3, various T and D scenarios).
 
 ### 10. Simulation outputs (optional)
 

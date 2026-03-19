@@ -85,8 +85,8 @@ Usando el **espacio de 24 features core** (`analysis/data/correlation_pearson_co
   - D2_PartitionedCity_MuleBridge — r ≈ **0.56**
 - **Más diferentes (top 3)** (menor |r|):
   - S4_RandomMixing_NoHotspots — r ≈ **0.00**
-  - U12_HighTimeVariance_HelsinkiMedium — r ≈ **0.01**
-  - U9_WorkdayShort_HelsinkiMedium — r ≈ **0.02**
+  - U7_HighTimeVariance_HelsinkiMedium — r ≈ **0.01**
+  - U5_WorkdayShort_HelsinkiMedium — r ≈ **0.02**
 
 Correlaciones completas en `analysis/reports/correlation_core24_report.txt` y `analysis/data/correlation_pearson_core24.csv`.
 

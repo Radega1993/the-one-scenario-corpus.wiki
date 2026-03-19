@@ -100,7 +100,7 @@ Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.c
 
 - **Most similar (top 3):**
   - C2_ExamDay_LongStays — r ≈ **0.91**  
-  - C7_Library_Quiet — r ≈ **0.88**  
+  - C5_Library_Quiet — r ≈ **0.88**  
   - R3_WildlifeTracking — r ≈ **0.69**  
 - **Most different (top 3)** (smallest \|r\|):
   - D2_PartitionedCity_MuleBridge — r ≈ **0.00**  
@@ -117,7 +117,7 @@ High similarity with **C2** and **C7** is driven by shared campus, RandomWaypoin
 
 In the **Ward k=7 clustering** on the 24-core feature space (`analysis/data/cluster_assignments_core24.csv`), this scenario belongs to:
 
-- **Cluster 7** — long-stay / low-mobility / stress scenarios (with C2, C7, C8, R1, R3, and various T/D scenarios).
+- **Cluster 7** — long-stay / low-mobility / stress scenarios (with C2, C5, C6, R1, R3, and various T/D scenarios).
 
 ### 10. Simulation outputs (optional)
 

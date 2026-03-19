@@ -1,9 +1,9 @@
-## Escenario U9 — U9_WorkdayShort_HelsinkiMedium
+## Escenario U5 — U5_WorkdayShort_HelsinkiMedium
 
 ### 1. Visión general
 
-- **Scenario ID:** U9
-- **Nombre:** U9_WorkdayShort_HelsinkiMedium
+- **Scenario ID:** U5
+- **Nombre:** U5_WorkdayShort_HelsinkiMedium
 - **Familia:** Urban
 - **Fichero settings:** `corpus_v1/01_urban/U5_WorkdayShort_HelsinkiMedium.settings`
 
@@ -80,11 +80,11 @@ Este escenario representa un **régimen de comunicación urbano** que contribuye
 Usando el **espacio de 24 features core** (`analysis/data/correlation_pearson_core24.csv`):
 
 - **Más similares (top 3):**
-  - V6_CarOwnership_0_HelsinkiMedium — r ≈ **0.87**
-  - U11_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.86**
-  - U8_CongestionHotspot_HelsinkiMedium — r ≈ **0.80**
+  - V4_CarOwnership_0_HelsinkiMedium — r ≈ **0.87**
+  - U6_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.86**
+  - U4_CongestionHotspot_HelsinkiMedium — r ≈ **0.80**
 - **Más diferentes (top 3)** (menor |r|):
-  - C8_EmergencyDrill_Evacuation — r ≈ **0.00**
+  - C6_EmergencyDrill_Evacuation — r ≈ **0.00**
   - D5_UAVMule_FastRoute_HelsinkiMedium — r ≈ **-0.02**
   - S1_StrongCommunities_SeparateClusters — r ≈ **0.02**
 

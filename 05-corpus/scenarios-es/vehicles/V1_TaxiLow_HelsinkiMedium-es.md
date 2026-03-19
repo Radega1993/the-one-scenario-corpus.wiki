@@ -85,8 +85,8 @@ Usando el **espacio de 24 features core** (`analysis/data/correlation_pearson_co
   - D5_UAVMule_FastRoute_HelsinkiMedium — r ≈ **0.68**
 - **Más diferentes (top 3)** (menor |r|):
   - R8_IntermittentPower — r ≈ **0.01**
-  - C8_EmergencyDrill_Evacuation — r ≈ **-0.02**
-  - U9_WorkdayShort_HelsinkiMedium — r ≈ **0.04**
+  - C6_EmergencyDrill_Evacuation — r ≈ **-0.02**
+  - U5_WorkdayShort_HelsinkiMedium — r ≈ **0.04**
 
 Correlaciones completas en `analysis/reports/correlation_core24_report.txt` y `analysis/data/correlation_pearson_core24.csv`.
 

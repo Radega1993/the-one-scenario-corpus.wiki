@@ -80,13 +80,13 @@ This scenario represents a **vehicular communication regime** contributing diver
 Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.csv`):
 
 - **Most similar (top 3):**
-  - U5_SparseSuburb_HelsinkiMedium — r ≈ **0.70**
+  - U2_SparseSuburb_HelsinkiMedium — r ≈ **0.70**
   - U1_CBD_Commuting_HelsinkiMedium — r ≈ **0.55**
-  - U11_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.48**
+  - U6_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.48**
 - **Most different (top 3)** (smallest |r|):
   - R11_SpeedExtremeLow — r ≈ **0.00**
   - R6_SparseLongRange — r ≈ **-0.01**
-  - C8_EmergencyDrill_Evacuation — r ≈ **-0.03**
+  - C6_EmergencyDrill_Evacuation — r ≈ **-0.03**
 
 Full pairwise correlations are available in `analysis/reports/correlation_core24_report.txt` and `analysis/data/correlation_pearson_core24.csv`.
 

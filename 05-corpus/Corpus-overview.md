@@ -26,9 +26,9 @@ Together they avoid a single “one size fits all” scenario and force protocol
 
 | Family | Folder | Count | IDs |
 |--------|--------|-------|-----|
-| **Urban** | 01_urban | 7 | U1, U5, U7, U8, U9, U11, U12 |
-| **Campus** | 02_campus | 6 | C1–C4, C7, C8 |
-| **Vehicles** | 03_vehicles | 5 | V1–V3, V6, V7 |
+| **Urban** | 01_urban | 7 | U1–U7 |
+| **Campus** | 02_campus | 6 | C1–C6 |
+| **Vehicles** | 03_vehicles | 5 | V1–V5 |
 | **Rural** | 04_rural | 12 | R1–R12 |
 | **Disaster** | 05_disaster | 9 | D1–D9 |
 | **Social** | 06_social | 6 | S1–S6 |
@@ -49,9 +49,9 @@ Together they avoid a single “one size fits all” scenario and force protocol
 
 ## Scenario families (links to family pages)
 
-- [Urban scenarios](Urban-scenarios) — U1, U5, U7, U8, U9, U11, U12  
-- [Campus scenarios](Campus-scenarios) — C1–C4, C7, C8  
-- [Vehicle scenarios](Vehicle-scenarios) — V1–V3, V6, V7  
+- [Urban scenarios](Urban-scenarios) — U1–U7  
+- [Campus scenarios](Campus-scenarios) — C1–C6  
+- [Vehicle scenarios](Vehicle-scenarios) — V1–V5  
 - [Rural scenarios](Rural-scenarios) — R1–R12  
 - [Disaster scenarios](Disaster-scenarios) — D1–D9  
 - [Social scenarios](Social-scenarios) — S1–S6  

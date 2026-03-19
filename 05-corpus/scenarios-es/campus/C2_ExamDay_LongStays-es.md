@@ -100,7 +100,7 @@ Usando el espacio de **24 features core** (`analysis/data/correlation_pearson_co
 
 - **Más similares (top 3):**
   - C3_Hackathon_24h — r ≈ **0.91**  
-  - C7_Library_Quiet — r ≈ **0.83**  
+  - C5_Library_Quiet — r ≈ **0.83**  
   - D3_Aftershock_ErraticMobility — r ≈ **0.64**
 - **Más diferentes (top 3)** (menor \|r\|):
   - T15_TransmitSpeed_256k — r ≈ **-0.01**  
@@ -111,13 +111,13 @@ Referencias: `analysis/reports/correlation_core24_report.txt` y `analysis/data/c
 
 **Interpretación**
 
-La alta similitud con **C3_Hackathon_24h** y **C7_Library_Quiet** se explica por el perfil core compartido: misma familia campus, RandomWaypoint, espacio libre, escala de nodos similar y tráfico/intervalo en un régimen comparable. Los tres tienen estancias largas o presencia sostenida (examen, hackathon, biblioteca). La correlación casi nula con T15/T10/T7 refleja palancas distintas (velocidad de transmisión, congestión, tráfico hub-target) que no coinciden con el diseño de C2 centrado en movilidad y espera.
+La alta similitud con **C3_Hackathon_24h** y **C5_Library_Quiet** se explica por el perfil core compartido: misma familia campus, RandomWaypoint, espacio libre, escala de nodos similar y tráfico/intervalo en un régimen comparable. Los tres tienen estancias largas o presencia sostenida (examen, hackathon, biblioteca). La correlación casi nula con T15/T10/T7 refleja palancas distintas (velocidad de transmisión, congestión, tráfico hub-target) que no coinciden con el diseño de C2 centrado en movilidad y espera.
 
 ### 9. Asignación de cluster
 
 En el clustering Ward k=7 sobre el espacio core 24 (`analysis/data/cluster_assignments_core24.csv`):
 
-- **Cluster 7** — escenarios de estancias largas / baja movilidad / estrés (interpretación por composición: C2, C3, C7, C8, R1, R3, varios T y D).
+- **Cluster 7** — escenarios de estancias largas / baja movilidad / estrés (interpretación por composición: C2, C3, C5, C6, R1, R3, varios T y D).
 
 ### 10. Outputs de simulación (opcional)
 

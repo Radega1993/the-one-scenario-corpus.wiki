@@ -84,7 +84,7 @@ Usando el **espacio de 24 features core** (`analysis/data/correlation_pearson_co
   - R6_SparseLongRange — r ≈ **0.47**
   - T9_BufferStress_SmallBufferHighTraffic — r ≈ **0.45**
 - **Más diferentes (top 3)** (menor |r|):
-  - C8_EmergencyDrill_Evacuation — r ≈ **0.01**
+  - C6_EmergencyDrill_Evacuation — r ≈ **0.01**
   - T3_MixedBimodal_SmallAndLarge — r ≈ **0.01**
   - R7_SparseTinyBuffer — r ≈ **-0.01**
 

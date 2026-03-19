@@ -26,9 +26,9 @@ En conjunto evitan un único escenario “válido para todo” y obligan a los p
 
 | Familia | Carpeta | Cantidad | IDs |
 |---------|---------|----------|-----|
-| **Urban** | 01_urban | 7 | U1, U5, U7, U8, U9, U11, U12 |
-| **Campus** | 02_campus | 6 | C1–C4, C7, C8 |
-| **Vehicles** | 03_vehicles | 5 | V1–V3, V6, V7 |
+| **Urban** | 01_urban | 7 | U1–U7 |
+| **Campus** | 02_campus | 6 | C1–C6 |
+| **Vehicles** | 03_vehicles | 5 | V1–V5 |
 | **Rural** | 04_rural | 12 | R1–R12 |
 | **Disaster** | 05_disaster | 9 | D1–D9 |
 | **Social** | 06_social | 6 | S1–S6 |
@@ -49,9 +49,9 @@ En conjunto evitan un único escenario “válido para todo” y obligan a los p
 
 ## Familias de escenarios (enlaces a páginas por familia)
 
-- [Escenarios urbanos](Urban-scenarios-es) — U1, U5, U7, U8, U9, U11, U12  
-- [Escenarios campus](Campus-scenarios-es) — C1–C4, C7, C8  
-- [Escenarios vehículos](Vehicle-scenarios-es) — V1–V3, V6, V7  
+- [Escenarios urbanos](Urban-scenarios-es) — U1–U7  
+- [Escenarios campus](Campus-scenarios-es) — C1–C6  
+- [Escenarios vehículos](Vehicle-scenarios-es) — V1–V5  
 - [Escenarios rurales](Rural-scenarios-es) — R1–R12  
 - [Escenarios desastre](Disaster-scenarios-es) — D1–D9  
 - [Escenarios sociales](Social-scenarios-es) — S1–S6  

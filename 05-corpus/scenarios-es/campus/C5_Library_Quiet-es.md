@@ -1,9 +1,9 @@
-## Escenario C7 — C7_Library_Quiet
+## Escenario C5 — C5_Library_Quiet
 
 ### 1. Visión general
 
-- **Scenario ID:** C7  
-- **Nombre:** C7_Library_Quiet  
+- **Scenario ID:** C5  
+- **Nombre:** C5_Library_Quiet  
 - **Familia:** Campus  
 - **Fichero settings:** `corpus_v1/02_campus/C5_Library_Quiet.settings`
 
@@ -100,9 +100,9 @@ Usando el espacio de **24 features core** (`analysis/data/correlation_pearson_co
   - C2_ExamDay_LongStays — r ≈ **0.83**  
   - R3_WildlifeTracking — r ≈ **0.60**
 - **Más diferentes (top 3):**
-  - U5_SparseSuburb_HelsinkiMedium — r ≈ **-0.50**  
+  - U2_SparseSuburb_HelsinkiMedium — r ≈ **-0.50**  
   - U1_CBD_Commuting_HelsinkiMedium — r ≈ **-0.46**  
-  - U8_CongestionHotspot_HelsinkiMedium — r ≈ **-0.41**
+  - U4_CongestionHotspot_HelsinkiMedium — r ≈ **-0.41**
 
 **Interpretación**
 

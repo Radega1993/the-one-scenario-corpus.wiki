@@ -80,11 +80,11 @@ Este escenario representa un **régimen de comunicación urbano** que contribuye
 Usando el **espacio de 24 features core** (`analysis/data/correlation_pearson_core24.csv`):
 
 - **Más similares (top 3):**
-  - U8_CongestionHotspot_HelsinkiMedium — r ≈ **0.95**
-  - V6_CarOwnership_0_HelsinkiMedium — r ≈ **0.94**
-  - U11_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.90**
+  - U4_CongestionHotspot_HelsinkiMedium — r ≈ **0.95**
+  - V4_CarOwnership_0_HelsinkiMedium — r ≈ **0.94**
+  - U6_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.90**
 - **Más diferentes (top 3)** (menor |r|):
-  - C8_EmergencyDrill_Evacuation — r ≈ **0.00**
+  - C6_EmergencyDrill_Evacuation — r ≈ **0.00**
   - R2_VillagesTrails_ThreeClusters — r ≈ **-0.03**
   - V1_TaxiLow_HelsinkiMedium — r ≈ **0.04**
 

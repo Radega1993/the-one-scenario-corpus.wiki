@@ -85,8 +85,8 @@ Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.c
   - S6_FamilyGroups_SmallPersistent — r ≈ **0.56**
 - **Most different (top 3)** (smallest |r|):
   - S5_TwoLayer_StudentsStaff — r ≈ **0.00**
-  - U5_SparseSuburb_HelsinkiMedium — r ≈ **0.01**
-  - C8_EmergencyDrill_Evacuation — r ≈ **0.01**
+  - U2_SparseSuburb_HelsinkiMedium — r ≈ **0.01**
+  - C6_EmergencyDrill_Evacuation — r ≈ **0.01**
 
 Full pairwise correlations are available in `analysis/reports/correlation_core24_report.txt` and `analysis/data/correlation_pearson_core24.csv`.
 

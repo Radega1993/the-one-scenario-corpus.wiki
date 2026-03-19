@@ -10,15 +10,6 @@ This page summarizes the **campus family** scenarios and links to the full per-s
 | C2 | [C2_ExamDay_LongStays](scenarios-en/campus/C2_ExamDay_LongStays) | `corpus_v1/02_campus/C2_ExamDay_LongStays.settings` | Low mobility + long stays + short TTL under higher load |
 | C3 | [C3_Hackathon_24h](scenarios-en/campus/C3_Hackathon_24h) | `corpus_v1/02_campus/C3_Hackathon_24h.settings` | 24 h run, very low mobility, long TTL |
 | C4 | [C4_Stadium_IngressEgress](scenarios-en/campus/C4_Stadium_IngressEgress) | `corpus_v1/02_campus/C4_Stadium_IngressEgress.settings` | Two time-window bursts (ingress/egress) |
-| C7 | [C7_Library_Quiet](scenarios-en/campus/C5_Library_Quiet) | `corpus_v1/02_campus/C5_Library_Quiet.settings` | Quiet long-stay baseline (very low speed, long waits) |
-| C8 | [C8_EmergencyDrill_Evacuation](scenarios-en/campus/C6_EmergencyDrill_Evacuation) | `corpus_v1/02_campus/C6_EmergencyDrill_Evacuation.settings` | Directional evacuation (LinearMovement, fast flow) |
-
-### Note on IDs vs filenames
-
-Two campus `.settings` files use internal scenario IDs that differ from the filename prefix:
-
-- `C5_Library_Quiet.settings` defines **`Scenario.name = C7_Library_Quiet`**.
-- `C6_EmergencyDrill_Evacuation.settings` defines **`Scenario.name = C8_EmergencyDrill_Evacuation`**.
-
-The pages linked above document the **internal scenario names** used by the analysis pipeline (features, correlations, clusters, outputs).
+| C5 | [C5_Library_Quiet](scenarios-en/campus/C5_Library_Quiet) | `corpus_v1/02_campus/C5_Library_Quiet.settings` | Quiet long-stay baseline (very low speed, long waits) |
+| C6 | [C6_EmergencyDrill_Evacuation](scenarios-en/campus/C6_EmergencyDrill_Evacuation) | `corpus_v1/02_campus/C6_EmergencyDrill_Evacuation.settings` | Directional evacuation (LinearMovement, fast flow) |
 

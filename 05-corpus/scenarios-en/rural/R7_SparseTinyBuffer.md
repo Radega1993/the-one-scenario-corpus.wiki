@@ -85,8 +85,8 @@ Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.c
   - T4_VeryShortTtl_5to10min — r ≈ **0.78**
 - **Most different (top 3)** (smallest |r|):
   - D7_HighLoad_TrafficStorm — r ≈ **-0.00**
-  - U7_MicroMobility_HelsinkiMedium — r ≈ **0.00**
-  - U5_SparseSuburb_HelsinkiMedium — r ≈ **0.00**
+  - U3_MicroMobility_HelsinkiMedium — r ≈ **0.00**
+  - U2_SparseSuburb_HelsinkiMedium — r ≈ **0.00**
 
 Full pairwise correlations are available in `analysis/reports/correlation_core24_report.txt` and `analysis/data/correlation_pearson_core24.csv`.
 

@@ -80,11 +80,11 @@ This scenario represents an **urban communication regime** contributing diversit
 Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.csv`):
 
 - **Most similar (top 3):**
-  - U8_CongestionHotspot_HelsinkiMedium — r ≈ **0.95**
-  - V6_CarOwnership_0_HelsinkiMedium — r ≈ **0.94**
-  - U11_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.90**
+  - U4_CongestionHotspot_HelsinkiMedium — r ≈ **0.95**
+  - V4_CarOwnership_0_HelsinkiMedium — r ≈ **0.94**
+  - U6_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.90**
 - **Most different (top 3)** (smallest |r|):
-  - C8_EmergencyDrill_Evacuation — r ≈ **0.00**
+  - C6_EmergencyDrill_Evacuation — r ≈ **0.00**
   - R2_VillagesTrails_ThreeClusters — r ≈ **-0.03**
   - V1_TaxiLow_HelsinkiMedium — r ≈ **0.04**
 

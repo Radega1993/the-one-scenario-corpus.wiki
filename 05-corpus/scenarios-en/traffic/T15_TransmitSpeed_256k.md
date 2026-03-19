@@ -85,7 +85,7 @@ Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.c
   - R8_IntermittentPower — r ≈ **0.50**
 - **Most different (top 3)** (smallest |r|):
   - C2_ExamDay_LongStays — r ≈ **-0.01**
-  - C8_EmergencyDrill_Evacuation — r ≈ **-0.01**
+  - C6_EmergencyDrill_Evacuation — r ≈ **-0.01**
   - D7_HighLoad_TrafficStorm — r ≈ **0.01**
 
 Full pairwise correlations are available in `analysis/reports/correlation_core24_report.txt` and `analysis/data/correlation_pearson_core24.csv`.

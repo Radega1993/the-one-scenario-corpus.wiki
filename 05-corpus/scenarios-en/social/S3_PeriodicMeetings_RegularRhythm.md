@@ -86,7 +86,7 @@ Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.c
 - **Most different (top 3)** (smallest |r|):
   - T3_MixedBimodal_SmallAndLarge — r ≈ **0.01**
   - T12_TTL_Infinite_Buffer200M — r ≈ **0.01**
-  - U7_MicroMobility_HelsinkiMedium — r ≈ **-0.02**
+  - U3_MicroMobility_HelsinkiMedium — r ≈ **-0.02**
 
 Full pairwise correlations are available in `analysis/reports/correlation_core24_report.txt` and `analysis/data/correlation_pearson_core24.csv`.
 

@@ -1,9 +1,9 @@
-## Escenario U5 — U5_SparseSuburb_HelsinkiMedium
+## Escenario U2 — U2_SparseSuburb_HelsinkiMedium
 
 ### 1. Visión general
 
-- **Scenario ID:** U5
-- **Nombre:** U5_SparseSuburb_HelsinkiMedium
+- **Scenario ID:** U2
+- **Nombre:** U2_SparseSuburb_HelsinkiMedium
 - **Familia:** Urban
 - **Fichero settings:** `corpus_v1/01_urban/U2_SparseSuburb_HelsinkiMedium.settings`
 
@@ -81,8 +81,8 @@ Usando el **espacio de 24 features core** (`analysis/data/correlation_pearson_co
 
 - **Más similares (top 3):**
   - U1_CBD_Commuting_HelsinkiMedium — r ≈ **0.81**
-  - U11_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.76**
-  - U12_HighTimeVariance_HelsinkiMedium — r ≈ **0.71**
+  - U6_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.76**
+  - U7_HighTimeVariance_HelsinkiMedium — r ≈ **0.71**
 - **Más diferentes (top 3)** (menor |r|):
   - R7_SparseTinyBuffer — r ≈ **0.00**
   - R2_VillagesTrails_ThreeClusters — r ≈ **0.01**

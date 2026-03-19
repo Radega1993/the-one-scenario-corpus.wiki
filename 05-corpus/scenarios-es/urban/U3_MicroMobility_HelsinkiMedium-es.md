@@ -1,9 +1,9 @@
-## Escenario U7 — U7_MicroMobility_HelsinkiMedium
+## Escenario U3 — U3_MicroMobility_HelsinkiMedium
 
 ### 1. Visión general
 
-- **Scenario ID:** U7
-- **Nombre:** U7_MicroMobility_HelsinkiMedium
+- **Scenario ID:** U3
+- **Nombre:** U3_MicroMobility_HelsinkiMedium
 - **Familia:** Urban
 - **Fichero settings:** `corpus_v1/01_urban/U3_MicroMobility_HelsinkiMedium.settings`
 
@@ -80,9 +80,9 @@ Este escenario representa un **régimen de comunicación urbano** que contribuye
 Usando el **espacio de 24 features core** (`analysis/data/correlation_pearson_core24.csv`):
 
 - **Más similares (top 3):**
-  - U12_HighTimeVariance_HelsinkiMedium — r ≈ **0.84**
-  - V6_CarOwnership_0_HelsinkiMedium — r ≈ **0.82**
-  - U11_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.81**
+  - U7_HighTimeVariance_HelsinkiMedium — r ≈ **0.84**
+  - V4_CarOwnership_0_HelsinkiMedium — r ≈ **0.82**
+  - U6_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.81**
 - **Más diferentes (top 3)** (menor |r|):
   - D5_UAVMule_FastRoute_HelsinkiMedium — r ≈ **-0.00**
   - R7_SparseTinyBuffer — r ≈ **0.00**

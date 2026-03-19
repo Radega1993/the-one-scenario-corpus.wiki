@@ -1,9 +1,9 @@
-## Scenario C8 — C8_EmergencyDrill_Evacuation
+## Scenario C6 — C6_EmergencyDrill_Evacuation
 
 ### 1. Overview
 
-- **Scenario ID:** C8  
-- **Name:** C8_EmergencyDrill_Evacuation  
+- **Scenario ID:** C6  
+- **Name:** C6_EmergencyDrill_Evacuation  
 - **Family:** Campus  
 - **Settings file:** `corpus_v1/02_campus/C6_EmergencyDrill_Evacuation.settings`
 

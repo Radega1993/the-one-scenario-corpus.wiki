@@ -1,9 +1,9 @@
-## Scenario V7 — V7_CarOwnership_100_HelsinkiMedium
+## Scenario V5 — V5_CarOwnership_100_HelsinkiMedium
 
 ### 1. Overview
 
-- **Scenario ID:** V7
-- **Name:** V7_CarOwnership_100_HelsinkiMedium
+- **Scenario ID:** V5
+- **Name:** V5_CarOwnership_100_HelsinkiMedium
 - **Family:** Vehicles
 - **Settings file:** `corpus_v1/03_vehicles/V5_CarOwnership_100_HelsinkiMedium.settings`
 
@@ -81,10 +81,10 @@ Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.c
 
 - **Most similar (top 3):**
   - U1_CBD_Commuting_HelsinkiMedium — r ≈ **0.76**
-  - U11_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.75**
-  - V6_CarOwnership_0_HelsinkiMedium — r ≈ **0.75**
+  - U6_OfficeWaitHeavyTail_HelsinkiMedium — r ≈ **0.75**
+  - V4_CarOwnership_0_HelsinkiMedium — r ≈ **0.75**
 - **Most different (top 3)** (smallest |r|):
-  - C8_EmergencyDrill_Evacuation — r ≈ **-0.01**
+  - C6_EmergencyDrill_Evacuation — r ≈ **-0.01**
   - D5_UAVMule_FastRoute_HelsinkiMedium — r ≈ **0.03**
   - S1_StrongCommunities_SeparateClusters — r ≈ **0.04**
 
