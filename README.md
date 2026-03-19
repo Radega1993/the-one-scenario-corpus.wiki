@@ -31,26 +31,30 @@ Each topic has an English (e.g. `Home.md`) and a Spanish (e.g. `Home-es.md`) fil
 
 ## How to publish to GitHub Wiki
 
-GitHub Wiki uses a **flat** list of pages. Links in the markdown use page names without path (e.g. `[Quickstart](Quickstart)`).
+GitHub Wiki uses page names for links. Top-level pages use flat names (e.g. `[Quickstart](Quickstart)`). Scenario pages use nested paths (e.g. `scenarios-en/urban/U1_CBD_Commuting_HelsinkiMedium`) for child pages.
 
 1. **Clone the wiki repo** (if you use a separate wiki repo):
    ```bash
    git clone https://github.com/USER/REPO.wiki.git
    cd REPO.wiki
    ```
-2. **Copy all `.md` files from every subfolder to the wiki root** (flatten). So:
-   - `01-home/Home.md` → `Home.md`
-   - `02-guide/Quickstart.md` → `Quickstart.md`
-   - etc.
-   You can use a script or:
+2. **Copy all content.** Run from the wiki repo root (adjust `WIKI_ROOT` to the path of `.wiki-clone`):
    ```bash
-   for d in 01-home 02-guide 03-reference 04-results 05-corpus 06-families; do cp .wiki-clone/$d/*.md . 2>/dev/null; done
+   WIKI_ROOT=../scenarios/.wiki-clone   # adjust path as needed
+
+   # Top-level pages (flatten)
+   for d in 01-home 02-guide 03-reference 04-results 05-corpus; do
+     cp $WIKI_ROOT/$d/*.md . 2>/dev/null
+   done
+
+   # Scenario pages (preserve directory structure for child-page links)
+   cp -r $WIKI_ROOT/05-corpus/scenarios-en . 2>/dev/null
+   cp -r $WIKI_ROOT/05-corpus/scenarios-es . 2>/dev/null
    ```
-   (run from the wiki repo root, adjusting the path to `.wiki-clone`).
 3. **Set the wiki Home:** In GitHub Wiki settings, the default page is "Home" — so `Home.md` is the main page.
 4. Commit and push the wiki.
 
-Internal links like `[Results overview](Results-overview)` will work because the page name is the file name without `.md`.
+Internal links like `[Results overview](Results-overview)` work because the page name is the file name without `.md`. Scenario links like `[U1](scenarios-en/urban/U1_CBD_Commuting_HelsinkiMedium)` work because GitHub Wiki supports child pages with slashes in the path.
 
 ---
 
