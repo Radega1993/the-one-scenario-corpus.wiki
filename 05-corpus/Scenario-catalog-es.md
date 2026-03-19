@@ -37,7 +37,7 @@
 
 ## Descripción detallada de cada escenario
 
-**[Detalle de escenarios](Scenario-details-es)** lista los 60 escenarios uno a uno con: **Propósito**, **Movilidad**, **Parámetros clave**, **Tráfico**, **Fichero .settings**. Las entradas se completan de forma progresiva; *(pendiente)* indica que la descripción está por escribir.
+**[Detalle de escenarios](Scenario-details-es)** lista los 60 escenarios uno a uno con enlaces a las páginas por escenario. Cada página documenta propósito, movilidad, features core, tráfico, comportamiento esperado, correlación, cluster y salidas de simulación. La ruta del fichero .settings se indica en las páginas por familia (p. ej. [Escenarios campus](Campus-scenarios-es)).
 
 ---
 

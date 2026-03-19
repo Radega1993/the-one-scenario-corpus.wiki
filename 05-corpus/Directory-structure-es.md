@@ -15,10 +15,10 @@ scenarios/
 ├── README.md, README.es.md, ROADMAP.md, ROADMAP.es.md, .gitignore
 ├── STRUCTURE.md, WIKI_CHECKLIST.md, WIKI_CHECKLIST.es.md
 ├── wiki/                    ← Fuente de la wiki (Home, Quickstart, Methodology, …)
-├── corpus_v1/               ← 70 escenarios .settings por familia
-│   ├── 01_urban/     (12)
-│   ├── 02_campus/    (8)
-│   ├── 03_vehicles/  (8)
+├── corpus_v1/               ← 60 escenarios .settings por familia
+│   ├── 01_urban/     (7)
+│   ├── 02_campus/    (6)
+│   ├── 03_vehicles/  (5)
 │   ├── 04_rural/     (12)
 │   ├── 05_disaster/  (9)
 │   ├── 06_social/    (6)
@@ -38,7 +38,7 @@ scenarios/
 | Directorio | Descripción |
 |------------|-------------|
 | **scenarios/** | Raíz del proyecto: README, ROADMAP, STRUCTURE, fuente wiki, corpus_v1, analysis. |
-| **corpus_v1/** | 70 ficheros `.settings` en 7 subcarpetas por familia (01_urban … 07_traffic). |
+| **corpus_v1/** | 60 ficheros `.settings` en 7 subcarpetas por familia (01_urban … 07_traffic). |
 | **corpus_v1/01_urban … 07_traffic** | Una carpeta por familia con los .settings de esa familia. |
 | **analysis/** | Scripts del pipeline (run_analysis.py, run_all_scenarios.py, dashboard.py) y documentación. |
 | **analysis/data/** | CSV y listas generados: features, normalizado, matrices de correlación, distancias, clusters, output_metrics. |

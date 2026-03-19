@@ -12,8 +12,7 @@ This folder (`.wiki-clone`) contains **Markdown pages** for the project's **GitH
 | **02-guide** | How to run and reproduce | Quickstart, Installation, Reproducibility, Roadmap |
 | **03-reference** | Methodology and feature/resource reference | Methodology, Features-reference, Analysis-pipeline-reference |
 | **04-results** | Correlation, diversity, figures | Results-overview, Diversity-status, Figures |
-| **05-corpus** | Corpus design and scenario index | Corpus-overview, Directory-structure, Scenario-catalog, Scenario-details |
-| **06-families** | One page per scenario family | Urban, Campus, Vehicle, Rural, Disaster, Social, Traffic |
+| **05-corpus** | Corpus design, scenario index, and family pages | Corpus-overview, Directory-structure, Scenario-catalog, Scenario-details, Urban/Campus/Vehicle/Rural/Disaster/Social/Traffic-scenarios |
 
 Each topic has an English (e.g. `Home.md`) and a Spanish (e.g. `Home-es.md`) file.
 
@@ -26,7 +25,7 @@ Each topic has an English (e.g. `Home.md`) and a Spanish (e.g. `Home-es.md`) fil
 - **Referencia de features (46):** `03-reference/Features-reference.md` (+ `-es`)
 - **Metodología:** `03-reference/Methodology.md` (+ `-es`)
 - **Guía rápida / instalación:** `02-guide/Quickstart.md`, `02-guide/Installation.md` (+ `-es`)
-- **Catálogo y detalle de escenarios:** `05-corpus/Scenario-catalog.md`, `05-corpus/Scenario-details.md` (60 escenarios uno a uno), `06-families/*.md` (+ `-es`)
+- **Catálogo y detalle de escenarios:** `05-corpus/Scenario-catalog.md`, `05-corpus/Scenario-details.md`, `05-corpus/*-scenarios.md` (60 escenarios, páginas por familia) (+ `-es`)
 
 ---
 
@@ -74,10 +73,10 @@ Internal links like `[Results overview](Results-overview)` will work because the
 | Directory-structure | Directory-structure-es | 05-corpus |
 | Scenario-catalog | Scenario-catalog-es | 05-corpus |
 | Scenario-details | Scenario-details-es | 05-corpus |
-| Urban-scenarios | Urban-scenarios-es | 06-families |
-| Campus-scenarios | Campus-scenarios-es | 06-families |
-| Vehicle-scenarios | Vehicle-scenarios-es | 06-families |
-| Rural-scenarios | Rural-scenarios-es | 06-families |
-| Disaster-scenarios | Disaster-scenarios-es | 06-families |
-| Social-scenarios | Social-scenarios-es | 06-families |
-| Traffic-scenarios | Traffic-scenarios-es | 06-families |
+| Urban-scenarios | Urban-scenarios-es | 05-corpus |
+| Campus-scenarios | Campus-scenarios-es | 05-corpus |
+| Vehicle-scenarios | Vehicle-scenarios-es | 05-corpus |
+| Rural-scenarios | Rural-scenarios-es | 05-corpus |
+| Disaster-scenarios | Disaster-scenarios-es | 05-corpus |
+| Social-scenarios | Social-scenarios-es | 05-corpus |
+| Traffic-scenarios | Traffic-scenarios-es | 05-corpus |

@@ -35,8 +35,6 @@ En conjunto evitan un único escenario “válido para todo” y obligan a los p
 | **Traffic** | 07_traffic | 15 | T1–T15 |
 | **Total** | — | **60** | — |
 
-*10 escenarios (C5, C6, U2, U3, U4, U6, U10, V4, V5, V8) se movieron a `corpus_dropped_v1/` por alta correlación y redundancia narrativa.*
-
 ---
 
 ## Papel en la evaluación de routing
@@ -51,8 +49,6 @@ En conjunto evitan un único escenario “válido para todo” y obligan a los p
 
 ## Familias de escenarios (enlaces a páginas por familia)
 
-*(Una página por familia con tabla de escenarios y descripción breve de cada uno.)*
-
 - [Escenarios urbanos](Urban-scenarios-es) — U1, U5, U7, U8, U9, U11, U12  
 - [Escenarios campus](Campus-scenarios-es) — C1–C4, C7, C8  
 - [Escenarios vehículos](Vehicle-scenarios-es) — V1–V3, V6, V7  
@@ -65,7 +61,8 @@ En conjunto evitan un único escenario “válido para todo” y obligan a los p
 
 ## Catálogo de escenarios
 
-Para el **listado detallado**: ver [Catálogo de escenarios](Scenario-catalog-es). Para la **descripción de cada uno de los 60 escenarios** (propósito, movilidad, parámetros, tráfico): ver [Detalle de escenarios](Scenario-details-es).
+- **[Catálogo de escenarios](Scenario-catalog-es)** — Índice por familia con enlaces a cada página de familia.
+- **[Detalle de escenarios](Scenario-details-es)** — Lista completa de los 60 escenarios con enlaces a la documentación por escenario (EN/ES).
 
 ---
 

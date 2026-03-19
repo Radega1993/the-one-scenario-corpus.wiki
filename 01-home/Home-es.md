@@ -62,7 +62,7 @@ Las 7 figuras se generan con el pipeline y están en `scenarios/analysis/figures
 
 | Figura | Descripción |
 |--------|-------------|
-| **Heatmap Pearson** | Correlación entre vectores de features (70×70) |
+| **Heatmap Pearson** | Correlación entre vectores de features (60×60) |
 | **Heatmap Spearman** | Correlación de rangos entre vectores de features |
 | **Histograma Pearson** | Distribución del |r| por pares (objetivo: mayoría &lt; 0,7) |
 | **Histograma Spearman** | Distribución del |r| de Spearman |
@@ -85,12 +85,10 @@ Las 7 figuras se generan con el pipeline y están en `scenarios/analysis/figures
 |--------|-------------|
 | [Quickstart](Quickstart-es) | Instalar, ejecutar escenarios, pipeline, dashboard |
 | [Metodología](Methodology-es) | Diseño de escenarios y features; correlación, distancia, clustering |
-| [Referencia de features](Features-reference-es) | Los 46 features (descripción, origen); settings no usados y por qué |
+| [Referencia de features](Features-reference-es) | 24 features core (descripción, origen); settings usados y por qué |
 | [Resumen de resultados](Results-overview-es) | Hallazgos principales y enlaces a resultados detallados |
 | [Figuras](Figures-es) | Las 7 figuras, informes y datos (con imágenes) |
 | [Visión del corpus](Corpus-overview-es) | Familias y diseño global del corpus |
-| [Familias de escenarios](Corpus-overview-es#familias) | Una página por familia (Urban, Campus, …) |
-| [Catálogo de escenarios](Scenario-catalog-es) | Listado detallado y fichas por escenario |
 
 ---
 

@@ -37,15 +37,7 @@ Index of all **60 scenarios** in corpus_v1. Each scenario is one `.settings` fil
 
 ## Detailed description of each scenario
 
-**[Scenario details](Scenario-details)** lists all 60 scenarios one by one with:
-
-- **Purpose** — What the scenario models
-- **Mobility** — e.g. WorkingDayMovement, RandomWaypoint, MapRoute
-- **Key parameters** — speed, waitTime, transmitRange, workDayLength, TTL, buffer, etc.
-- **Traffic** — interval, size, pattern (uniform, burst, hub-target)
-- **Settings file** — path in repo
-
-Entries are filled in progressively; *(pending)* means the description is still to be written.
+**[Scenario details](Scenario-details)** lists all 60 scenarios one by one with links to per-scenario pages. Each scenario page documents purpose, mobility, core features, traffic, expected behaviour, correlation, cluster assignment, and simulation outputs. The settings file path is given in the family index pages (e.g. [Campus scenarios](Campus-scenarios)).
 
 ---
 

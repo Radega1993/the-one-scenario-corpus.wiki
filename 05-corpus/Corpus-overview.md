@@ -35,8 +35,6 @@ Together they avoid a single “one size fits all” scenario and force protocol
 | **Traffic** | 07_traffic | 15 | T1–T15 |
 | **Total** | — | **60** | — |
 
-*10 scenarios (C5, C6, U2, U3, U4, U6, U10, V4, V5, V8) were moved to `corpus_dropped_v1/` due to high correlation and narrative redundancy.*
-
 ---
 
 ## Role in routing evaluation
@@ -51,8 +49,6 @@ Together they avoid a single “one size fits all” scenario and force protocol
 
 ## Scenario families (links to family pages)
 
-*(One page per family with scenario table and short description of each.)*
-
 - [Urban scenarios](Urban-scenarios) — U1, U5, U7, U8, U9, U11, U12  
 - [Campus scenarios](Campus-scenarios) — C1–C4, C7, C8  
 - [Vehicle scenarios](Vehicle-scenarios) — V1–V3, V6, V7  
@@ -65,7 +61,8 @@ Together they avoid a single “one size fits all” scenario and force protocol
 
 ## Scenario catalog
 
-For a **detailed list and per-scenario pages**: see [Scenario catalog](Scenario-catalog). For a **description of each of the 60 scenarios** (purpose, mobility, parameters, traffic): see [Scenario details](Scenario-details).
+- **[Scenario catalog](Scenario-catalog)** — Index by family with links to each family page.
+- **[Scenario details](Scenario-details)** — Full list of all 60 scenarios with links to per-scenario documentation pages (EN/ES).
 
 ---
 
