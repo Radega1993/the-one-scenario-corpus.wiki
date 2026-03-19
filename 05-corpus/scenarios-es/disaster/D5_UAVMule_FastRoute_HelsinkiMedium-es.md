@@ -17,8 +17,8 @@ Los valores siguientes provienen de `analysis/data/features.csv` (raw) y del map
 
 | Feature | Valor | Comentario |
 |---------|-------|------------|
-| world_area | 59040000 | Área total de simulación (m^2) |
-| aspect_ratio | 0.878 | min(width,height)/max(width,height) |
+| world_area | 63033600 | Área total de simulación (m^2) |
+| aspect_ratio | 0.8933 | min(width,height)/max(width,height) |
 | N | 62 | Nodos totales |
 | nrofHostGroups | 2 | Número de host groups |
 | speed_mean | 1.3 | Velocidad media configurada (m/s) |
@@ -44,7 +44,7 @@ Los valores siguientes provienen de `analysis/data/features.csv` (raw) y del map
 
 ### 3. Modelo de movilidad
 
-- **World size:** `8200, 7200`  
+- **World size:** `8400, 7504`  
 - **Rango base de velocidad:** `Not recorded`  
 - **Rango base de espera:** `Not recorded`
 

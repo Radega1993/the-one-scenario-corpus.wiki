@@ -17,8 +17,8 @@ Los valores siguientes provienen de `analysis/data/features.csv` (raw) y del map
 
 | Feature | Valor | Comentario |
 |---------|-------|------------|
-| world_area | 32240000 |  |
-| aspect_ratio | 0.8387 |  |
+| world_area | 63033600 |  |
+| aspect_ratio | 0.8933 |  |
 | N | 26 |  |
 | nrofHostGroups | 1 |  |
 | speed_mean | 14 |  |

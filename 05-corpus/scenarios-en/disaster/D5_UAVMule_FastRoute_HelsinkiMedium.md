@@ -17,8 +17,8 @@ Values below come from `analysis/data/features.csv` (raw) and the mapping to the
 
 | Feature | Value | Comment |
 |---------|-------|---------|
-| world_area | 59040000 | Total simulation area (m^2) |
-| aspect_ratio | 0.878 | min(width,height)/max(width,height) |
+| world_area | 63033600 | Total simulation area (m^2) |
+| aspect_ratio | 0.8933 | min(width,height)/max(width,height) |
 | N | 62 | Total nodes |
 | nrofHostGroups | 2 | Number of host groups |
 | speed_mean | 1.3 | Mean configured speed (m/s) |
@@ -44,7 +44,7 @@ Values below come from `analysis/data/features.csv` (raw) and the mapping to the
 
 ### 3. Mobility model
 
-- **World size:** `8200, 7200`  
+- **World size:** `8400, 7504`  
 - **Base speed range:** `Not recorded`  
 - **Base wait range:** `Not recorded`
 

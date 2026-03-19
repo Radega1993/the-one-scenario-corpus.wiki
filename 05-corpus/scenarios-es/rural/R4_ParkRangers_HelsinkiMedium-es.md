@@ -17,8 +17,8 @@ Los valores siguientes provienen de `analysis/data/features.csv` (raw) y del map
 
 | Feature | Valor | Comentario |
 |---------|-------|------------|
-| world_area | 53040000 | Área total de simulación (m^2) |
-| aspect_ratio | 0.8718 | min(width,height)/max(width,height) |
+| world_area | 63033600 | Área total de simulación (m^2) |
+| aspect_ratio | 0.8933 | min(width,height)/max(width,height) |
 | N | 3 | Nodos totales |
 | nrofHostGroups | 1 | Número de host groups |
 | speed_mean | 1.6 | Velocidad media configurada (m/s) |

@@ -4,117 +4,84 @@
 
 ---
 
-Resumen de los resultados principales y enlaces a páginas más detalladas. Todos los números corresponden a **corpus_v1** con **70 escenarios** y **46 features**.
+Resumen de resultados actuales del análisis para **corpus_v1** y estado de correcciones de escenarios.  
+Fuente de referencia: [`analysis/reports/RESULTADOS_ACTUALES.md`](../../analysis/reports/RESULTADOS_ACTUALES.md).
 
 ---
 
 ## Espacio de features
 
 | Concepto | Valor |
-|----------|--------|
-| Escenarios (n) | 70 |
-| Features (d) | 46 |
-| Normalización | Z-score por feature |
+|----------|-------|
+| Escenarios (n) | 60 |
+| Features core (referencia de diversidad) | 24 |
+| Features extendidas (exploración) | 46 |
+| Normalización | Z-score por feature (NaN -> 0 tras z-score) |
 
 ---
 
-## Resultados de correlación (Pearson)
+## Resultados de correlación
+
+### Core 24 (referencia de diversidad)
 
 | Métrica | Valor |
-|--------|--------|
-| **max \|r\|** | **0,938** |
-| **media \|r\|** | 0,2666 |
-| **Total pares** | 2415 |
-| **Pares con \|r\| ≥ 0,7** | **98 (4,1 %)** |
-| **Pares con \|r\| < 0,7** | **95,9 %** ✓ |
-| **Objetivo** | ≥95 % con \|r\| < 0,7 |
-| **¿Criterio cumplido?** | Sí ✓ |
+|---------|-------|
+| max \|r\| | 0.9712 |
+| media \|r\| | 0.2166 |
+| Total de pares | 1770 |
+| Pares con \|r\| >= 0.7 | 93 (5.3%) |
+| Pares con \|r\| < 0.7 | 94.7% |
+| Distancia coseno (mínima) | 0.0289 |
+| Silhouette (Ward k=7) | 0.3174 |
 
----
+Fuente: `analysis/reports/correlation_core24_report.txt`.
 
-## Spearman (correlación de rangos)
-
-| Métrica | Valor |
-|--------|--------|
-| max \|r\| | 0,9980 |
-| media \|r\| | 0,3920 |
-| Pares con \|r\| ≥ 0,7 | 275 |
-
----
-
-## Distancia y similitud
+### Espacio completo de 46 features
 
 | Métrica | Valor |
-|--------|--------|
-| **Distancia coseno** | mín = **0,0527**, media = 1,006 |
-| **Distancia euclídea** | mín = 0,5765, media = 7,32 |
-| **Pares con cos_dist < 0,05** | 0 (objetivo: 0) ✓ |
-| **Objetivo mín. coseno** | > 0,05 ✓ |
-| **Silhouette (k=7)** | 0,294 (objetivo > 0,3) |
+|---------|-------|
+| max \|r\| | 0.9364 |
+| media \|r\| | 0.1993 |
+| Total de pares | 1770 |
+| Pares con \|r\| >= 0.7 | 57 (3.2%) |
+| Pares con \|r\| < 0.7 | 96.8% |
+| Distancia coseno (mínima) | 0.0585 |
+| Silhouette (Ward k=7) | 0.2924 |
+| Criterio (>=95% con \|r\| < 0.7) | Cumplido |
+
+Fuente: `analysis/reports/correlation_report.txt`.
 
 ---
 
-## Clustering (Ward, k=7)
+## Ablación (17 vs 24 vs 46)
 
-| Métrica | Valor |
-|--------|--------|
-| Silhouette | 0,0000 |
-| Objetivo | > 0,3 |
-| Uso | Asignaciones en `cluster_assignments.csv` |
+| Conjunto | max \|r\| | media \|r\| | pares >= 0.7 | silhouette |
+|----------|-----------|-------------|---------------|------------|
+| reduced_17 | 0.9800 | 0.2384 | 97 (5.5%) | 0.2727 |
+| core_24 | 0.9712 | 0.2166 | 93 (5.3%) | 0.3174 |
+| full_46 | 0.9364 | 0.1993 | 57 (3.2%) | 0.2924 |
 
----
-
-## Comparaciones múltiples
-
-- **FDR (Benjamini–Hochberg, α=0,05):** 609 rechazos; 153 pares con \|r\| ≥ 0,7 y significativos.
-- **Bonferroni (α/2415):** 181 rechazos; 153 pares con \|r\| ≥ 0,7 y significativos.
-- **Objetivo:** Ningún par con \|r\| alto y significativo tras corrección — **no cumplido** (153 pares).
+Fuente: `analysis/reports/ablation_report.txt`.
 
 ---
 
-## Pares más correlacionados (ejemplos)
+## Estado de correcciones (map bounds)
 
-*(De correlation_report.txt; se muestran 5.)*
+Se corrigió el error `Map node ... out of world bounds` ajustando `MovementModel.worldSize` en escenarios basados en mapa:
 
-1. V4_MixedBusPed ↔ V5_RushHourBusDensity — r = 0,9475  
-2. U3_NightlifeClusters ↔ C5_Festival_MultiHotspots — r = 0,9420  
-3. T10_HighRateLowSpeed ↔ T15_TransmitSpeed_256k — r = 0,9397  
-4. U2_RetailHeavy ↔ V6_CarOwnership_0 — r = 0,9392  
-5. S3_PeriodicMeetings ↔ T5_VeryLongTtl — r = 0,9354  
+- `V1_TaxiLow_HelsinkiMedium` -> `8400, 7504`
+- `V2_TaxiHigh_HelsinkiMedium` -> `8400, 7504`
+- `V3_BusOnlyCarriers_HelsinkiMedium` -> `8400, 7504`
+- `V4_CarOwnership_0_HelsinkiMedium` -> `8400, 7504`
+- `R4_ParkRangers_HelsinkiMedium` -> `8400, 7504`
+- `D5_UAVMule_FastRoute_HelsinkiMedium` -> `8400, 7504`
 
-Lista completa y estado de diversificación: ver `analysis/reports/correlation_report.txt` y [Estado de diversidad](Diversity-status-es).
-
----
-
-## Gráficos clave
-
-Las 7 figuras (heatmaps Pearson/Spearman, histogramas Pearson/Spearman, scatter PCA, scatter par max-|r|, heatmap outputs) se listan y muestran con leyendas en **[Figuras](Figures-es)**. En el repo: `scenarios/analysis/figures/`.
-
-| Figura | Fichero |
-|--------|---------|
-| Heatmap Pearson (features) | heatmap_pearson.png |
-| Heatmap Spearman (features) | heatmap_spearman.png |
-| Histograma Pearson | histogram_correlations_pearson.png |
-| Histograma Spearman | histogram_correlations_spearman.png |
-| Scatter PCA | scatter_pca_regression.png |
-| Scatter par max-|r| | scatter_max_r_pair_regression.png |
-| Heatmap Pearson (outputs) | heatmap_pearson_outputs.png |  
-
----
-
-## Subpáginas (por desarrollar)
-
-- [Resultados del espacio de features](Feature-space-results-es)  
-- [Resultados de correlación](Correlation-results-es)  
-- [Resultados de distancia y similitud](Distance-results-es)  
-- [Resultados de clustering](Clustering-results-es)  
-- [Resultados de métricas de salida](Output-metrics-results-es)  
-- [Estado de diversidad](Diversity-status-es)  
+La última validación completa reportada por el usuario quedó en **56/60 OK, 4 con fallo** antes del ajuste final de `V1`, `V2`, `V4` y `R4`. Ejecutar de nuevo la simulación completa para confirmar **60/60 OK**.
 
 ---
 
 ## Ver también
 
-- [Metodología](Methodology-es) — Cómo se obtienen estos resultados  
-- [Quickstart](Quickstart-es) — Cómo regenerarlos  
-- [Visión del corpus](Corpus-overview-es) — Familias de escenarios  
+- [Metodología](Methodology-es)
+- [Figuras](Figures-es)
+- [Visión del corpus](Corpus-overview-es)
