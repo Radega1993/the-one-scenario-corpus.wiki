@@ -15,4 +15,4 @@ Check whether scenarios that differ in descriptor space also differ in network b
 
 ## Current status
 
-Output-space analysis is available and indicates remaining behavior blocks; it is considered a key line for Phase 2 benchmarking.
+Output-space analysis is available and indicates remaining behavior blocks in the current frozen baseline.

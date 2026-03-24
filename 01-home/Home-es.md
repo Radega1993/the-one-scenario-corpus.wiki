@@ -82,6 +82,3 @@ Los números oficiales del freeze se mantienen en [Final-frozen-results-es](Fina
 - [Using-corpus-in-the-one-es](Using-corpus-in-the-one-es)
 - [Data-and-artifacts-es](Data-and-artifacts-es)
 
-### Fases Futuras
-- [Benchmark-roadmap-es](Benchmark-roadmap-es)
-- [Dynamic-selector-roadmap-es](Dynamic-selector-roadmap-es)

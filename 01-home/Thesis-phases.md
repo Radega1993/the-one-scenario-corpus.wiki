@@ -1,6 +1,6 @@
 # Thesis phases
 
-Purpose: place the wiki content inside the broader thesis roadmap.
+Purpose: scope this wiki to the phase currently under publication.
 
 ## Phase 1 — Corpus and methodological baseline (current)
 
@@ -8,13 +8,6 @@ Purpose: place the wiki content inside the broader thesis roadmap.
 - Extract descriptors and validate diversity (correlation, distance, clustering, ablation).
 - Freeze a publishable baseline with declared limitations.
 
-## Phase 2 — Protocol benchmarking
+## Scope note
 
-- Execute protocol comparisons over the frozen corpus.
-- Quantify sensitivity by scenario regime and descriptor profile.
-- Connect descriptor-space diversity with output-space diversity.
-
-## Phase 3 — Dynamic scenario selector
-
-- Build a selector that recommends compact scenario subsets while preserving benchmarking power.
-- Use Phase 1 descriptors and Phase 2 performance evidence as inputs.
+This wiki version is intentionally limited to Phase 1 documentation for the current publication cycle.

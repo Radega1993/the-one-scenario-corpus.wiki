@@ -15,4 +15,4 @@ Comprobar si escenarios diferentes en espacio descriptor también difieren en co
 
 ## Estado actual
 
-El análisis de outputs está disponible y muestra bloques funcionales residuales; se considera línea clave para el benchmark de Fase 2.
+El análisis de outputs está disponible y muestra bloques funcionales residuales en el baseline congelado actual.

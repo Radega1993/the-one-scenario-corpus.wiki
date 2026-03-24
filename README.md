@@ -9,7 +9,7 @@ This folder (`.wiki-clone`) contains **Markdown pages** for the project's **GitH
 | Folder | Content | Files (EN + ES) |
 |--------|---------|------------------|
 | **01-home** | Entry point, overview, key results | Home, Home-es |
-| **02-guide** | How to run and reproduce | Quickstart, Installation, Reproducibility, Running-analysis-pipeline, Generating-figures, Using-corpus-in-the-one, Data-and-artifacts, Benchmark-roadmap, Dynamic-selector-roadmap |
+| **02-guide** | How to run and reproduce | Quickstart, Installation, Reproducibility, Running-analysis-pipeline, Generating-figures, Using-corpus-in-the-one, Data-and-artifacts |
 | **03-reference** | Methodology and feature/resource reference | Methodology, Scenario-representation, Core-vs-extended-features, Feature-selection-rationale, NaN-and-normalization-policy, Diversity-analysis-methodology, Marginal-test, Ablation-methodology, Methodological-limitations, Features-reference, Core-features, Extended-features, Full-feature-registry, Extraction-formulas, Analysis-pipeline-reference |
 | **04-results** | Correlation, diversity, figures | Results-overview, Final-frozen-results, Optimization-history, Feature-feature-analysis, Clustering-analysis, Output-space-analysis, Diversity-status, Figures |
 | **05-corpus** | Corpus design, scenario index, and family pages | Corpus-overview, Scenario-families, Corpus-versioning, Dropped-scenarios-evolution, Directory-structure, Scenario-catalog, Scenario-details, Urban/Campus/Vehicle/Rural/Disaster/Social/Traffic-scenarios |
@@ -71,8 +71,6 @@ Internal links use flat page names (e.g. `[U1](U1_CBD_Commuting_HelsinkiMedium)`
 | Generating-figures | Generating-figures-es | 02-guide |
 | Using-corpus-in-the-one | Using-corpus-in-the-one-es | 02-guide |
 | Data-and-artifacts | Data-and-artifacts-es | 02-guide |
-| Benchmark-roadmap | Benchmark-roadmap-es | 02-guide |
-| Dynamic-selector-roadmap | Dynamic-selector-roadmap-es | 02-guide |
 | Methodology | Methodology-es | 03-reference |
 | Scenario-representation | Scenario-representation-es | 03-reference |
 | Core-vs-extended-features | Core-vs-extended-features-es | 03-reference |

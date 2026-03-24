@@ -1,6 +1,6 @@
 # Fases de la tesis
 
-Propósito: ubicar el contenido de la wiki dentro del roadmap global de la tesis.
+Propósito: acotar esta wiki a la fase actualmente en publicación.
 
 ## Fase 1 — Corpus y baseline metodológico (actual)
 
@@ -8,13 +8,6 @@ Propósito: ubicar el contenido de la wiki dentro del roadmap global de la tesis
 - Extraer descriptores y validar diversidad (correlación, distancia, clustering, ablation).
 - Congelar un baseline publicable con limitaciones declaradas.
 
-## Fase 2 — Benchmark de protocolos
+## Nota de alcance
 
-- Ejecutar comparativas de protocolos sobre el corpus congelado.
-- Cuantificar sensibilidad por régimen de escenario y perfil descriptor.
-- Conectar diversidad en espacio de features con diversidad en espacio de outputs.
-
-## Fase 3 — Selector dinámico de escenarios
-
-- Construir un selector que recomiende subconjuntos compactos preservando poder de benchmark.
-- Usar como entrada los descriptores de Fase 1 y la evidencia de rendimiento de Fase 2.
+Esta versión de la wiki se limita intencionalmente a la documentación de Fase 1 para el ciclo actual de publicación.

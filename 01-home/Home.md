@@ -82,6 +82,3 @@ Official frozen numbers are maintained in [Final-frozen-results](Final-frozen-re
 - [Using-corpus-in-the-one](Using-corpus-in-the-one)
 - [Data-and-artifacts](Data-and-artifacts)
 
-### Future Phases
-- [Benchmark-roadmap](Benchmark-roadmap)
-- [Dynamic-selector-roadmap](Dynamic-selector-roadmap)
