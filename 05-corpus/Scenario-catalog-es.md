@@ -4,7 +4,14 @@
 
 ---
 
-Índice de los **60 escenarios** de corpus_v1. Cada escenario es un fichero `.settings`. Para la **descripción detallada de cada escenario** (propósito, movilidad, parámetros clave, tráfico): ver **[Detalle de escenarios](Scenario-details-es)**.
+Índice de los **60 escenarios** de corpus_v1. Cada escenario es un fichero `.settings`.
+
+La organización del catálogo es de dos niveles:
+
+1. Índices por familia (`Urban`, `Campus`, ...).
+2. Fichas por escenario con estructura fija (visión general, objetivo, configuración core, movilidad, tráfico, rasgos diferenciales, top-3 de similitud, outputs si aplica).
+
+Para la documentación por escenario, ver **[Detalle de escenarios](Scenario-details-es)**.
 
 ---
 

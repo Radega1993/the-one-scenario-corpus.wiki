@@ -80,5 +80,9 @@ Los reportes del ONE (p. ej. `*_MessageStatsReport.txt`) se escriben en el direc
 ## Ver también
 
 - [Quickstart](Quickstart-es) — Todos los comandos
+- [Running-analysis-pipeline-es](Running-analysis-pipeline-es)
+- [Generating-figures-es](Generating-figures-es)
+- [Using-corpus-in-the-one-es](Using-corpus-in-the-one-es)
+- [Data-and-artifacts-es](Data-and-artifacts-es)
 - [Instalación](Installation-es) — Configuración inicial
 - [Referencia del pipeline](Analysis-pipeline-reference-es) — Fases y artefactos en detalle

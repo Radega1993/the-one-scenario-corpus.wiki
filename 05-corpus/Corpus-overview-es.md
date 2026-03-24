@@ -68,6 +68,9 @@ En conjunto evitan un único escenario “válido para todo” y obligan a los p
 
 ## Ver también
 
+- [Scenario-families-es](Scenario-families-es) — Resumen por familia
+- [Corpus-versioning-es](Corpus-versioning-es) — Conjunto oficial congelado y reglas de evolución
+- [Dropped-scenarios-evolution-es](Dropped-scenarios-evolution-es) — Motivos de descarte/movimiento
 - [Metodología](Methodology-es) — Cómo se diseñan escenarios y features  
 - [Resumen de resultados](Results-overview-es) — Correlación y diversidad  
 - [Quickstart](Quickstart-es) — Cómo ejecutar escenarios y análisis  

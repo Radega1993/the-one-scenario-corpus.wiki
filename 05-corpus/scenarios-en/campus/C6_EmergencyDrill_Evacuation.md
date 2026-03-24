@@ -13,7 +13,7 @@ This scenario models an **emergency drill / evacuation** with **fast, directiona
 
 ### 2. Scenario configuration (core features)
 
-Values below come from `analysis/data/features.csv` (raw) and the mapping to the 24-core subset.
+Values below come from `analysis/data/features.csv` (raw) and the mapping to the 23-core subset.
 
 | Feature | Value | Comment |
 |---------|-------|---------|
@@ -89,9 +89,9 @@ This scenario is included as the **directional evacuation** campus case:
 - **Smaller messages** (10–50 kB) at relatively high rate (10–30 s).  
 - Short scenario (2 h) modeling an evacuation drill window.
 
-### 8. Correlation with other scenarios (core 24)
+### 8. Correlation with other scenarios (core 23)
 
-Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.csv`):
+Using the **23-core feature space** (`analysis/data/correlation_pearson_core23.csv`):
 
 - **Most similar (top 3):**
   - S2_WeakCommunities_HighMixing — r ≈ **0.15**  
@@ -108,9 +108,9 @@ Correlations are generally low because C8 combines a **rare mobility model (Line
 
 ### 9. Cluster assignment
 
-In the **Ward k=7 clustering** on the 24-core feature space (`analysis/data/cluster_assignments_core24.csv`), this scenario belongs to:
+In the **Ward k=7 clustering** on the 23-core feature space (`analysis/data/cluster_assignments_core23.csv`), this scenario belongs to:
 
-- **Cluster 7** — long-stay / stress / outlier-like scenarios (cluster-level interpretation; C8 groups with several stress regimes in core24 clustering).
+- **Cluster 7** — long-stay / stress / outlier-like scenarios (cluster-level interpretation; C8 groups with several stress regimes in core23 clustering).
 
 ### 10. Simulation outputs (optional)
 

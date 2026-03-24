@@ -6,7 +6,7 @@
 
 Esta página documenta los **46 features** utilizados para el análisis de correlación y diversidad, y los **settings que no se utilizan** en el vector de features, con el motivo en cada caso.
 
-Se distingue un **conjunto core de 24 features** (para validación de diversidad y paper) y el **conjunto extendido de 46** (para exploración y dashboard). Metodología: `analysis/reports/features_core_vs_extended.md`. El vector se extrae con `run_analysis.py` (fase `features`). El informe se genera con `--phase features_report` y se escribe en `analysis/reports/features_report.txt` y `features_report.md`.
+Se distingue un **conjunto core de 23 features** (para validación de diversidad y paper) y el **conjunto extendido de 46** (para exploración y dashboard). Metodología: `analysis/reports/features_core_vs_extended.md`. El vector se extrae con `run_analysis.py` (fase `features`). El informe se genera con `--phase features_report` y se escribe en `analysis/reports/features_report.txt` y `features_report.md`.
 
 ---
 

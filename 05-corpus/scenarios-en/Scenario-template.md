@@ -13,7 +13,7 @@ Short description of what the scenario models and why it exists in the corpus.
 
 ### 2. Scenario configuration (core features)
 
-Summary of the 24 core features for this scenario.
+Summary of the 23 core features for this scenario.
 
 | Feature | Value | Comment |
 |---------|-------|---------|
@@ -40,7 +40,6 @@ Summary of the 24 core features for this scenario.
 | pattern_hub_target | {{0/1}} | Hub-target traffic |
 | workDayLength | {{value}} | Work day length (s or h) |
 | ownCarProb | {{value}} | Car ownership probability |
-| clusterRange_mean | {{value/NaN}} | Mean cluster radius (m) |
 
 ### 3. Mobility model
 
@@ -66,9 +65,9 @@ Bullet list of what makes this scenario different from the rest of the corpus, e
 - Short TTL and small buffers (stress on congestion).
 - Presence of buses as data mules.
 
-### 6. Correlation with other scenarios (core 24)
+### 6. Correlation with other scenarios (core 23)
 
-Top similar and dissimilar scenarios using the 24-core feature space:
+Top similar and dissimilar scenarios using the 23-core feature space:
 
 - **Most similar (top 3):**
   - {{Scenario}} — r = {{value}}
@@ -79,7 +78,7 @@ Top similar and dissimilar scenarios using the 24-core feature space:
   - {{Scenario}} — r = {{value}}
   - {{Scenario}} — r = {{value}}
 
-Reference: `analysis/reports/correlation_core24_report.txt`.
+Reference: `analysis/reports/correlation_core23_report.txt`.
 
 ### 7. Cluster assignment
 
@@ -99,11 +98,12 @@ This helps visualise where the scenario lies in the diversity map.
 
 ### 9. Additional non-core parameters (optional but useful)
 
-List any parameters that are important for interpreting the scenario but are not in the 24-core feature set, e.g.:
+List any parameters that are important for interpreting the scenario but are not in the 23-core feature set, e.g.:
 
 - `nrOfOffices = {{value}}`
 - `nrOfMeetingSpots = {{value}}`
 - `probGoShoppingAfterWork = {{value}}`
+- `clusterRange_mean = {{value/NaN}}`
 
 ### 10. Simulation outputs (optional)
 

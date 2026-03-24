@@ -16,37 +16,48 @@ Estado actual de los **criterios de diversidad** y acciones realizadas para redu
 
 ---
 
-## Estado actual (46 features completos)
+## Estado actual (freeze final optimizado)
 
 | Criterio | Estado |
 |----------|--------|
-| Pares con \|r\| < 0,7 | **96,2 %** (objetivo ≥95 %) ✓ |
-| Pares con \|r\| ≥ 0,7 | 92 (3,8 %) |
-| Distancia coseno mínima | **0,0402** (3 pares &lt; 0,05) |
-| Silhouette (k=7) | **0,333** (objetivo > 0,3) ✓ |
+| Pares con \|r\| < 0,7 (core 23) | **96,7 %** |
+| Pares con \|r\| ≥ 0,7 (core 23) | 58 (3,3 %) |
+| Distancia coseno mínima (core 23) | **0,0152** |
+| Silhouette (k=7, core 23) | **0,2681** |
+| Pares con \|r\| ≥ 0,7 (46 features) | 46 (2,6 %) |
 
-**Ablación (17 vs 24 vs 46):** El core 24 da la mejor Silhouette (0,41); el conjunto completo de 46 da menos pares con |r| alto (3,8 %). Ver `analysis/reports/ablation_report.txt` y `data/ablation_metrics.csv`.
+**Ablación (17 vs 23 vs 46):** 17: 63 pares (3,6 %), silhouette 0,2215; 23: 58 pares (3,3 %), silhouette 0,2681; 46: 46 pares (2,6 %), silhouette 0,2929. Ver `analysis/reports/ablation_report.txt` y `data/ablation_metrics.csv`.
+
+---
+
+## Baseline inicial vs final optimizado
+
+- Core-23 pares altos: `93 -> 58`.
+- Full-46 pares altos: `57 -> 46`.
+- Full-46 silhouette: `0,2924 -> 0,2929`.
+- Full-46 coseno mínimo: `0,0585 -> 0,0620`.
+
+---
+
+## Limitaciones declaradas
+
+- Persisten pares con correlación alta.
+- El silhouette del core-23 es moderado en el freeze final (`0,2681`).
+- Se mantiene una dependencia feature-feature alta: `mm_WDM <-> mm_Bus = 0,9393`.
 
 ---
 
 ## Pares demasiado correlacionados
 
-Hay **92 pares** con |r| ≥ 0,7. Ejemplos (lista completa en `analysis/reports/correlation_report.txt`):
-
-- T1_ManySmallMsgs ↔ T9_BufferStress (r ≈ 0,96)
-- R5_MountainRescue ↔ D6_ShortTtlCritical (r ≈ 0,95)
-- S3_PeriodicMeetings ↔ T5_VeryLongTtl_6to24h (r ≈ 0,96)
-- … y 89 más.
+Hay **93 pares** con |r| ≥ 0,7 en core 23 (lista completa en `analysis/reports/correlation_core23_report.txt`).
 
 ---
 
 ## Escenarios a diversificar / decisiones tomadas
 
-- La lista de escenarios que aparecen en pares con |r| alto o en clusters densos está en **`analysis/reports/scenarios_to_diversify.txt`**.
+- La lista de escenarios que aparecen en pares con |r| alto en el core está en **`analysis/reports/scenarios_to_diversify_core23.txt`**.
 - **Diversificación** = modificar los `.settings` (speed, waitTime, transmitRange, workDayLength, TTL, buffer, nrOfOffices, nrOfMeetingSpots, etc.) para alejar el escenario en el espacio de features.
-- Se añadieron **escenarios radicales** (R9–R12, T11–T15, D9, etc.) para aumentar la diversidad; se han aplicado clustering y diversificación por pares en pasos previos (ver [ROADMAP](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/ROADMAP.md)).
-
-*(Actualizar esta sección cuando se completen nuevos pasos de diversificación.)*
+- Estado metodológico: **freeze con limitaciones declaradas**. Es un baseline publicable, no un corpus óptimo final.
 
 ---
 

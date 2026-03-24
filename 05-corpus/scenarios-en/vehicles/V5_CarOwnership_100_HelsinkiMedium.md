@@ -13,7 +13,7 @@ Full car ownership: all agents use cars. Alters contact patterns vs pedestrian/b
 
 ### 2. Scenario configuration (core features)
 
-Values below come from `analysis/data/features.csv` (raw) and the mapping to the 24-core subset.
+Values below come from `analysis/data/features.csv` (raw) and the mapping to the 23-core subset.
 
 | Feature | Value | Comment |
 |---------|-------|---------|
@@ -75,9 +75,9 @@ This scenario represents a **vehicular communication regime** contributing diver
 - Tests protocol behaviour under vehicular relays and route-based mobility.
 - Complements Urban (shared Helsinki map) with distinct mobility levers.
 
-### 8. Correlation with other scenarios (core 24)
+### 8. Correlation with other scenarios (core 23)
 
-Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.csv`):
+Using the **23-core feature space** (`analysis/data/correlation_pearson_core23.csv`):
 
 - **Most similar (top 3):**
   - U1_CBD_Commuting_HelsinkiMedium — r ≈ **0.76**
@@ -88,7 +88,7 @@ Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.c
   - D5_UAVMule_FastRoute_HelsinkiMedium — r ≈ **0.03**
   - S1_StrongCommunities_SeparateClusters — r ≈ **0.04**
 
-Full pairwise correlations are available in `analysis/reports/correlation_core24_report.txt` and `analysis/data/correlation_pearson_core24.csv`.
+Full pairwise correlations are available in `analysis/reports/correlation_core23_report.txt` and `analysis/data/correlation_pearson_core23.csv`.
 
 **Interpretation**
 
@@ -96,7 +96,7 @@ Similar scenarios share structural levers (MapRoute, Bus, WDM, density). Near-ze
 
 ### 9. Cluster assignment
 
-In the **Ward k=7 clustering** on the 24-core feature space (`cluster_assignments_core24.csv`), this scenario belongs to:
+In the **Ward k=7 clustering** on the 23-core feature space (`cluster_assignments_core23.csv`), this scenario belongs to:
 
 - **Cluster 1**.
 

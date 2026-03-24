@@ -4,7 +4,14 @@
 
 ---
 
-Index of all **60 scenarios** in corpus_v1. Each scenario is one `.settings` file. For a **detailed description of each scenario** (purpose, mobility, key parameters, traffic): see **[Scenario details](Scenario-details)**.
+Index of all **60 scenarios** in corpus_v1. Each scenario is one `.settings` file.
+
+Catalog organization is two-level:
+
+1. Family index pages (`Urban`, `Campus`, ...).
+2. Per-scenario sheets with a fixed structure (overview, objective, core configuration, mobility, traffic, distinguishing features, top-3 similarity, outputs if available).
+
+For scenario-level documentation, see **[Scenario details](Scenario-details)**.
 
 ---
 

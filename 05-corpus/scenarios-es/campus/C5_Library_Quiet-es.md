@@ -13,7 +13,7 @@ Este escenario modela una **biblioteca tranquila**: las personas permanecen sent
 
 ### 2. Configuración del escenario (features core)
 
-Los valores provienen de `analysis/data/features.csv` (raw) y del mapeo al subconjunto core de 24.
+Los valores provienen de `analysis/data/features.csv` (raw) y del mapeo al subconjunto core de 23.
 
 | Feature | Valor | Comentario |
 |---------|-------|------------|
@@ -91,9 +91,9 @@ Complementa día de exámenes (C2) y hackathon (C3) aportando un baseline “tra
 - TTL largo y tasa de mensajes moderada.  
 - RandomWaypoint en espacio libre, un grupo (baseline limpio de campus long-stay).
 
-### 8. Correlación con otros escenarios (core 24)
+### 8. Correlación con otros escenarios (core 23)
 
-Usando el espacio de **24 features core** (`analysis/data/correlation_pearson_core24.csv`):
+Usando el espacio de **23 features core** (`analysis/data/correlation_pearson_core23.csv`):
 
 - **Más similares (top 3):**
   - C3_Hackathon_24h — r ≈ **0.88**  
@@ -110,7 +110,7 @@ La similitud con **C2/C3** está impulsada por el régimen compartido de estanci
 
 ### 9. Asignación de cluster
 
-En el clustering Ward k=7 sobre el espacio core 24 (`analysis/data/cluster_assignments_core24.csv`):
+En el clustering Ward k=7 sobre el espacio core 23 (`analysis/data/cluster_assignments_core23.csv`):
 
 - **Cluster 7** — escenarios de estancias largas / baja movilidad / estrés (incluye C2/C3/C7/C8, entre otros).
 

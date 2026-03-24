@@ -13,7 +13,7 @@ Este escenario modela un **evento de estadio con olas de entrada y salida**: la 
 
 ### 2. Configuración del escenario (features core)
 
-Los valores provienen de `analysis/data/features.csv` (raw) y del mapeo al subconjunto core de 24.
+Los valores provienen de `analysis/data/features.csv` (raw) y del mapeo al subconjunto core de 23.
 
 | Feature | Valor | Comentario |
 |---------|-------|------------|
@@ -94,9 +94,9 @@ Sirve como referencia para **carga y mezcla impulsadas por bursts**, complementa
 - Multitud mayor (80 nodos) en 1000×800 m frente a otros escenarios de campus.  
 - Diseñado para tensionar **tráfico burst** y **overhead epidémico** más que store-carry-forward a largo plazo.
 
-### 8. Correlación con otros escenarios (core 24)
+### 8. Correlación con otros escenarios (core 23)
 
-Usando el espacio de **24 features core** (`analysis/data/correlation_pearson_core24.csv`):
+Usando el espacio de **23 features core** (`analysis/data/correlation_pearson_core23.csv`):
 
 - **Más similares (top 3):**
   - T8_BurstTraffic_TimeWindows — r ≈ **0.93**  
@@ -107,7 +107,7 @@ Usando el espacio de **24 features core** (`analysis/data/correlation_pearson_co
   - R8_IntermittentPower — r ≈ **0.00**  
   - C5_Library_Quiet — r ≈ **0.01**
 
-Referencias: `analysis/reports/correlation_core24_report.txt` y `analysis/data/correlation_pearson_core24.csv`.
+Referencias: `analysis/reports/correlation_core23_report.txt` y `analysis/data/correlation_pearson_core23.csv`.
 
 **Interpretación**
 
@@ -115,7 +115,7 @@ C4 es muy similar a **T8_BurstTraffic_TimeWindows** porque ambos están dominado
 
 ### 9. Asignación de cluster
 
-En el clustering Ward k=7 sobre el espacio core 24 (`analysis/data/cluster_assignments_core24.csv`):
+En el clustering Ward k=7 sobre el espacio core 23 (`analysis/data/cluster_assignments_core23.csv`):
 
 - **Cluster 4** — escenarios impulsados por ventanas/bursts (interpretación por composición; incluye patrones tipo T8).
 

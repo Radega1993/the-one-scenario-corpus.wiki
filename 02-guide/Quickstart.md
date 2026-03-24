@@ -38,7 +38,7 @@ If the scenario corpus is a **separate repo**, run the ONE from its repo and poi
 ./one.sh -b 1 scenarios/corpus_v1/01_urban/U1_CBD_Commuting_HelsinkiMedium.settings
 ```
 
-**Run all 70 scenarios** (from the ONE root, or from the repo that contains `scenarios/`):
+**Run all 60 scenarios** (from the ONE root, or from the repo that contains `scenarios/`):
 
 ```bash
 python3 scenarios/analysis/run_all_scenarios.py --corpus corpus_v1

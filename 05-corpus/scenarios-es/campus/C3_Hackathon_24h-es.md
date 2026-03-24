@@ -13,7 +13,7 @@ Este escenario modela un **hackathon de 24 horas** en un campus: los participant
 
 ### 2. Configuración del escenario (features core)
 
-Los valores provienen de `analysis/data/features.csv` (raw) y del mapeo al subconjunto core de 24.
+Los valores provienen de `analysis/data/features.csv` (raw) y del mapeo al subconjunto core de 23.
 
 | Feature | Valor | Comentario |
 |---------|-------|------------|
@@ -94,9 +94,9 @@ Se usa para comparar el comportamiento **duración extendida / baja movilidad** 
 - **TTL largo (3200)** para que los mensajes persistan a lo largo de muchos ciclos de movimiento.  
 - Mismo **RandomWaypoint en espacio libre**, un grupo y un flujo que C1/C2; se diferencia por duración y por pausa/velocidad extremas.
 
-### 8. Correlación con otros escenarios (core 24)
+### 8. Correlación con otros escenarios (core 23)
 
-Usando el espacio de **24 features core** (`analysis/data/correlation_pearson_core24.csv`):
+Usando el espacio de **23 features core** (`analysis/data/correlation_pearson_core23.csv`):
 
 - **Más similares (top 3):**
   - C2_ExamDay_LongStays — r ≈ **0.91**  
@@ -107,7 +107,7 @@ Usando el espacio de **24 features core** (`analysis/data/correlation_pearson_co
   - T2_FewHugeMsgs_LowRate — r ≈ **0.00**  
   - R9_ExtremeRange_200m — r ≈ **-0.01**
 
-Referencias: `analysis/reports/correlation_core24_report.txt` y `analysis/data/correlation_pearson_core24.csv`.
+Referencias: `analysis/reports/correlation_core23_report.txt` y `analysis/data/correlation_pearson_core23.csv`.
 
 **Interpretación**
 
@@ -115,7 +115,7 @@ La alta similitud con **C2** y **C7** se debe al perfil compartido: campus, Rand
 
 ### 9. Asignación de cluster
 
-En el clustering Ward k=7 sobre el espacio core 24 (`analysis/data/cluster_assignments_core24.csv`):
+En el clustering Ward k=7 sobre el espacio core 23 (`analysis/data/cluster_assignments_core23.csv`):
 
 - **Cluster 7** — escenarios de estancias largas / baja movilidad / estrés (con C2, C5, C6, R1, R3 y varios T/D).
 

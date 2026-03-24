@@ -68,6 +68,9 @@ Together they avoid a single “one size fits all” scenario and force protocol
 
 ## See also
 
+- [Scenario-families](Scenario-families) — Family-level summary table
+- [Corpus-versioning](Corpus-versioning) — Official frozen set and evolution rules
+- [Dropped-scenarios-evolution](Dropped-scenarios-evolution) — Why scenarios were moved out
 - [Methodology](Methodology) — How scenarios and features are designed  
 - [Results overview](Results-overview) — Correlation and diversity results  
 - [Quickstart](Quickstart) — How to run scenarios and analysis  

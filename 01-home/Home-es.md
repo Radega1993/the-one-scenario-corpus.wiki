@@ -4,98 +4,84 @@
 
 ---
 
-## Resumen
+## En 2 Minutos
 
-**the-one-scenario-corpus** es un **corpus de escenarios y pipeline de análisis** para el simulador [The ONE](https://akeranen.github.io/the-one/) (Opportunistic Network Environment). Proporciona:
+Este proyecto ofrece un corpus reproducible para investigación DTN/OppNets en The ONE, junto con un pipeline de análisis y documentación lista para paper.
 
-- **60 escenarios de simulación** (ficheros `.settings`) organizados en 7 familias
-- **Extracción de features, análisis de correlación, clustering y validación basada en outputs**
-- **Un dashboard interactivo** para explorar resultados
+Estado actual para publicación:
 
-El objetivo es ofrecer un **benchmark reproducible** con **escenarios diversos y no redundantes** para evaluar protocolos de enrutamiento en redes oportunistas (DTN/OppNets)—por ejemplo para tesis o artículos.
-
----
-
-## Por qué existe este corpus
-
-- Los protocolos de enrutamiento deben probarse en escenarios **variados**; si todos son linealmente similares, los resultados son redundantes.
-- Construimos un **vector de features** por escenario a partir de su `.settings` y comprobamos la **correlación** y **distancia** entre escenarios para que el corpus sea **diverso** y útil como benchmark.
-- Criterios: baja correlación lineal (|r| < 0,7), distancia coseno mínima entre escenarios y (opcionalmente) clustering y análisis basado en outputs.
+- **60 escenarios** en **7 familias**
+- Análisis de diversidad en espacios **full-46** y **core-23**
+- Freeze declarado como **baseline final optimizado** (publicable, no óptimo final)
 
 ---
 
-## Estado actual
-
-| Concepto | Valor |
-|----------|--------|
-| **Corpus** | corpus_v1 |
-| **Escenarios** | 60 |
-| **Familias** | 7 (Urban, Campus, Vehicles, Rural, Disaster, Social, Traffic) |
-| **Features core (diversidad)** | 24 |
-| **Features extendidas** | 46 |
-| **Implementado** | Extracción de features, normalización, correlación Pearson/Spearman, distancia coseno y euclídea, clustering Ward, figuras, métricas de salida, dashboard |
-
----
-
-## Resultados clave (ejecución actual — core 24)
-
-La referencia de diversidad y benchmark usa las **24 features core** (ver [Referencia de features](Features-reference-es)).
+## Snapshot Final (oficial)
 
 | Métrica | Valor |
-|--------|--------|
-| **Escenarios** | 60 |
-| **Features core (d)** | 24 |
-| **Pearson max \|r\|** | **0,9708** (U11↔U12) |
-| **Pares con \|r\| ≥ 0,7** | **88 (5,0 %)** |
-| **Pares con \|r\| < 0,7** | **95,0 %** |
-| **Objetivo** | \|r\| < 0,7 en ≥95 % de pares |
-| **Distancia coseno mín.** | **0,0295** |
-| **Silhouette (k=7)** | **0,3227** |
+|------|--------|
+| full-46 max \|r\| | `0.9377` |
+| full-46 pares \|r\| >= 0,7 | `46/1770 (2,6%)` |
+| full-46 coseno mínimo | `0.0620` |
+| full-46 silhouette (Ward k=7) | `0.2929` |
+| core-23 max \|r\| | `0.9829` |
+| core-23 pares \|r\| >= 0,7 | `58/1770 (3,3%)` |
+| core-23 silhouette (Ward k=7) | `0.2681` |
+| feature-feature core | `mm_WDM <-> mm_Bus = 0.9393` |
 
-**Criterios de diversidad:** Evaluados en espacio core 24. 10 escenarios se movieron a `corpus_dropped_v1/` (alta correlación / redundancia narrativa). Ver [Resumen de resultados](Results-overview-es) y [Estado de diversidad](Diversity-status-es).
-
----
-
-## Gráficos clave
-
-Las 7 figuras se generan con el pipeline y están en `scenarios/analysis/figures/`. Página completa con leyendas, informes y datos: **[Figuras](Figures-es)**.
-
-| Figura | Descripción |
-|--------|-------------|
-| **Heatmap Pearson** | Correlación entre vectores de features (60×60) |
-| **Heatmap Spearman** | Correlación de rangos entre vectores de features |
-| **Histograma Pearson** | Distribución del |r| por pares (objetivo: mayoría &lt; 0,7) |
-| **Histograma Spearman** | Distribución del |r| de Spearman |
-| **Scatter PCA** | Proyección 2D de escenarios en el espacio de features |
-| **Scatter par max-|r|** | Los dos escenarios más correlacionados |
-| **Heatmap outputs** | Correlación entre métricas de salida (delivery, latency, overhead, drops) |
-
-![Heatmap Pearson](https://github.com/Radega1993/the-one-scenario-corpus/raw/main/scenarios/analysis/figures/heatmap_pearson.png)  
-![Histograma Pearson](https://github.com/Radega1993/the-one-scenario-corpus/raw/main/scenarios/analysis/figures/histogram_correlations_pearson.png)  
-![Scatter PCA](https://github.com/Radega1993/the-one-scenario-corpus/raw/main/scenarios/analysis/figures/scatter_pca_regression.png)  
-![Heatmap outputs](https://github.com/Radega1993/the-one-scenario-corpus/raw/main/scenarios/analysis/figures/heatmap_pearson_outputs.png)
-
-*También: [Heatmap Spearman](https://github.com/Radega1993/the-one-scenario-corpus/raw/main/scenarios/analysis/figures/heatmap_spearman.png), [Histograma Spearman](https://github.com/Radega1993/the-one-scenario-corpus/raw/main/scenarios/analysis/figures/histogram_correlations_spearman.png), [Scatter par max-r](https://github.com/Radega1993/the-one-scenario-corpus/raw/main/scenarios/analysis/figures/scatter_max_r_pair_regression.png) — ver [Figuras](Figures-es) para todas con leyendas.*
+Los números oficiales del freeze se mantienen en [Final-frozen-results-es](Final-frozen-results-es).
 
 ---
 
-## Enlaces rápidos
+## Enfoque de Investigación
 
-| Página | Descripción |
-|--------|-------------|
-| [Quickstart](Quickstart-es) | Instalar, ejecutar escenarios, pipeline, dashboard |
-| [Metodología](Methodology-es) | Diseño de escenarios y features; correlación, distancia, clustering |
-| [Referencia de features](Features-reference-es) | 24 features core (descripción, origen); settings usados y por qué |
-| [Resumen de resultados](Results-overview-es) | Hallazgos principales y enlaces a resultados detallados |
-| [Figuras](Figures-es) | Las 7 figuras, informes y datos (con imágenes) |
-| [Visión del corpus](Corpus-overview-es) | Familias y diseño global del corpus |
+- Construir un conjunto de escenarios amplio para benchmark sin colapso por redundancia lineal.
+- Mantener una metodología transparente (features, NaN/normalización, correlación, clustering, ablation).
+- Garantizar trazabilidad desde los `.settings` hasta los artefactos y conclusiones.
 
 ---
 
-## Cómo empezar
+## Navegación Rápida
 
-1. **Clonar** el repositorio (y tener el simulador The ONE compilado).
-2. Seguir **[Quickstart](Quickstart-es)** para ejecutar escenarios y el pipeline de análisis.
-3. Abrir el **dashboard**: `streamlit run scenarios/analysis/dashboard.py`
+### Visión del Proyecto
+- [Research-goals-es](Research-goals-es)
+- [Thesis-phases-es](Thesis-phases-es)
+- [Contributions-es](Contributions-es)
+- [Repository-structure-es](Repository-structure-es)
 
-Para documentación completa, ver el [README](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/README.md) en el repo.
+### Corpus
+- [Corpus-overview-es](Corpus-overview-es)
+- [Scenario-families-es](Scenario-families-es)
+- [Corpus-versioning-es](Corpus-versioning-es)
+- [Dropped-scenarios-evolution-es](Dropped-scenarios-evolution-es)
+- [Scenario-catalog-es](Scenario-catalog-es)
+
+### Metodología
+- [Scenario-representation-es](Scenario-representation-es)
+- [Core-vs-extended-features-es](Core-vs-extended-features-es)
+- [Feature-selection-rationale-es](Feature-selection-rationale-es)
+- [NaN-and-normalization-policy-es](NaN-and-normalization-policy-es)
+- [Diversity-analysis-methodology-es](Diversity-analysis-methodology-es)
+- [Marginal-test-es](Marginal-test-es)
+- [Ablation-methodology-es](Ablation-methodology-es)
+- [Methodological-limitations-es](Methodological-limitations-es)
+
+### Resultados
+- [Results-overview-es](Results-overview-es)
+- [Final-frozen-results-es](Final-frozen-results-es)
+- [Optimization-history-es](Optimization-history-es)
+- [Feature-feature-analysis-es](Feature-feature-analysis-es)
+- [Clustering-analysis-es](Clustering-analysis-es)
+- [Output-space-analysis-es](Output-space-analysis-es)
+- [Figures-es](Figures-es)
+
+### Reproducibilidad
+- [Quickstart-es](Quickstart-es)
+- [Running-analysis-pipeline-es](Running-analysis-pipeline-es)
+- [Generating-figures-es](Generating-figures-es)
+- [Using-corpus-in-the-one-es](Using-corpus-in-the-one-es)
+- [Data-and-artifacts-es](Data-and-artifacts-es)
+
+### Fases Futuras
+- [Benchmark-roadmap-es](Benchmark-roadmap-es)
+- [Dynamic-selector-roadmap-es](Dynamic-selector-roadmap-es)

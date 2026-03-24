@@ -13,7 +13,7 @@ Tiny buffer (256 KB). Severe buffer stress.
 
 ### 2. Scenario configuration (core features)
 
-Values below come from `analysis/data/features.csv` (raw) and the mapping to the 24-core subset.
+Values below come from `analysis/data/features.csv` (raw) and the mapping to the 23-core subset.
 
 | Feature | Value | Comment |
 |---------|-------|---------|
@@ -75,9 +75,9 @@ This scenario represents a **traffic/resource regime** contributing diversity in
 - Distinct lever (size, rate, TTL, buffer, transmit speed, pattern) per scenario.
 - Complements other families by isolating traffic and resource effects.
 
-### 8. Correlation with other scenarios (core 24)
+### 8. Correlation with other scenarios (core 23)
 
-Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.csv`):
+Using the **23-core feature space** (`analysis/data/correlation_pearson_core23.csv`):
 
 - **Most similar (top 3):**
   - D9_Critical_1minTTL — r ≈ **0.92**
@@ -88,7 +88,7 @@ Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.c
   - R9_ExtremeRange_200m — r ≈ **0.00**
   - R8_IntermittentPower — r ≈ **0.00**
 
-Full pairwise correlations are available in `analysis/reports/correlation_core24_report.txt` and `analysis/data/correlation_pearson_core24.csv`.
+Full pairwise correlations are available in `analysis/reports/correlation_core23_report.txt` and `analysis/data/correlation_pearson_core23.csv`.
 
 **Interpretation**
 
@@ -96,7 +96,7 @@ Similar scenarios share structural levers (event rate, size, TTL, buffer). Near-
 
 ### 9. Cluster assignment
 
-In the **Ward k=7 clustering** on the 24-core feature space (`cluster_assignments_core24.csv`), this scenario belongs to:
+In the **Ward k=7 clustering** on the 23-core feature space (`cluster_assignments_core23.csv`), this scenario belongs to:
 
 - **Cluster 7**.
 

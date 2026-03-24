@@ -13,7 +13,7 @@ Este escenario modela un **simulacro de emergencia / evacuación** con **movimie
 
 ### 2. Configuración del escenario (features core)
 
-Los valores provienen de `analysis/data/features.csv` (raw) y del mapeo al subconjunto core de 24.
+Los valores provienen de `analysis/data/features.csv` (raw) y del mapeo al subconjunto core de 23.
 
 | Feature | Valor | Comentario |
 |---------|-------|------------|
@@ -89,9 +89,9 @@ Este escenario se incluye como caso campus de **evacuación direccional**:
 - **Mensajes pequeños** (10–50 kB) con tasa relativamente alta (10–30 s).  
 - Escenario corto (2 h) que modela una ventana de simulacro.
 
-### 8. Correlación con otros escenarios (core 24)
+### 8. Correlación con otros escenarios (core 23)
 
-Usando el espacio de **24 features core** (`analysis/data/correlation_pearson_core24.csv`):
+Usando el espacio de **23 features core** (`analysis/data/correlation_pearson_core23.csv`):
 
 - **Más similares (top 3):**
   - S2_WeakCommunities_HighMixing — r ≈ **0.15**  
@@ -108,9 +108,9 @@ En general las correlaciones son bajas porque C8 combina un **modelo de movilida
 
 ### 9. Asignación de cluster
 
-En el clustering Ward k=7 sobre el espacio core 24 (`analysis/data/cluster_assignments_core24.csv`):
+En el clustering Ward k=7 sobre el espacio core 23 (`analysis/data/cluster_assignments_core23.csv`):
 
-- **Cluster 7** — escenarios de estrés / outliers (interpretación a nivel de cluster; C8 agrupa con varios regímenes extremos en el clustering core24).
+- **Cluster 7** — escenarios de estrés / outliers (interpretación a nivel de cluster; C8 agrupa con varios regímenes extremos en el clustering core23).
 
 ### 10. Outputs de simulación (opcional)
 

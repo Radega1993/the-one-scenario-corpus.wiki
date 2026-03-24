@@ -13,7 +13,7 @@ This scenario models a **24-hour hackathon** on a campus: participants stay at d
 
 ### 2. Scenario configuration (core features)
 
-Values below come from `analysis/data/features.csv` (raw) and the mapping to the 24-core subset.
+Values below come from `analysis/data/features.csv` (raw) and the mapping to the 23-core subset.
 
 | Feature | Value | Comment |
 |---------|-------|---------|
@@ -94,9 +94,9 @@ It is used to compare **extended-duration, low-mobility** behavior against exam-
 - **Long TTL (3200)** so messages can persist across many movement cycles.  
 - Same **free-space RandomWaypoint**, single group, single stream as C1/C2; differentiated by duration and extreme pause/speed.
 
-### 8. Correlation with other scenarios (core 24)
+### 8. Correlation with other scenarios (core 23)
 
-Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.csv`):
+Using the **23-core feature space** (`analysis/data/correlation_pearson_core23.csv`):
 
 - **Most similar (top 3):**
   - C2_ExamDay_LongStays — r ≈ **0.91**  
@@ -107,7 +107,7 @@ Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.c
   - T2_FewHugeMsgs_LowRate — r ≈ **0.00**  
   - R9_ExtremeRange_200m — r ≈ **-0.01**
 
-Full pairwise correlations: `analysis/reports/correlation_core24_report.txt` and `analysis/data/correlation_pearson_core24.csv`.
+Full pairwise correlations: `analysis/reports/correlation_core23_report.txt` and `analysis/data/correlation_pearson_core23.csv`.
 
 **Interpretation**
 
@@ -115,7 +115,7 @@ High similarity with **C2** and **C7** is driven by shared campus, RandomWaypoin
 
 ### 9. Cluster assignment
 
-In the **Ward k=7 clustering** on the 24-core feature space (`analysis/data/cluster_assignments_core24.csv`), this scenario belongs to:
+In the **Ward k=7 clustering** on the 23-core feature space (`analysis/data/cluster_assignments_core23.csv`), this scenario belongs to:
 
 - **Cluster 7** — long-stay / low-mobility / stress scenarios (with C2, C5, C6, R1, R3, and various T/D scenarios).
 

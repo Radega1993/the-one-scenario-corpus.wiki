@@ -13,7 +13,7 @@ Descripción corta de qué modela el escenario y por qué existe en el corpus.
 
 ### 2. Configuración del escenario (features core)
 
-Valores de `analysis/data/features.csv` (raw) mapeados al subconjunto core de 24.
+Valores de `analysis/data/features.csv` (raw) mapeados al subconjunto core de 23.
 
 | Feature | Valor | Comentario |
 |---------|-------|------------|
@@ -81,9 +81,9 @@ Se usa para comparar / tensionar … (contra qué otros escenarios o qué aspect
 - Bullet 2.  
 - Bullet 3 (opcional).
 
-### 8. Correlación con otros escenarios (core 24)
+### 8. Correlación con otros escenarios (core 23)
 
-Usando `analysis/data/correlation_pearson_core24.csv`:
+Usando `analysis/data/correlation_pearson_core23.csv`:
 
 - **Más similares (top 3):**
   - {{Escenario}} — r ≈ **{{valor}}**
@@ -94,7 +94,7 @@ Usando `analysis/data/correlation_pearson_core24.csv`:
   - {{Escenario}} — r ≈ **{{valor}}**
   - {{Escenario}} — r ≈ **{{valor}}**
 
-Referencias: `analysis/reports/correlation_core24_report.txt`, `analysis/data/correlation_pearson_core24.csv`.
+Referencias: `analysis/reports/correlation_core23_report.txt`, `analysis/data/correlation_pearson_core23.csv`.
 
 **Interpretación**
 
@@ -102,7 +102,7 @@ Por qué los más similares comparten perfil core (movilidad, tráfico, recursos
 
 ### 9. Asignación de cluster
 
-En el clustering Ward k=7 sobre el espacio core 24 (`analysis/data/cluster_assignments_core24.csv`):
+En el clustering Ward k=7 sobre el espacio core 23 (`analysis/data/cluster_assignments_core23.csv`):
 
 - **Cluster {{id}}** — descripción corta del cluster (p. ej. campus estancias largas, urbano WDM, estrés tráfico).
 

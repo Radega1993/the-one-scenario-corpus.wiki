@@ -4,9 +4,9 @@
 
 ---
 
-This page documents the **46 features** (extended) and the **24 core features** used for diversity and paper, and the **settings that are not used** in the feature vector, with the reason for each.
+This page documents the **46 features** (extended) and the **23 core features** used for diversity and paper, and the **settings that are not used** in the feature vector, with the reason for each.
 
-- **Why 24 are core:** They define the scenario (scientific change if they vary), have low redundancy within core, are interpretable and tied to network hypotheses (mobility, contact, traffic, resources), and are corpus-wide (no over-representing a single family). Full justification: [features_core_vs_extended.md](../../analysis/docs/features_core_vs_extended.md).
+- **Why 23 are core:** They define the scenario (scientific change if they vary), have low redundancy within core, are interpretable and tied to network hypotheses (mobility, contact, traffic, resources), and are corpus-wide (no over-representing a single family). Full justification: [features_core_vs_extended.md](../../analysis/docs/features_core_vs_extended.md).
 - **Why others are discarded or extended:** Settings not used (IDs, paths, constants, redundant, implementation detail): [features_decision.md](../../analysis/docs/features_decision.md). Extended (e.g. density, pause_ratio, mm_ShortestPath, event2_*, pattern_uniform, WDM detail) are for exploration/dashboard only; reasons in features_core_vs_extended.md §3.
 - **Single results reference:** [RESULTADOS_ACTUALES.md](../../analysis/reports/RESULTADOS_ACTUALES.md).
 

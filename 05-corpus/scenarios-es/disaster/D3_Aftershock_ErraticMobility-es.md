@@ -13,7 +13,7 @@ Movilidad errática tras réplicas, con gran variabilidad de velocidades y esper
 
 ### 2. Configuración del escenario (features core)
 
-Los valores siguientes provienen de `analysis/data/features.csv` (raw) y del mapeo al subconjunto core de 24.
+Los valores siguientes provienen de `analysis/data/features.csv` (raw) y del mapeo al subconjunto core de 23.
 
 | Feature | Valor | Comentario |
 |---------|-------|------------|
@@ -84,9 +84,9 @@ Este escenario representa un **régimen específico de comunicación disaster** 
 - Acoplamiento movilidad/tráfico diseñado para forzar store-carry-forward.  
 - Relevante para evaluar robustez bajo conectividad intermitente o interrumpida.
 
-### 8. Correlación con otros escenarios (core 24)
+### 8. Correlación con otros escenarios (core 23)
 
-Usando el espacio de **24 features core** (`analysis/data/correlation_pearson_core24.csv`):
+Usando el espacio de **23 features core** (`analysis/data/correlation_pearson_core23.csv`):
 
 - **Más similares (top 3):**
   - S3_PeriodicMeetings_RegularRhythm — r ≈ **0.83**
@@ -97,7 +97,7 @@ Usando el espacio de **24 features core** (`analysis/data/correlation_pearson_co
   - T2_FewHugeMsgs_LowRate — r ≈ **-0.01**
   - S2_WeakCommunities_HighMixing — r ≈ **0.01**
 
-Referencias: `analysis/reports/correlation_core24_report.txt` y `analysis/data/correlation_pearson_core24.csv`.
+Referencias: `analysis/reports/correlation_core23_report.txt` y `analysis/data/correlation_pearson_core23.csv`.
 
 **Interpretación**
 
@@ -105,7 +105,7 @@ Los escenarios más próximos comparten las mismas palancas estructurales princi
 
 ### 9. Asignación de cluster
 
-En el clustering Ward k=7 sobre el espacio core 24 (`cluster_assignments_core24.csv`), este escenario pertenece a:
+En el clustering Ward k=7 sobre el espacio core 23 (`cluster_assignments_core23.csv`), este escenario pertenece a:
 
 - **Cluster 7**.
 

@@ -13,7 +13,7 @@ Partitioned disaster layout where infrastructure/backbone links reappear mid-sim
 
 ### 2. Scenario configuration (core features)
 
-Values below come from `analysis/data/features.csv` (raw) and the mapping to the 24-core subset.
+Values below come from `analysis/data/features.csv` (raw) and the mapping to the 23-core subset.
 
 | Feature | Value | Comment |
 |---------|-------|---------|
@@ -84,9 +84,9 @@ This scenario represents a specific **disaster communication regime** inside the
 - Mobility/traffic coupling designed to stress store-carry-forward behavior.  
 - Relevant for evaluating robustness under disrupted or intermittent connectivity.
 
-### 8. Correlation with other scenarios (core 24)
+### 8. Correlation with other scenarios (core 23)
 
-Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.csv`):
+Using the **23-core feature space** (`analysis/data/correlation_pearson_core23.csv`):
 
 - **Most similar (top 3):**
   - D2_PartitionedCity_MuleBridge — r ≈ **0.76**
@@ -97,7 +97,7 @@ Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.c
   - T1_ManySmallMsgs_HighRate — r ≈ **-0.01**
   - D6_ShortTtlCritical_5to10min — r ≈ **0.01**
 
-Full pairwise correlations are available in `analysis/reports/correlation_core24_report.txt` and `analysis/data/correlation_pearson_core24.csv`.
+Full pairwise correlations are available in `analysis/reports/correlation_core23_report.txt` and `analysis/data/correlation_pearson_core23.csv`.
 
 **Interpretation**
 
@@ -105,7 +105,7 @@ The nearest scenarios share the same main structural levers (movement model fami
 
 ### 9. Cluster assignment
 
-In the **Ward k=7 clustering** on the 24-core feature space (`cluster_assignments_core24.csv`), this scenario belongs to:
+In the **Ward k=7 clustering** on the 23-core feature space (`cluster_assignments_core23.csv`), this scenario belongs to:
 
 - **Cluster 2**.
 

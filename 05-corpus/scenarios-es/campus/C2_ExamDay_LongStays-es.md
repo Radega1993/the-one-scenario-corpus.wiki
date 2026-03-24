@@ -13,7 +13,7 @@ Este escenario modela **dinámicas de día de exámenes en un campus**: pocas se
 
 ### 2. Configuración del escenario (features core)
 
-Los valores provienen de `analysis/data/features.csv` (raw) y del mapeo al subconjunto core de 24.
+Los valores provienen de `analysis/data/features.csv` (raw) y del mapeo al subconjunto core de 23.
 
 | Feature | Valor | Comentario |
 |---------|-------|------------|
@@ -94,9 +94,9 @@ Se usa para comparar el comportamiento **baja movilidad / alta pausa** con el ba
 - **Un único flujo de tráfico** con **tasa más alta** que C1, aumentando la carga en contactos escasos.  
 - Mismo **RandomWaypoint en espacio libre** y **un solo grupo** que C1, pero con estrés opuesto: estructura temporal dominada por estancias largas en lugar de oleadas periódicas.
 
-### 8. Correlación con otros escenarios (core 24)
+### 8. Correlación con otros escenarios (core 23)
 
-Usando el espacio de **24 features core** (`analysis/data/correlation_pearson_core24.csv`):
+Usando el espacio de **23 features core** (`analysis/data/correlation_pearson_core23.csv`):
 
 - **Más similares (top 3):**
   - C3_Hackathon_24h — r ≈ **0.91**  
@@ -107,7 +107,7 @@ Usando el espacio de **24 features core** (`analysis/data/correlation_pearson_co
   - T10_HighRateLowSpeed_Congestion — r ≈ **0.01**  
   - T7_TargetedToHubs_FewDestinations — r ≈ **-0.01**
 
-Referencias: `analysis/reports/correlation_core24_report.txt` y `analysis/data/correlation_pearson_core24.csv`.
+Referencias: `analysis/reports/correlation_core23_report.txt` y `analysis/data/correlation_pearson_core23.csv`.
 
 **Interpretación**
 
@@ -115,7 +115,7 @@ La alta similitud con **C3_Hackathon_24h** y **C5_Library_Quiet** se explica por
 
 ### 9. Asignación de cluster
 
-En el clustering Ward k=7 sobre el espacio core 24 (`analysis/data/cluster_assignments_core24.csv`):
+En el clustering Ward k=7 sobre el espacio core 23 (`analysis/data/cluster_assignments_core23.csv`):
 
 - **Cluster 7** — escenarios de estancias largas / baja movilidad / estrés (interpretación por composición: C2, C3, C5, C6, R1, R3, varios T y D).
 

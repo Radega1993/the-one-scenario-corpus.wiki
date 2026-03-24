@@ -13,7 +13,7 @@ Grupos familiares, pequeños y persistentes. Lazos intra-grupo fuertes, contacto
 
 ### 2. Configuración del escenario (features core)
 
-Los valores siguientes provienen de `analysis/data/features.csv` (raw) y del mapeo al subconjunto core de 24.
+Los valores siguientes provienen de `analysis/data/features.csv` (raw) y del mapeo al subconjunto core de 23.
 
 | Feature | Valor | Comentario |
 |---------|-------|------------|
@@ -75,9 +75,9 @@ Este escenario representa un **régimen de comunicación social** que contribuye
 - Prueba el comportamiento del protocolo bajo mezcla estructurada vs aleatoria.
 - Complementa otros escenarios Social con un lever distinto (tamaño de cluster, mezcla, periodicidad, capas).
 
-### 8. Correlación con otros escenarios (core 24)
+### 8. Correlación con otros escenarios (core 23)
 
-Usando el **espacio de 24 features core** (`analysis/data/correlation_pearson_core24.csv`):
+Usando el **espacio de 23 features core** (`analysis/data/correlation_pearson_core23.csv`):
 
 - **Más similares (top 3):**
   - D1_ShelterHotspots_Clusters — r ≈ **0.66**
@@ -88,7 +88,7 @@ Usando el **espacio de 24 features core** (`analysis/data/correlation_pearson_co
   - C5_Library_Quiet — r ≈ **-0.02**
   - R3_WildlifeTracking — r ≈ **-0.02**
 
-Correlaciones completas en `analysis/reports/correlation_core24_report.txt` y `analysis/data/correlation_pearson_core24.csv`.
+Correlaciones completas en `analysis/reports/correlation_core23_report.txt` y `analysis/data/correlation_pearson_core23.csv`.
 
 **Interpretación**
 
@@ -96,7 +96,7 @@ Escenarios similares comparten levers estructurales (ClusterMovement, densidad, 
 
 ### 9. Asignación a cluster
 
-En el **clustering Ward k=7** sobre el espacio core de 24 features (`cluster_assignments_core24.csv`), este escenario pertenece a:
+En el **clustering Ward k=7** sobre el espacio core de 23 features (`cluster_assignments_core23.csv`), este escenario pertenece a:
 
 - **Cluster 2**.
 

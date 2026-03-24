@@ -9,10 +9,10 @@ This folder (`.wiki-clone`) contains **Markdown pages** for the project's **GitH
 | Folder | Content | Files (EN + ES) |
 |--------|---------|------------------|
 | **01-home** | Entry point, overview, key results | Home, Home-es |
-| **02-guide** | How to run and reproduce | Quickstart, Installation, Reproducibility, Roadmap |
-| **03-reference** | Methodology and feature/resource reference | Methodology, Features-reference, Analysis-pipeline-reference |
-| **04-results** | Correlation, diversity, figures | Results-overview, Diversity-status, Figures |
-| **05-corpus** | Corpus design, scenario index, and family pages | Corpus-overview, Directory-structure, Scenario-catalog, Scenario-details, Urban/Campus/Vehicle/Rural/Disaster/Social/Traffic-scenarios |
+| **02-guide** | How to run and reproduce | Quickstart, Installation, Reproducibility, Running-analysis-pipeline, Generating-figures, Using-corpus-in-the-one, Data-and-artifacts, Benchmark-roadmap, Dynamic-selector-roadmap |
+| **03-reference** | Methodology and feature/resource reference | Methodology, Scenario-representation, Core-vs-extended-features, Feature-selection-rationale, NaN-and-normalization-policy, Diversity-analysis-methodology, Marginal-test, Ablation-methodology, Methodological-limitations, Features-reference, Core-features, Extended-features, Full-feature-registry, Extraction-formulas, Analysis-pipeline-reference |
+| **04-results** | Correlation, diversity, figures | Results-overview, Final-frozen-results, Optimization-history, Feature-feature-analysis, Clustering-analysis, Output-space-analysis, Diversity-status, Figures |
+| **05-corpus** | Corpus design, scenario index, and family pages | Corpus-overview, Scenario-families, Corpus-versioning, Dropped-scenarios-evolution, Directory-structure, Scenario-catalog, Scenario-details, Urban/Campus/Vehicle/Rural/Disaster/Social/Traffic-scenarios |
 
 Each topic has an English (e.g. `Home.md`) and a Spanish (e.g. `Home-es.md`) file.
 
@@ -25,6 +25,7 @@ Each topic has an English (e.g. `Home.md`) and a Spanish (e.g. `Home-es.md`) fil
 - **Referencia de features (46):** `03-reference/Features-reference.md` (+ `-es`)
 - **Metodología:** `03-reference/Methodology.md` (+ `-es`)
 - **Guía rápida / instalación:** `02-guide/Quickstart.md`, `02-guide/Installation.md` (+ `-es`)
+- **Reproducibilidad y ejecución:** `02-guide/Running-analysis-pipeline.md`, `Generating-figures.md`, `Using-corpus-in-the-one.md`, `Data-and-artifacts.md` (+ `-es`)
 - **Catálogo y detalle de escenarios:** `05-corpus/Scenario-catalog.md`, `05-corpus/Scenario-details.md`, `05-corpus/*-scenarios.md` (60 escenarios, páginas por familia) (+ `-es`)
 
 ---
@@ -66,14 +67,39 @@ Internal links use flat page names (e.g. `[U1](U1_CBD_Commuting_HelsinkiMedium)`
 | Quickstart | Quickstart-es | 02-guide |
 | Installation | Installation-es | 02-guide |
 | Reproducibility | Reproducibility-es | 02-guide |
-| Roadmap | Roadmap-es | 02-guide |
+| Running-analysis-pipeline | Running-analysis-pipeline-es | 02-guide |
+| Generating-figures | Generating-figures-es | 02-guide |
+| Using-corpus-in-the-one | Using-corpus-in-the-one-es | 02-guide |
+| Data-and-artifacts | Data-and-artifacts-es | 02-guide |
+| Benchmark-roadmap | Benchmark-roadmap-es | 02-guide |
+| Dynamic-selector-roadmap | Dynamic-selector-roadmap-es | 02-guide |
 | Methodology | Methodology-es | 03-reference |
+| Scenario-representation | Scenario-representation-es | 03-reference |
+| Core-vs-extended-features | Core-vs-extended-features-es | 03-reference |
+| Feature-selection-rationale | Feature-selection-rationale-es | 03-reference |
+| NaN-and-normalization-policy | NaN-and-normalization-policy-es | 03-reference |
+| Diversity-analysis-methodology | Diversity-analysis-methodology-es | 03-reference |
+| Marginal-test | Marginal-test-es | 03-reference |
+| Ablation-methodology | Ablation-methodology-es | 03-reference |
+| Methodological-limitations | Methodological-limitations-es | 03-reference |
 | Features-reference | Features-reference-es | 03-reference |
+| Core-features | Core-features-es | 03-reference |
+| Extended-features | Extended-features-es | 03-reference |
+| Full-feature-registry | Full-feature-registry-es | 03-reference |
+| Extraction-formulas | Extraction-formulas-es | 03-reference |
 | Analysis-pipeline-reference | Analysis-pipeline-reference-es | 03-reference |
 | Results-overview | Results-overview-es | 04-results |
+| Final-frozen-results | Final-frozen-results-es | 04-results |
+| Optimization-history | Optimization-history-es | 04-results |
+| Feature-feature-analysis | Feature-feature-analysis-es | 04-results |
+| Clustering-analysis | Clustering-analysis-es | 04-results |
+| Output-space-analysis | Output-space-analysis-es | 04-results |
 | Diversity-status | Diversity-status-es | 04-results |
 | Figures | Figures-es | 04-results |
 | Corpus-overview | Corpus-overview-es | 05-corpus |
+| Scenario-families | Scenario-families-es | 05-corpus |
+| Corpus-versioning | Corpus-versioning-es | 05-corpus |
+| Dropped-scenarios-evolution | Dropped-scenarios-evolution-es | 05-corpus |
 | Directory-structure | Directory-structure-es | 05-corpus |
 | Scenario-catalog | Scenario-catalog-es | 05-corpus |
 | Scenario-details | Scenario-details-es | 05-corpus |

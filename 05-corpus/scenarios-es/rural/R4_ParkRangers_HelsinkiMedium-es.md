@@ -13,7 +13,7 @@
 
 ### 2. Configuración del escenario (features core)
 
-Los valores siguientes provienen de `analysis/data/features.csv` (raw) y del mapeo al subconjunto core de 24.
+Los valores siguientes provienen de `analysis/data/features.csv` (raw) y del mapeo al subconjunto core de 23.
 
 | Feature | Valor | Comentario |
 |---------|-------|------------|
@@ -75,9 +75,9 @@ Este escenario representa un **régimen de comunicación rural** que aporta dive
 - Prueba el comportamiento del protocolo bajo baja conectividad y restricciones de recursos.  
 - Complementa otros escenarios Rural con un lever distinto (rango, velocidad, buffer, TTL o estructura).
 
-### 8. Correlación con otros escenarios (core 24)
+### 8. Correlación con otros escenarios (core 23)
 
-Usando el espacio de **24 features core** (`analysis/data/correlation_pearson_core24.csv`):
+Usando el espacio de **23 features core** (`analysis/data/correlation_pearson_core23.csv`):
 
 - **Más similares (top 3):**
   - D5_UAVMule_FastRoute_HelsinkiMedium — r ≈ **0.87**
@@ -88,7 +88,7 @@ Usando el espacio de **24 features core** (`analysis/data/correlation_pearson_co
   - T1_ManySmallMsgs_HighRate — r ≈ **0.01**
   - S6_FamilyGroups_SmallPersistent — r ≈ **-0.01**
 
-Referencias: `analysis/reports/correlation_core24_report.txt` y `analysis/data/correlation_pearson_core24.csv`.
+Referencias: `analysis/reports/correlation_core23_report.txt` y `analysis/data/correlation_pearson_core23.csv`.
 
 **Interpretación**
 
@@ -96,7 +96,7 @@ Los escenarios similares comparten las mismas palancas estructurales principales
 
 ### 9. Asignación de cluster
 
-En el clustering Ward k=7 sobre el espacio core 24 (`cluster_assignments_core24.csv`), este escenario pertenece a:
+En el clustering Ward k=7 sobre el espacio core 23 (`cluster_assignments_core23.csv`), este escenario pertenece a:
 
 - **Cluster 3**.
 

@@ -13,7 +13,7 @@ This scenario models **exam-day dynamics on a campus**: few sessions with **long
 
 ### 2. Scenario configuration (core features)
 
-Values below come from `analysis/data/features.csv` (raw) and the mapping to the 24-core subset.
+Values below come from `analysis/data/features.csv` (raw) and the mapping to the 23-core subset.
 
 | Feature | Value | Comment |
 |---------|-------|---------|
@@ -94,9 +94,9 @@ It is used to compare **low-mobility, high-pause** behavior against the class-ch
 - **Single traffic stream** with **higher rate** than C1, increasing load during sparse contacts.  
 - Same **free-space RandomWaypoint** and **single group** as C1, but with opposite stress: temporal structure dominated by long stays rather than periodic waves.
 
-### 8. Correlation with other scenarios (core 24)
+### 8. Correlation with other scenarios (core 23)
 
-Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.csv`):
+Using the **23-core feature space** (`analysis/data/correlation_pearson_core23.csv`):
 
 - **Most similar (top 3):**
   - C3_Hackathon_24h — r ≈ **0.91**  
@@ -107,7 +107,7 @@ Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.c
   - T10_HighRateLowSpeed_Congestion — r ≈ **0.01**  
   - T7_TargetedToHubs_FewDestinations — r ≈ **-0.01**
 
-Full pairwise correlations: `analysis/reports/correlation_core24_report.txt` and `analysis/data/correlation_pearson_core24.csv`.
+Full pairwise correlations: `analysis/reports/correlation_core23_report.txt` and `analysis/data/correlation_pearson_core23.csv`.
 
 **Interpretation**
 
@@ -115,7 +115,7 @@ High similarity with **C3_Hackathon_24h** and **C5_Library_Quiet** is driven by 
 
 ### 9. Cluster assignment
 
-In the **Ward k=7 clustering** on the 24-core feature space (`analysis/data/cluster_assignments_core24.csv`), this scenario belongs to:
+In the **Ward k=7 clustering** on the 23-core feature space (`analysis/data/cluster_assignments_core23.csv`), this scenario belongs to:
 
 - **Cluster 7** — long-stay / low-mobility / stress scenarios (interpretation based on cluster composition: C2, C3, C5, C6, R1, R3, various T and D scenarios).
 

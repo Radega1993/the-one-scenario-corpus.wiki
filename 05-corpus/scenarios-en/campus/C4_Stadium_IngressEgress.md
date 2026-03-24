@@ -13,7 +13,7 @@ This scenario models a **stadium event with ingress and egress waves**: a crowd 
 
 ### 2. Scenario configuration (core features)
 
-Values below come from `analysis/data/features.csv` (raw) and the mapping to the 24-core subset.
+Values below come from `analysis/data/features.csv` (raw) and the mapping to the 23-core subset.
 
 | Feature | Value | Comment |
 |---------|-------|---------|
@@ -93,7 +93,7 @@ It serves as a reference for **burst-driven load and mixing**, complementary to 
 - Larger crowd (80 nodes) in a 1000×800 m area compared with other campus scenarios.  
 - Designed to stress **burst traffic** and **epidemic overhead** more than long-term store-carry-forward.
 
-### 8. Correlation with other scenarios (core 24)
+### 8. Correlation with other scenarios (core 23)
 
 - **Most similar (top 3):**
   - T8_BurstTraffic_TimeWindows — r ≈ **0.93**  
@@ -106,7 +106,7 @@ It serves as a reference for **burst-driven load and mixing**, complementary to 
 
 ### 9. Cluster assignment
 
-In the **Ward k=7 clustering** on the 24-core feature space (`analysis/data/cluster_assignments_core24.csv`), this scenario belongs to:
+In the **Ward k=7 clustering** on the 23-core feature space (`analysis/data/cluster_assignments_core23.csv`), this scenario belongs to:
 
 - **Cluster 4** — burst/window-driven scenarios (interpretation based on cluster composition; includes time-window traffic patterns like T8).
 

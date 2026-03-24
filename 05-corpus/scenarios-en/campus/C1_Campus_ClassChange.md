@@ -13,7 +13,7 @@ This scenario models **class change waves on a campus**: students move between b
 
 ### 2. Scenario configuration (core features)
 
-Values below come from `analysis/data/features.csv` (raw) and the mapping to the 24-core subset.
+Values below come from `analysis/data/features.csv` (raw) and the mapping to the 23-core subset.
 
 | Feature | Value | Comment |
 |---------|-------|---------|
@@ -97,9 +97,9 @@ Key aspects that distinguish C1 within the campus family:
 - Single homogeneous group of 60 nodes, **short-range radios (10 m)** and **large buffers (50 MB)**, focusing more on temporal structure than on resource stress.  
 - Serves as a **reference point** to compare with more extreme campus scenarios (exam day, hackathon, stadium, library, drill).
 
-### 8. Correlation with other scenarios (core 24)
+### 8. Correlation with other scenarios (core 23)
 
-Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.csv`):
+Using the **23-core feature space** (`analysis/data/correlation_pearson_core23.csv`):
 
 - **Most similar (top 3):**
   - R3_WildlifeTracking — r ≈ **0.39**  
@@ -110,7 +110,7 @@ Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.c
   - R12_SpeedExtremeHigh — r ≈ **-0.00**  
   - D8_InfrastructureReturns_BackboneLinks — r ≈ **0.00**
 
-Full pairwise correlations are available in `analysis/reports/correlation_core24_report.txt` and `analysis/data/correlation_pearson_core24.csv`.
+Full pairwise correlations are available in `analysis/reports/correlation_core23_report.txt` and `analysis/data/correlation_pearson_core23.csv`.
 
 **Interpretation**
 
@@ -118,7 +118,7 @@ Similarity with **R3_WildlifeTracking** is primarily driven by the core-feature 
 
 ### 9. Cluster assignment
 
-In the **Ward k=7 clustering** on the 24-core feature space (`cluster_assignments_core24.csv`), this scenario belongs to:
+In the **Ward k=7 clustering** on the 23-core feature space (`cluster_assignments_core23.csv`), this scenario belongs to:
 
 - **Cluster 5** — campus-like / moderate-density free-space scenarios (interpretation based on cluster composition).
 

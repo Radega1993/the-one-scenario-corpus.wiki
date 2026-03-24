@@ -13,7 +13,7 @@ Strong communities with separate clusters. Few inter-community links; routing de
 
 ### 2. Scenario configuration (core features)
 
-Values below come from `analysis/data/features.csv` (raw) and the mapping to the 24-core subset.
+Values below come from `analysis/data/features.csv` (raw) and the mapping to the 23-core subset.
 
 | Feature | Value | Comment |
 |---------|-------|---------|
@@ -75,9 +75,9 @@ This scenario represents a **social communication regime** contributing diversit
 - Tests protocol behaviour under structured vs random mixing.
 - Complements other Social scenarios with a distinct lever (cluster size, mixing, periodicity, layers).
 
-### 8. Correlation with other scenarios (core 24)
+### 8. Correlation with other scenarios (core 23)
 
-Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.csv`):
+Using the **23-core feature space** (`analysis/data/correlation_pearson_core23.csv`):
 
 - **Most similar (top 3):**
   - D1_ShelterHotspots_Clusters — r ≈ **0.81**
@@ -88,7 +88,7 @@ Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.c
   - U7_HighTimeVariance_HelsinkiMedium — r ≈ **0.01**
   - U5_WorkdayShort_HelsinkiMedium — r ≈ **0.02**
 
-Full pairwise correlations are available in `analysis/reports/correlation_core24_report.txt` and `analysis/data/correlation_pearson_core24.csv`.
+Full pairwise correlations are available in `analysis/reports/correlation_core23_report.txt` and `analysis/data/correlation_pearson_core23.csv`.
 
 **Interpretation**
 
@@ -96,7 +96,7 @@ Similar scenarios share structural levers (ClusterMovement, density, mixing). Ne
 
 ### 9. Cluster assignment
 
-In the **Ward k=7 clustering** on the 24-core feature space (`cluster_assignments_core24.csv`), this scenario belongs to:
+In the **Ward k=7 clustering** on the 23-core feature space (`cluster_assignments_core23.csv`), this scenario belongs to:
 
 - **Cluster 2**.
 

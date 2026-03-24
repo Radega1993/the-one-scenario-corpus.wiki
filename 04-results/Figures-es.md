@@ -17,7 +17,7 @@ Matriz de correlación entre **vectores de features** de escenarios (60x60). Cad
 
 ![Heatmap Pearson](https://raw.githubusercontent.com/Radega1993/the-one-scenario-corpus/main/analysis/figures/heatmap_pearson.png)
 
-*Fichero:* `heatmap_pearson.png` | [Ver en el repo](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/analysis/figures/heatmap_pearson.png)
+*Fichero:* `heatmap_pearson.png`
 
 ---
 
@@ -27,7 +27,7 @@ Igual que el anterior pero con correlación de **Spearman** (rangos). Útil para
 
 ![Heatmap Spearman](https://raw.githubusercontent.com/Radega1993/the-one-scenario-corpus/main/analysis/figures/heatmap_spearman.png)
 
-*Fichero:* `heatmap_spearman.png` | [Ver en el repo](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/analysis/figures/heatmap_spearman.png)
+*Fichero:* `heatmap_spearman.png`
 
 ---
 
@@ -37,7 +37,7 @@ Distribución del **|r| de Pearson** entre todos los pares de escenarios (1770 p
 
 ![Histograma Pearson](https://raw.githubusercontent.com/Radega1993/the-one-scenario-corpus/main/analysis/figures/histogram_correlations_pearson.png)
 
-*Fichero:* `histogram_correlations_pearson.png` | [Ver en el repo](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/analysis/figures/histogram_correlations_pearson.png)
+*Fichero:* `histogram_correlations_pearson.png`
 
 ---
 
@@ -47,7 +47,7 @@ Distribución del **|r| de Spearman**. Comparar con Pearson para ver si la corre
 
 ![Histograma Spearman](https://raw.githubusercontent.com/Radega1993/the-one-scenario-corpus/main/analysis/figures/histogram_correlations_spearman.png)
 
-*Fichero:* `histogram_correlations_spearman.png` | [Ver en el repo](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/analysis/figures/histogram_correlations_spearman.png)
+*Fichero:* `histogram_correlations_spearman.png`
 
 ---
 
@@ -57,7 +57,7 @@ Distribución del **|r| de Spearman**. Comparar con Pearson para ver si la corre
 
 ![Scatter PCA](https://raw.githubusercontent.com/Radega1993/the-one-scenario-corpus/main/analysis/figures/scatter_pca_regression.png)
 
-*Fichero:* `scatter_pca_regression.png` | [Ver en el repo](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/analysis/figures/scatter_pca_regression.png)
+*Fichero:* `scatter_pca_regression.png`
 
 ---
 
@@ -67,7 +67,7 @@ Los **dos escenarios** con **mayor |r| de Pearson** (par más correlacionado). F
 
 ![Scatter par max r](https://raw.githubusercontent.com/Radega1993/the-one-scenario-corpus/main/analysis/figures/scatter_max_r_pair_regression.png)
 
-*Fichero:* `scatter_max_r_pair_regression.png` | [Ver en el repo](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/analysis/figures/scatter_max_r_pair_regression.png)
+*Fichero:* `scatter_max_r_pair_regression.png`
 
 ---
 
@@ -77,7 +77,7 @@ Matriz de correlación entre **vectores de salida** de escenarios (delivery rati
 
 ![Heatmap outputs](https://raw.githubusercontent.com/Radega1993/the-one-scenario-corpus/main/analysis/figures/heatmap_pearson_outputs.png)
 
-*Fichero:* `heatmap_pearson_outputs.png` | [Ver en el repo](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/analysis/figures/heatmap_pearson_outputs.png)
+*Fichero:* `heatmap_pearson_outputs.png`
 
 ---
 

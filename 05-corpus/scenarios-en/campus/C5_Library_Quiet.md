@@ -13,7 +13,7 @@ This scenario models a **quiet library** environment: people stay seated for lon
 
 ### 2. Scenario configuration (core features)
 
-Values below come from `analysis/data/features.csv` (raw) and the mapping to the 24-core subset.
+Values below come from `analysis/data/features.csv` (raw) and the mapping to the 23-core subset.
 
 | Feature | Value | Comment |
 |---------|-------|---------|
@@ -91,7 +91,7 @@ It complements exam-day (C2) and hackathon (C3) by providing a “quiet” long-
 - Long TTL and moderate message rate.  
 - Free-space RandomWaypoint, single group (clean baseline for long-stay campus).
 
-### 8. Correlation with other scenarios (core 24)
+### 8. Correlation with other scenarios (core 23)
 
 - **Most similar (top 3):**
   - C3_Hackathon_24h — r ≈ **0.88**  
@@ -108,7 +108,7 @@ Similarity with **C2/C3** is driven by the shared long-stay, low-speed campus re
 
 ### 9. Cluster assignment
 
-In the **Ward k=7 clustering** on the 24-core feature space (`analysis/data/cluster_assignments_core24.csv`), this scenario belongs to:
+In the **Ward k=7 clustering** on the 23-core feature space (`analysis/data/cluster_assignments_core23.csv`), this scenario belongs to:
 
 - **Cluster 7** — long-stay / low-mobility / stress scenarios (cluster-level interpretation; includes C2/C3/C7/C8 among others).
 

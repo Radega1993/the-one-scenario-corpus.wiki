@@ -17,7 +17,7 @@ Correlation matrix between scenario **feature vectors** (60x60, corpus_v1). Each
 
 ![Heatmap Pearson](https://raw.githubusercontent.com/Radega1993/the-one-scenario-corpus/main/analysis/figures/heatmap_pearson.png)
 
-*File:* `heatmap_pearson.png` | [View in repo](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/analysis/figures/heatmap_pearson.png)
+*File:* `heatmap_pearson.png`
 
 ---
 
@@ -27,7 +27,7 @@ Same as above but **Spearman** (rank) correlation. Useful to check robustness to
 
 ![Heatmap Spearman](https://raw.githubusercontent.com/Radega1993/the-one-scenario-corpus/main/analysis/figures/heatmap_spearman.png)
 
-*File:* `heatmap_spearman.png` | [View in repo](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/analysis/figures/heatmap_spearman.png)
+*File:* `heatmap_spearman.png`
 
 ---
 
@@ -37,7 +37,7 @@ Distribution of **pairwise Pearson |r|** across all scenario pairs (1770 pairs, 
 
 ![Histogram Pearson](https://raw.githubusercontent.com/Radega1993/the-one-scenario-corpus/main/analysis/figures/histogram_correlations_pearson.png)
 
-*File:* `histogram_correlations_pearson.png` | [View in repo](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/analysis/figures/histogram_correlations_pearson.png)
+*File:* `histogram_correlations_pearson.png`
 
 ---
 
@@ -47,7 +47,7 @@ Distribution of **pairwise Spearman |r|**. Compare with Pearson to see if rank c
 
 ![Histogram Spearman](https://raw.githubusercontent.com/Radega1993/the-one-scenario-corpus/main/analysis/figures/histogram_correlations_spearman.png)
 
-*File:* `histogram_correlations_spearman.png` | [View in repo](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/analysis/figures/histogram_correlations_spearman.png)
+*File:* `histogram_correlations_spearman.png`
 
 ---
 
@@ -57,7 +57,7 @@ Distribution of **pairwise Spearman |r|**. Compare with Pearson to see if rank c
 
 ![PCA scatter](https://raw.githubusercontent.com/Radega1993/the-one-scenario-corpus/main/analysis/figures/scatter_pca_regression.png)
 
-*File:* `scatter_pca_regression.png` | [View in repo](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/analysis/figures/scatter_pca_regression.png)
+*File:* `scatter_pca_regression.png`
 
 ---
 
@@ -67,7 +67,7 @@ The **two scenarios** that have the **highest Pearson |r|** (most correlated pai
 
 ![Scatter max r pair](https://raw.githubusercontent.com/Radega1993/the-one-scenario-corpus/main/analysis/figures/scatter_max_r_pair_regression.png)
 
-*File:* `scatter_max_r_pair_regression.png` | [View in repo](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/analysis/figures/scatter_max_r_pair_regression.png)
+*File:* `scatter_max_r_pair_regression.png`
 
 ---
 
@@ -77,7 +77,7 @@ Correlation matrix between scenario **output vectors** (delivery ratio, latency 
 
 ![Heatmap outputs](https://raw.githubusercontent.com/Radega1993/the-one-scenario-corpus/main/analysis/figures/heatmap_pearson_outputs.png)
 
-*File:* `heatmap_pearson_outputs.png` | [View in repo](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/analysis/figures/heatmap_pearson_outputs.png)
+*File:* `heatmap_pearson_outputs.png`
 
 ---
 

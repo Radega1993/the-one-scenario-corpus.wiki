@@ -13,7 +13,7 @@ Extreme critical regime with 1-minute TTL, moderate mobility, and strict deliver
 
 ### 2. Scenario configuration (core features)
 
-Values below come from `analysis/data/features.csv` (raw) and the mapping to the 24-core subset.
+Values below come from `analysis/data/features.csv` (raw) and the mapping to the 23-core subset.
 
 | Feature | Value | Comment |
 |---------|-------|---------|
@@ -84,9 +84,9 @@ This scenario represents a specific **disaster communication regime** inside the
 - Mobility/traffic coupling designed to stress store-carry-forward behavior.  
 - Relevant for evaluating robustness under disrupted or intermittent connectivity.
 
-### 8. Correlation with other scenarios (core 24)
+### 8. Correlation with other scenarios (core 23)
 
-Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.csv`):
+Using the **23-core feature space** (`analysis/data/correlation_pearson_core23.csv`):
 
 - **Most similar (top 3):**
   - T13_Buffer_256k — r ≈ **0.92**
@@ -97,7 +97,7 @@ Using the **24-core feature space** (`analysis/data/correlation_pearson_core24.c
   - T2_FewHugeMsgs_LowRate — r ≈ **-0.02**
   - U3_MicroMobility_HelsinkiMedium — r ≈ **-0.03**
 
-Full pairwise correlations are available in `analysis/reports/correlation_core24_report.txt` and `analysis/data/correlation_pearson_core24.csv`.
+Full pairwise correlations are available in `analysis/reports/correlation_core23_report.txt` and `analysis/data/correlation_pearson_core23.csv`.
 
 **Interpretation**
 
@@ -105,7 +105,7 @@ The nearest scenarios share the same main structural levers (movement model fami
 
 ### 9. Cluster assignment
 
-In the **Ward k=7 clustering** on the 24-core feature space (`cluster_assignments_core24.csv`), this scenario belongs to:
+In the **Ward k=7 clustering** on the 23-core feature space (`cluster_assignments_core23.csv`), this scenario belongs to:
 
 - **Cluster 7**.
 

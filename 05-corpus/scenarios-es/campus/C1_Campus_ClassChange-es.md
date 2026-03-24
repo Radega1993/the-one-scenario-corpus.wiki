@@ -13,7 +13,7 @@ Este escenario modela **oleadas de cambio de clase en un campus**: los estudiant
 
 ### 2. Configuración del escenario (features core)
 
-Los valores siguientes provienen de `analysis/data/features.csv` (raw) y del mapeo al subconjunto core de 24.
+Los valores siguientes provienen de `analysis/data/features.csv` (raw) y del mapeo al subconjunto core de 23.
 
 | Feature | Valor | Comentario |
 |---------|-------|------------|
@@ -97,9 +97,9 @@ Aspectos que distinguen C1 dentro de la familia Campus:
 - Un único grupo homogéneo de 60 nodos, **radio de corto alcance (10 m)** y **buffers grandes (50 MB)**: el foco está más en la estructura temporal que en el estrés por recursos.  
 - Sirve como **punto de referencia** para comparar con escenarios de campus más extremos (exam day, hackathon, stadium, library, drill).
 
-### 8. Correlación con otros escenarios (core 24)
+### 8. Correlación con otros escenarios (core 23)
 
-Usando el espacio de **24 features core** (`analysis/data/correlation_pearson_core24.csv`):
+Usando el espacio de **23 features core** (`analysis/data/correlation_pearson_core23.csv`):
 
 - **Más similares (top 3):**
   - R3_WildlifeTracking — r ≈ **0.39**  
@@ -110,7 +110,7 @@ Usando el espacio de **24 features core** (`analysis/data/correlation_pearson_co
   - R12_SpeedExtremeHigh — r ≈ **-0.00**  
   - D8_InfrastructureReturns_BackboneLinks — r ≈ **0.00**
 
-Referencias: `analysis/reports/correlation_core24_report.txt` y `analysis/data/correlation_pearson_core24.csv`.
+Referencias: `analysis/reports/correlation_core23_report.txt` y `analysis/data/correlation_pearson_core23.csv`.
 
 **Interpretación**
 
@@ -118,7 +118,7 @@ La similitud con **R3_WildlifeTracking** está impulsada principalmente por el p
 
 ### 9. Asignación de cluster
 
-En el clustering Ward k=7 sobre el espacio core 24 (`analysis/data/cluster_assignments_core24.csv`):
+En el clustering Ward k=7 sobre el espacio core 23 (`analysis/data/cluster_assignments_core23.csv`):
 
 - **Cluster 5** — escenarios tipo campus / densidad moderada en espacio libre (interpretación por composición del cluster).
 
