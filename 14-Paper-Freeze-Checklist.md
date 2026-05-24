@@ -1,33 +1,43 @@
 # Paper freeze checklist
 
-**Status:** draft | **Updated:** 2026-05-20 11:41 UTC
+**Status:** formal gate in analysis/reports | **Updated:** 2026-05-24
 
 ## Purpose
 
-Gate before claiming final results.
+Gate before formal thesis paper writing.
 
-## Content
+## Canonical checklist (machine-generated)
 
-See [paper_phase1_action_plan.md](../analysis/reports/paper_phase1_action_plan.md)
+**Authoritative:** [paper_freeze_checklist.md](../analysis/reports/paper_freeze_checklist.md)  
+**CSV:** [paper_freeze_checklist.csv](../analysis/data/paper_freeze_checklist.csv)
 
-- [ ] Re-simulate 720 scenarios post-revision
-- [ ] Regenerate output_metrics + indirect + spatial (720)
-- [ ] Re-run diagnosis; P0 scenarios resolved or excluded
-- [ ] Freeze `manifest_revision.csv` into main manifest
-- [ ] Protocol comparison on main split complete
-- [ ] Methods text matches actual scripts
-- [ ] Limitations section includes map/traffic/synthetic disclaimers
-- [ ] No claims using pre-revision CSVs
+Regenerate:
 
+```bash
+python3 scenarios/analysis/build_paper_freeze_checklist.py
+```
+
+## High-level status (corpus_v2, Epidemic)
+
+- [x] 720 `.settings` + manifest
+- [x] Features and diversity frozen ([RESULTADOS_ACTUALES.md](../analysis/reports/RESULTADOS_ACTUALES.md))
+- [x] Traffic Profile KPI analysis
+- [x] Message window policy document + CSV
+- [x] Protocol KPI policy + definitions CSV
+- [x] Spatial vs performance report
+- [x] Paper figures/tables index ([readiness](../analysis/reports/paper_gate/paper_figures_tables_readiness.md))
+- [ ] All main paper figures `lista` (several still `revisar`)
+- [ ] Multi-protocol simulation results
+- [ ] Optional: message window filter in `output_metrics` code
+
+## Writing readiness (strict)
+
+See recommendation in formal checklist — typically **NOT_READY** for full protocol-comparison Results until multi-protocol runs exist; **Methods + corpus design** may proceed earlier.
 
 ## Internal links
 
-[10-Results-Summary](10-Results-Summary), [13-Reproducibility](13-Reproducibility)
-
-## Open questions
-
-
+[06-Diversity-Validation](06-Diversity-Validation), [11-Message-Analysis-Window](11-Message-Analysis-Window), [12-Benchmark-Protocol-Comparison](12-Benchmark-Protocol-Comparison), [13-Dashboard-and-Reproducibility](13-Dashboard-and-Reproducibility)
 
 ## Paper usage
 
-Internal checklist before submission.
+Internal gate before submission claims.

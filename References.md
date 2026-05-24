@@ -1,25 +1,31 @@
 # References
 
-**Status:** draft | **Updated:** 2026-05-20 11:41 UTC
+**Status:** draft | **Updated:** 2026-05-24 10:28 UTC
 
 ## Purpose
 
 Pointers to external documentation.
 
-## Content
+## Relevant data and paths
 
 - The ONE Simulator — [GitHub](https://github.com/understandable-machine-intelligence-lab/one)
-- Keränen et al. — opportunistic networking context
 - Repo: `scenarios/analysis/reports/` for generated methodology supplements
 
+## Methodological interpretation
+
+Keränen et al. — opportunistic networking context.
+
+## Current status
+
+Draft bibliography.
+
+## Pending items
+
+Add BibTeX entries for paper.
 
 ## Internal links
 
 [Home](Home)
-
-## Open questions
-
-Add BibTeX entries?
 
 ## Paper usage
 

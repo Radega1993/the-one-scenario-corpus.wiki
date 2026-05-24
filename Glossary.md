@@ -1,28 +1,38 @@
 # Glossary
 
-**Status:** draft | **Updated:** 2026-05-20 11:41 UTC
+**Status:** draft | **Updated:** 2026-05-24 10:28 UTC
 
 ## Purpose
 
-Term definitions.
+Term definitions for wiki readers.
 
-## Content
+## Relevant data and paths
+
+N/A
+
+## Methodological interpretation
 
 | Term | Meaning |
 |------|---------|
-| TP | Traffic profile overlay (TP01–TP12) |
+| TP | Traffic profile overlay (TP01–TP12) — **experimental factor** |
 | WDM | WorkingDayMovement |
 | DTN | Delay-tolerant networking |
-| Main/stress/control | benchmark_split in manifest_revision |
+| Synthetic / semi-synthetic | Map may be real; mobility and messages are simulator-generated |
+| benchmark_split | main / stress / control in manifest_revision |
+| censored_late | Message created too late for fair latency comparison |
+| Spatial occupancy | Grid coverage of visited cells — **not** connectivity |
 
+## Current status
+
+Core terms defined.
+
+## Pending items
+
+Expand as paper terminology stabilizes.
 
 ## Internal links
 
-[Home](Home)
-
-## Open questions
-
-
+[Home](Home), [04-Traffic-Profiles](04-Traffic-Profiles)
 
 ## Paper usage
 
