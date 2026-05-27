@@ -23,7 +23,7 @@ Document traffic overlays as **experimental factors**.
 | TP11 | ManyToOne | Many-to-one |
 | TP12 | GroupToGroup | Cross-group (partition control) |
 
-**Docs:** [corpus_v2/README.md](../corpus_v2/README.md)  
+**Docs:** [corpus_v1/README.md](../corpus_v1/README.md)  
 **Validation:** [tp_validation_report.md](../analysis/reports/validation/tp_validation_report.md)  
 **KPI analysis:** [traffic_profile_kpi_analysis.md](../analysis/reports/canonical/traffic_profile_kpi_analysis.md)  
 **CSV:** `analysis/data/traffic_profile_kpi_summary.csv`

@@ -6,7 +6,7 @@
 
 Which messages to include when aggregating routing metrics for paper tables and protocol comparison.
 
-## Canonical policy (corpus_v2)
+## Canonical policy (corpus_v1)
 
 **Authoritative document:** [message_analysis_window_policy.md](../analysis/reports/canonical/message_analysis_window_policy.md)
 

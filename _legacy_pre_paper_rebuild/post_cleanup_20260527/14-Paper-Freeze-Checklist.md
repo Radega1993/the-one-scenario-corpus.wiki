@@ -17,7 +17,7 @@ Regenerate:
 python3 scenarios/analysis/build_paper_freeze_checklist.py
 ```
 
-## High-level status (corpus_v2, Epidemic)
+## High-level status (corpus_v1, Epidemic)
 
 - [x] 720 `.settings` + manifest
 - [x] Features and diversity frozen ([RESULTADOS_ACTUALES.md](../analysis/reports/RESULTADOS_ACTUALES.md))

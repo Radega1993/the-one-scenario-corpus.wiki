@@ -1,29 +1,23 @@
 # The ONE Scenario Corpus — Wiki
 
-**Status:** draft | **Updated:** 2026-05-24 15:00 UTC
+**Status:** draft | **Updated:** 2026-05-27 13:57 UTC
 
 ## Purpose
 
-Entry point for reviewers and thesis readers. Documents the **corpus_v2** benchmark (720 scenarios) for DTN/opportunistic routing research.
+Entry point for reviewers and thesis readers. Documents the **corpus_v1** benchmark (570 scenarios) for DTN/opportunistic routing research.
 
 ## Relevant data and paths
 
 | Resource | Path |
 |----------|------|
-| Active corpus | `scenarios/corpus_v2/` (720 `.settings`, `manifest.csv`) |
+| Paper benchmark (TP) | `scenarios/corpus_v1/` (540 `.settings`) + `scenarios/stress_controls/` (30) |
+| Structural bases (no TP) | `scenarios/base_scenarios/` (45 `.settings`) |
+| Combined manifest | `scenarios/analysis/data/corpus_v1_combined_manifest.csv` (570 rows) |
 | Canonical diversity metrics | [RESULTADOS_ACTUALES.md](../analysis/reports/RESULTADOS_ACTUALES.md) |
-| Reports index | [analysis/reports/README.md](../analysis/reports/README.md) |
-| Benchmark validation | [corpus_v2_benchmark_validation.md](../analysis/reports/canonical/corpus_v2_benchmark_validation.md) |
-| Traffic Profile KPIs | [traffic_profile_kpi_analysis.md](../analysis/reports/canonical/traffic_profile_kpi_analysis.md) |
-| Protocol KPI policy | [protocol_benchmark_kpi_policy.md](../analysis/reports/canonical/protocol_benchmark_kpi_policy.md) |
-| Paper figures index | [FIGURES_AND_TABLES_INDEX.md](../analysis/figures/paper/FIGURES_AND_TABLES_INDEX.md) |
 | Paper figures | [figures/paper/main/](../analysis/figures/paper/main/), [supplementary/](../analysis/figures/paper/supplementary/) |
 | Paper tables | [figures/paper/tables/](../analysis/figures/paper/tables/) |
-| Message creation figs | [message_creation_time_boxplot_by_tp.png](../analysis/figures/message_creation_time_boxplot_by_tp.png), [hist](../analysis/figures/message_creation_time_hist_by_tp.png) |
-| Spatial coverage fig | [spatial_coverage_by_family.png](../analysis/figures/aggregated/spatial_coverage_by_family.png) |
 | Repo map | [INVENTARIO.md](../INVENTARIO.md) |
 | Pipeline | [SCRIPTS_INDEX.md](../analysis/SCRIPTS_INDEX.md) |
-| Freeze gate | [paper_freeze_checklist.md](../analysis/reports/paper_freeze_checklist.md) |
 
 ## Methodological interpretation
 
@@ -38,15 +32,13 @@ This project provides a **controlled synthetic / semi-synthetic benchmark** — 
 
 Routing outputs serve **protocol benchmarking**, not claims of real-world deployment realism.
 
-**corpus_v3** is not an active benchmark (historical proposals only). **corpus_v2** is the sole active corpus.
-
 ## Current status
 
 | Item | Value |
 |------|-------|
-| Active corpus | `corpus_v2` — **720** scenarios (60 bases × 12 TP) |
-| Output metrics | **720/720** rows in `output_metrics.csv` |
-| Spatial metrics | **720/720** rows in `spatial_occupancy_metrics.csv` |
+| Active corpus | `corpus_v1` — **570** scenarios (540 environmental + 30 stress/control) (45 environmental bases × active TP subset + 15 stress bases × TP01/TP10) |
+| Output metrics | **570/570** rows in `output_metrics.csv` |
+| Spatial metrics | **570/570** rows in `spatial_occupancy_metrics.csv` |
 | Diversity freeze | [RESULTADOS_ACTUALES.md](../analysis/reports/RESULTADOS_ACTUALES.md) |
 
 ## Pending items
@@ -57,7 +49,7 @@ Routing outputs serve **protocol benchmarking**, not claims of real-world deploy
 
 ## Internal links
 
-All numbered pages (01–14); [Glossary](Glossary); [References](References)
+All numbered pages (01–15); [Glossary](Glossary); [References](References)
 
 ## Paper usage
 

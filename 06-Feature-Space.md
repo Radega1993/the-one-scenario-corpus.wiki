@@ -1,6 +1,6 @@
 # Feature space
 
-**Status:** stable | **Updated:** 2026-05-24 10:28 UTC
+**Status:** stable | **Updated:** 2026-05-27 13:57 UTC
 
 ## Purpose
 
@@ -27,7 +27,7 @@ Space uses **world_area** (Wx×Wy) and **aspect_ratio** = min(Wx,Wy)/max(Wx,Wy).
 
 ## Current status
 
-Feature extraction pipeline stable; 720 rows in features.csv for corpus_v2.
+Feature extraction pipeline stable; 570 rows in features.csv for corpus_v1.
 
 ## Pending items
 
@@ -35,7 +35,7 @@ Confirm core-23 list frozen for paper; document any post-revision feature drift.
 
 ## Internal links
 
-[06-Diversity-Validation](06-Diversity-Validation), [features_core_vs_extended.md](../analysis/docs/features_core_vs_extended.md)
+[07-Diversity-Validation](07-Diversity-Validation), [features_core_vs_extended.md](../analysis/docs/features_core_vs_extended.md)
 
 ## Paper usage
 

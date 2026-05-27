@@ -1,6 +1,6 @@
 # Message creation time
 
-**Status:** draft | **Updated:** 2026-05-24 10:28 UTC
+**Status:** draft | **Updated:** 2026-05-27 13:57 UTC
 
 ## Purpose
 
@@ -29,7 +29,7 @@ When messages are created during simulation.
 
 ## Current status
 
-Audit complete for corpus_v2; temporal patterns documented per TP.
+Audit complete for corpus_v1; temporal patterns documented per TP.
 
 ## Pending items
 
@@ -37,7 +37,7 @@ Link creation-time filters to output_metrics pipeline.
 
 ## Internal links
 
-[04-Traffic-Profiles](04-Traffic-Profiles), [10-Simulation-Time-Policy](10-Simulation-Time-Policy), [11-Message-Analysis-Window](11-Message-Analysis-Window)
+[05-Traffic-Profiles](05-Traffic-Profiles), [11-Simulation-Time-Policy](11-Simulation-Time-Policy), [12-Message-Analysis-Window](12-Message-Analysis-Window)
 
 ## Paper usage
 

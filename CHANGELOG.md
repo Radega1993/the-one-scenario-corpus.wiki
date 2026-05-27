@@ -1,6 +1,6 @@
 # Wiki changelog
 
-**Status:** draft | **Updated:** 2026-05-24 10:28 UTC
+**Status:** draft | **Updated:** 2026-05-27 13:57 UTC
 
 ## Purpose
 
@@ -16,9 +16,8 @@ N/A
 
 ## Current status
 
-- **2026-05-24 15:00 UTC:** Reports reorganization — `analysis/reports/` split into `canonical/`, `pipeline/`, `validation/`, etc.; wiki links updated; `lib/report_paths.py` added.
-- **2026-05-24 10:28 UTC:** Round2 restructure — 18-page flat taxonomy (05-Feature-Space … 13-Dashboard-and-Reproducibility); metrics updated to 720; spatial 720/720.
-- **2026-05-20 11:41 UTC:** Full rebuild (paper-oriented). Old wiki in `wiki_backup_20260520_133832/`.
+- **2026-05-27 13:57 UTC:** Round2 restructure — 18-page flat taxonomy (06-Feature-Space … 14-Dashboard-and-Reproducibility); metrics updated to 570; spatial 570/570.
+- **2026-06-20 11:41 UTC:** Full rebuild (paper-oriented). Old wiki in `wiki_backup_20260520_133832/`.
 
 ## Pending items
 

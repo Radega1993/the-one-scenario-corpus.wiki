@@ -23,7 +23,7 @@ Interactive exploration and full reproduction pipeline.
 
 See [SCRIPTS_INDEX.md](../analysis/SCRIPTS_INDEX.md) for full commands.
 
-1. Simulation — `run_all_scenarios.py --corpus corpus_v2` + Diego17 + spatial overlays
+1. Simulation — `run_all_scenarios.py --corpus corpus_v1` + Diego17 + spatial overlays
 2. Output metrics — `run_analysis.py --phase output_metrics` (+ `indirects`)
 3. Features — `--phase features` → `normalize` → `correlation` → `feature_correlation` → `ablation`
 4. Spatial — `analyze_spatial_occupancy.py`
@@ -36,7 +36,7 @@ See [SCRIPTS_INDEX.md](../analysis/SCRIPTS_INDEX.md) for full commands.
 ## Quick simulation
 
 ```bash
-python3 scenarios/analysis/run_all_scenarios.py --corpus corpus_v2 \
+python3 scenarios/analysis/run_all_scenarios.py --corpus corpus_v1 \
   --extra-settings scenarios/analysis/diego17_reports_overrides.txt \
   --extra-settings scenarios/analysis/spatial_occupancy_reports_overrides.txt
 ```
@@ -49,7 +49,7 @@ python3 scenarios/analysis/run_all_scenarios.py --corpus corpus_v2 \
 
 ## Current status
 
-Pipeline documented; dashboard operational for corpus_v2 exploration.
+Pipeline documented; dashboard operational for corpus_v1 exploration.
 
 ## Pending items
 

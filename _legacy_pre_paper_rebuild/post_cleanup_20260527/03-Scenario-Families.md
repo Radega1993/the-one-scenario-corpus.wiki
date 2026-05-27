@@ -16,11 +16,11 @@ Taxonomy of the 60 scenario bases across 7 families.
 | 04_rural | 12 | Sparse RWP, clusters, extremes |
 | 05_disaster | 9 | Post-disaster mobility patterns |
 | 06_social | 6 | Communities, mixing |
-| 07_traffic | 15 | Traffic-pattern laboratory (stress) |
+| 07_stress_controls | 15 | Traffic-pattern laboratory (stress) |
 
 **Benchmark splits** (`manifest_revision.csv`):
 - **main:** TP01–TP08 on viable bases
-- **stress:** TP09–TP11, TP04–TP06 on load, all 07_traffic
+- **stress:** TP09–TP11, TP04–TP06 on load, all 07_stress_controls
 - **control:** TP12 partition, R1/R11 extremes
 
 ## Methodological interpretation

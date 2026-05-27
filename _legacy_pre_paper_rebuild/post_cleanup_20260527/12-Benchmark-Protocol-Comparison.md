@@ -4,7 +4,7 @@
 
 ## Purpose
 
-How to compare routing protocols fairly on corpus_v2.
+How to compare routing protocols fairly on corpus_v1.
 
 ## Relevant data and paths
 
@@ -12,9 +12,9 @@ How to compare routing protocols fairly on corpus_v2.
 |----------|------|
 | KPI policy (canonical) | [protocol_benchmark_kpi_policy.md](../analysis/reports/canonical/protocol_benchmark_kpi_policy.md) |
 | KPI definitions CSV | [protocol_benchmark_kpi_definitions.csv](../analysis/data/protocol_benchmark_kpi_definitions.csv) |
-| Benchmark splits | `corpus_v2/manifest_revision.csv` |
+| Benchmark splits | `corpus_v1/manifest_revision.csv` |
 | Protocol overlays | `analysis/protocol_overlays/` |
-| Epidemic baseline | 720 simulations in `corpus_v2/` |
+| Epidemic baseline | 720 simulations in `corpus_v1/` |
 
 **Prerequisites:** [message_analysis_window_policy.md](../analysis/reports/canonical/message_analysis_window_policy.md) (full-window primary).
 

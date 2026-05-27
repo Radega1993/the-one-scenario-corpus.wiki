@@ -1,6 +1,6 @@
 # Research goal
 
-**Status:** stable | **Updated:** 2026-05-24 10:28 UTC
+**Status:** stable | **Updated:** 2026-05-27 13:57 UTC
 
 ## Purpose
 
@@ -8,8 +8,8 @@ Define the scientific question the corpus supports.
 
 ## Relevant data and paths
 
-- Corpus design: [corpus_v2/README.md](../corpus_v2/README.md)
-- Benchmark protocol plan: [12-Benchmark-Protocol-Comparison](12-Benchmark-Protocol-Comparison)
+- Corpus design: [corpus_v1/README.md](../corpus_v1/README.md)
+- Benchmark protocol plan: [13-Benchmark-Protocol-Comparison](13-Benchmark-Protocol-Comparison)
 
 ## Methodological interpretation
 
@@ -24,7 +24,7 @@ Define the scientific question the corpus supports.
 
 ## Current status
 
-Corpus_v2 (720) is the active benchmark under methodological freeze/review.
+Paper benchmark (570) is the active benchmark under methodological freeze/review.
 
 ## Pending items
 
@@ -32,7 +32,7 @@ Exact protocol set and router list for the paper.
 
 ## Internal links
 
-[02-Corpus-Overview](02-Corpus-Overview), [12-Benchmark-Protocol-Comparison](12-Benchmark-Protocol-Comparison)
+[02-Corpus-Overview](02-Corpus-Overview), [13-Benchmark-Protocol-Comparison](13-Benchmark-Protocol-Comparison)
 
 ## Paper usage
 
