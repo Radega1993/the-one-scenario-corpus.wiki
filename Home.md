@@ -1,6 +1,6 @@
 # The ONE Scenario Corpus — Wiki
 
-**Status:** draft | **Updated:** 2026-05-27 14:25 UTC
+**Status:** draft | **Updated:** 2026-05-27 17:31 UTC
 
 ## Purpose
 
@@ -39,7 +39,7 @@ Routing outputs serve **protocol benchmarking**, not claims of real-world deploy
 | Active corpus | `corpus_v1` — **570** scenarios (540 environmental + 30 stress/control) (45 environmental bases × active TP subset + 15 stress bases × TP01/TP10) |
 | Output metrics | **570/570** rows in `output_metrics.csv` |
 | Spatial metrics | **570/570** rows in `spatial_occupancy_metrics.csv` |
-| Diversity freeze | [Resultados actuales (wiki)](Resultados-Actuales) |
+| Diversity freeze (540, corpus_v1) | [Resultados actuales (wiki)](Resultados-Actuales) |
 
 ## Pending items
 

@@ -1,6 +1,6 @@
 # Resultados actuales del corpus
 
-**Status:** stable | **Updated:** 2026-05-27 14:25 UTC
+**Status:** stable | **Updated:** 2026-05-27 17:31 UTC
 
 ## Purpose
 
@@ -22,25 +22,23 @@ Referencia wiki de resultados congelados para paper, sin depender de enlaces a `
 
 ## Methodological interpretation
 
-## Freeze activo (paper benchmark)
+## Freeze activo (diversidad)
 
-- Scope: **570** escenarios (540 `corpus_v1` + 30 `stress_controls`).
+- Scope: **540** escenarios en `corpus_v1/` (sin `stress_controls`).
 - Umbral de diversidad: **|r| >= 0.7**.
+- Pares totales: C(540,2) = **145 530**.
 
-## Metricas principales
+## Metricas principales (17 / 23 / 46)
 
 | Espacio | max |r| | Pares |r| >= 0.7 | Silhouette (Ward k=7) |
 |---------|----------|-------------------|------------------------|
-| Core-23 | 1.0 | 11,325 (4.4%) | 0.3451 |
-| Full-46 | 1.0 | 8,356 (3.2%) | 0.2680 |
+| **Reduced-17** | 1.0 | 7,425 (5.1%) | 0.3355 |
+| **Core-23** | 1.0 | 5,029 (3.5%) | 0.3045 |
+| **Full-46** | 1.0 | 3,378 (2.3%) | 0.2354 |
 
-## Ablacion (17 vs 23 vs 46)
+**Feature-feature (core):** `mm_WDM ↔ mm_Bus = 0.9354`
 
-- reduced_17: pares>=0.7 = 15,410 ; silhouette = 0.2318
-- core_23: pares>=0.7 = 11,325 ; silhouette = 0.3451
-- full_46: pares>=0.7 = 8,356 ; silhouette = 0.2680
-
-Interpretacion: el set **core-23** mantiene mejor separacion de escenarios (silhouette superior) con redundancia controlada para el benchmark.
+Interpretacion: **core-23** es el compromiso metodologico recomendado (interpretable y silhouette > full-46). Los 30 escenarios de stress se documentan aparte.
 
 ## Current status
 

@@ -1,6 +1,6 @@
 # Simulation time policy
 
-**Status:** draft | **Updated:** 2026-05-27 14:25 UTC
+**Status:** draft | **Updated:** 2026-05-27 17:31 UTC
 
 ## Purpose
 

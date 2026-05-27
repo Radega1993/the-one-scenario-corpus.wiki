@@ -1,6 +1,6 @@
 # Feature space
 
-**Status:** stable | **Updated:** 2026-05-27 14:25 UTC
+**Status:** stable | **Updated:** 2026-05-27 17:31 UTC
 
 ## Purpose
 
@@ -27,7 +27,7 @@ Space uses **world_area** (Wx×Wy) and **aspect_ratio** = min(Wx,Wy)/max(Wx,Wy).
 
 ## Current status
 
-Feature extraction pipeline stable; 570 rows in features.csv for corpus_v1.
+Feature extraction stable; 540 rows in features.csv for diversity scope (corpus_v1, --no-stress).
 
 ## Pending items
 

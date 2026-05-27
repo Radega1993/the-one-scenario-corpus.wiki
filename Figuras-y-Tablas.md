@@ -1,6 +1,6 @@
 # Figuras y tablas (paper)
 
-**Status:** stable | **Updated:** 2026-05-27 14:25 UTC
+**Status:** stable | **Updated:** 2026-05-27 17:31 UTC
 
 ## Purpose
 
@@ -14,50 +14,46 @@ Presentar resultados en formato visual dentro de la wiki, sin enlaces externos n
 | Ablation table | `scenarios/analysis/figures/paper/tables/table_ablation_metrics_en.md` |
 | Core vs extended table | `scenarios/analysis/figures/paper/tables/table_core_vs_extended_en.md` |
 
-Nota: actualmente no existe `scenarios/analysis/figures/paper/main/` ni `.../supplementary/`; por eso se eliminan esos enlaces para evitar 404.
+Figuras embebidas desde `assets/diversity/` (copiadas del pipeline paper).
 
 ## Methodological interpretation
 
-## Visual summary (embedded)
+## Figuras principales (embebidas)
 
-```mermaid
-xychart-beta
-    title "Pairs with |r| >= 0.7 by feature space"
-    x-axis ["reduced_17", "core_23", "full_46"]
-    y-axis "pairs" 0 --> 16000
-    bar [15410, 11325, 8356]
-```
+![Histograma Pearson](assets/diversity/histogram_correlations_pearson_paper.png)
 
-```mermaid
-xychart-beta
-    title "Silhouette by feature space (Ward, k=7)"
-    x-axis ["reduced_17", "core_23", "full_46"]
-    y-axis "silhouette" 0 --> 0.4
-    bar [0.2318, 0.3451, 0.2680]
-```
+![Ablacion pares |r|>=0.7](assets/diversity/ablation_pairs_high_bar.png)
 
-Interpretacion: `core_23` es el mejor compromiso entre separacion (silhouette) y redundancia controlada para el benchmark.
+![Ablacion silhouette](assets/diversity/ablation_silhouette_bar.png)
+
+![PCA por familia](assets/diversity/pca_by_family.png)
+
+![Heatmap feature-feature core](assets/diversity/heatmap_feature_feature_core.png)
+
+![Histograma Spearman (supplementary)](assets/diversity/histogram_correlations_spearman_paper.png)
+
+Interpretacion: el corpus cumple el criterio operativo (>=95% pares con |r|<0.7 en full-46); los pares TP06↔TP11 con r=1 son redundancias estructurales documentadas.
 
 ## Current status
 
-## Tabla de diversidad (570 escenarios)
+## Tabla de diversidad (540 escenarios)
 
-| space | n_scenarios | n_features | max_abs_r | mean_abs_r | pairs_r_ge_0.7 | pct_pairs_r_ge_0.7 | n_clusters | largest_cluster_size |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| full_46 | 570 | 46 | 1.0 | 0.2160 | 3815 | 2.4 | 7 | 394 |
-| core_23 | 570 | 23 | 1.0 | 0.2287 | 5676 | 3.5 | 7 | 390 |
+| space | n_scenarios | n_features | max_abs_r | pairs_r_ge_0.7 | pct | silhouette |
+|---|---:|---:|---:|---:|---:|---:|
+| full_46 | 540 | 46 | 1.0 | 3378 | 2.3% | 0.2354 |
+| core_23 | 540 | 23 | 1.0 | 5029 | 3.5% | 0.3045 |
 
 ## Tabla de ablacion (paper)
 
-| feature_set | n_features | max_abs_r | mean_abs_r | pairs_r_ge_0.7 | pct_pairs_r_ge_0.7 | silhouette |
-|---|---:|---:|---:|---:|---:|---:|
-| reduced_17 | 17 | 1.0 | 0.2529 | 15410 | 5.9535 | 0.2318 |
-| core_23 | 23 | 1.0 | 0.2197 | 11325 | 4.3753 | 0.3451 |
-| full_46 | 46 | 1.0 | 0.2086 | 8356 | 3.2282 | 0.2680 |
+| feature_set | n_features | pairs_r_ge_0.7 | pct | silhouette |
+|---|---:|---:|---:|---:|
+| reduced_17 | 17 | 7425 | 5.1% | 0.3355 |
+| core_23 | 23 | 5029 | 3.5% | 0.3045 |
+| full_46 | 46 | 3378 | 2.3% | 0.2354 |
 
 ## Pending items
 
-- Cuando se regeneren figuras PNG del paper, se pueden insertar aqui con imagen embebida directa en esta misma pagina.
+- Revisar figuras PCA/cluster tras cambios de clustering.
 
 ## Internal links
 

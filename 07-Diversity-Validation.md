@@ -1,40 +1,41 @@
 # Diversity validation
 
-**Status:** stable | **Updated:** 2026-05-27 14:25 UTC
+**Status:** stable | **Updated:** 2026-05-27 17:31 UTC
 
 ## Purpose
 
-Document scenario–scenario diversity metrics for the 570-scenario corpus.
+Document scenario–scenario diversity metrics for the 540-scenario corpus (`corpus_v1` only).
 
 ## Relevant data and paths
 
 | Metric | Source |
 |--------|--------|
 | Canonical results | [Resultados actuales (wiki)](Resultados-Actuales) |
-| Core-23 correlation | [correlation_core23_report.txt](../analysis/reports/pipeline/correlation_core23_report.txt) |
-| Full-46 correlation | [correlation_report.txt](../analysis/reports/pipeline/correlation_report.txt) |
-| Ablation | [ablation_report.txt](../analysis/reports/pipeline/ablation_report.txt) |
-| Feature–feature | [feature_feature_correlation_report.txt](../analysis/reports/pipeline/feature_feature_correlation_report.txt) |
+| Core-23 correlation | `scenarios/analysis/reports/pipeline/correlation_core23_report.txt` |
+| Full-46 correlation | `scenarios/analysis/reports/pipeline/correlation_report.txt` |
+| Ablation | `scenarios/analysis/reports/pipeline/ablation_report.txt` |
+| Feature–feature | `scenarios/analysis/reports/pipeline/feature_feature_correlation_report.txt` |
 | Paper figures | [Figuras-y-Tablas](Figuras-y-Tablas) |
 
-**Frozen metrics (570 scenarios, |r| threshold 0.7):**
+**Frozen metrics (540 scenarios, |r| threshold 0.7):**
 
 | Space | max \|r\| | Pairs \|r\| ≥ 0.7 | Silhouette (Ward k=7) |
 |-------|-----------|-------------------|----------------------|
-| Core-23 | 1.0 | 11 325 (4.4%) | 0.3451 (ablation) |
-| Full-46 | 1.0 | 8 356 (3.2%) | 0.2680 |
+| Core-23 | 1.0 | 5 029 (3.5%) | 0.3045 |
+| Full-46 | 1.0 | 3 378 (2.3%) | 0.2354 |
+| Reduced-17 | 1.0 | 7 425 (5.1%) | 0.3355 |
 
-Feature–feature (core): `mm_WDM ↔ mm_Bus = 0.9393`.
+Feature–feature (core): `mm_WDM ↔ mm_Bus = 0.9354`. Stress controls (30) excluded.
 
 ## Methodological interpretation
 
 Diversity validation ensures scenarios are **not redundant** in configuration space. High |r| pairs indicate similar settings; the corpus aims for broad coverage without claiming uniform low correlation.
 
-Ablation shows core-23 achieves better silhouette (0.3451) than full-46 (0.2680), supporting the 23-feature methodology choice.
+Ablation shows **core-23** offers the best interpretability trade-off: lower redundancy than reduced-17 on high-|r| pairs while keeping silhouette above full-46 (0.3045 vs 0.2354).
 
 ## Current status
 
-Metrics frozen in RESULTADOS_ACTUALES.md for 570 scenarios.
+Metrics frozen in RESULTADOS_ACTUALES.md for 540 scenarios (corpus_v1).
 
 ## Pending items
 
