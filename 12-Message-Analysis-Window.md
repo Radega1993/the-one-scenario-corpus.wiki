@@ -1,6 +1,6 @@
 # Message analysis window
 
-**Status:** draft | **Updated:** 2026-05-27 13:57 UTC
+**Status:** draft | **Updated:** 2026-05-27 14:14 UTC
 
 ## Purpose
 
@@ -10,7 +10,7 @@ Which messages to include when comparing routing outcomes.
 
 | Artifact | Path |
 |----------|------|
-| Policy | [message_analysis_window_policy.md](../analysis/reports/canonical/message_analysis_window_policy.md) |
+| Policy | [message_analysis_window_policy.md](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/analysis/reports/canonical/message_analysis_window_policy.md) |
 
 **Recommended policy B: TTL-aware window + 5% warmup**
 

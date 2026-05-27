@@ -1,6 +1,6 @@
 # Corpus overview
 
-**Status:** stable | **Updated:** 2026-05-27 13:57 UTC
+**Status:** stable | **Updated:** 2026-05-27 14:14 UTC
 
 ## Purpose
 
@@ -19,7 +19,7 @@ Describe corpus versions, scale, and versioning policy.
 **Manifests:** `corpus_v1/manifest.csv`, `stress_controls/manifest.csv`, combined `analysis/data/corpus_v1_combined_manifest.csv`  
 **Revision sidecar:** `manifest_revision.csv` per directory (`benchmark_split`: main / stress / control)  
 **TP definitions:** `lib/traffic_profile_generator.py`  
-**Changelog:** [corpus_reorganization_final_report.md](../analysis/reports/corpus_reorganization_final_report.md)
+**Changelog:** [corpus_reorganization_final_report.md](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/analysis/reports/corpus_reorganization_final_report.md)
 
 The retired legacy benchmark name is now split into `corpus_v1` + `stress_controls`.
 

@@ -1,6 +1,6 @@
 # Dashboard and reproducibility
 
-**Status:** stable | **Updated:** 2026-05-27 13:57 UTC
+**Status:** stable | **Updated:** 2026-05-27 14:14 UTC
 
 ## Purpose
 
@@ -11,9 +11,9 @@ Interactive exploration and full reproduction pipeline.
 | Resource | Path |
 |----------|------|
 | Dashboard | `scenarios/analysis/dashboard.py` (Streamlit) |
-| Pipeline index | [SCRIPTS_INDEX.md](../analysis/SCRIPTS_INDEX.md) |
-| Analysis README | [README.md](../analysis/README.md) |
-| Repo map | [INVENTARIO.md](../INVENTARIO.md) |
+| Pipeline index | [SCRIPTS_INDEX.md](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/analysis/SCRIPTS_INDEX.md) |
+| Analysis README | [README.md](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/analysis/README.md) |
+| Repo map | [INVENTARIO.md](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/INVENTARIO.md) |
 
 **Dashboard pages:** Inicio · Perfiles TP · Explorador · Detalle escenario · Espacial · Auditoría · Pipeline clásico · Reportes crudos
 
@@ -21,7 +21,7 @@ Interactive exploration and full reproduction pipeline.
 
 ## Official pipeline (12 steps)
 
-See [SCRIPTS_INDEX.md](../analysis/SCRIPTS_INDEX.md) for full commands.
+See [SCRIPTS_INDEX.md](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/analysis/SCRIPTS_INDEX.md) for full commands.
 
 1. Simulation — `run_all_scenarios.py --corpus corpus_v1` + Diego17 + spatial overlays
 2. Output metrics — `run_analysis.py --phase output_metrics` (+ `indirects`)
@@ -57,7 +57,7 @@ Pin ONE commit hash in paper; document exact venv/requirements versions.
 
 ## Internal links
 
-[15-Paper-Freeze-Checklist](15-Paper-Freeze-Checklist), [SCRIPTS_INDEX.md](../analysis/SCRIPTS_INDEX.md)
+[15-Paper-Freeze-Checklist](15-Paper-Freeze-Checklist), [SCRIPTS_INDEX.md](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/analysis/SCRIPTS_INDEX.md)
 
 ## Paper usage
 

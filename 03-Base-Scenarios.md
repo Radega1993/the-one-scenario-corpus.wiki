@@ -1,6 +1,6 @@
 # Base scenarios (structural)
 
-**Status:** stable | **Updated:** 2026-05-27 13:57 UTC
+**Status:** stable | **Updated:** 2026-05-27 14:14 UTC
 
 ## Purpose
 
@@ -12,7 +12,7 @@ Document the 45 mobility-only scenario bases used to derive the TP benchmark.
 |------|------|
 | Directory | `scenarios/base_scenarios/` |
 | Manifest | `scenarios/base_scenarios/manifest.csv` |
-| Validation | [base_scenarios_validation.md](../analysis/reports/base_scenarios_validation.md) |
+| Validation | [base_scenarios_validation.md](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/analysis/reports/base_scenarios_validation.md) |
 | Generator | `scenarios/setup/migrate_base_scenarios_maps.py` |
 
 **Scope:** families `01_urban` … `06_social` only — **no** `07_stress_controls`, **no** `__TP` suffix in filenames.

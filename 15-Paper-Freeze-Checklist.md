@@ -1,6 +1,6 @@
 # Paper freeze checklist
 
-**Status:** draft | **Updated:** 2026-05-27 13:57 UTC
+**Status:** draft | **Updated:** 2026-05-27 14:14 UTC
 
 ## Purpose
 
@@ -8,7 +8,7 @@ Gate before claiming final results.
 
 ## Relevant data and paths
 
-See [paper_phase1_action_plan.md](../analysis/reports/paper_gate/paper_phase1_action_plan.md)
+See [paper_phase1_action_plan.md](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/analysis/reports/paper_gate/paper_phase1_action_plan.md)
 
 ## Methodological interpretation
 
@@ -18,7 +18,7 @@ All items must pass before submission claims.
 
 - [x] Regenerate output_metrics (570/570)
 - [x] Regenerate spatial metrics (570/570)
-- [x] Diversity metrics frozen ([RESULTADOS_ACTUALES.md](../analysis/reports/RESULTADOS_ACTUALES.md))
+- [x] Diversity metrics frozen ([RESULTADOS_ACTUALES.md](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/analysis/reports/RESULTADOS_ACTUALES.md))
 - [ ] **Message analysis window implemented in pipeline**
 - [ ] Re-run diagnosis; P0 scenarios resolved or excluded
 - [ ] Freeze `manifest_revision.csv` into main manifest

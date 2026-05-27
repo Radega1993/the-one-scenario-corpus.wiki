@@ -1,6 +1,6 @@
 # The ONE Scenario Corpus — Wiki
 
-**Status:** draft | **Updated:** 2026-05-27 13:57 UTC
+**Status:** draft | **Updated:** 2026-05-27 14:14 UTC
 
 ## Purpose
 
@@ -13,11 +13,11 @@ Entry point for reviewers and thesis readers. Documents the **corpus_v1** benchm
 | Paper benchmark (TP) | `scenarios/corpus_v1/` (540 `.settings`) + `scenarios/stress_controls/` (30) |
 | Structural bases (no TP) | `scenarios/base_scenarios/` (45 `.settings`) |
 | Combined manifest | `scenarios/analysis/data/corpus_v1_combined_manifest.csv` (570 rows) |
-| Canonical diversity metrics | [RESULTADOS_ACTUALES.md](../analysis/reports/RESULTADOS_ACTUALES.md) |
-| Paper figures | [figures/paper/main/](../analysis/figures/paper/main/), [supplementary/](../analysis/figures/paper/supplementary/) |
-| Paper tables | [figures/paper/tables/](../analysis/figures/paper/tables/) |
-| Repo map | [INVENTARIO.md](../INVENTARIO.md) |
-| Pipeline | [SCRIPTS_INDEX.md](../analysis/SCRIPTS_INDEX.md) |
+| Canonical diversity metrics | [RESULTADOS_ACTUALES.md](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/analysis/reports/RESULTADOS_ACTUALES.md) |
+| Paper figures | [figures/paper/main/](https://github.com/Radega1993/the-one-scenario-corpus/tree/main/scenarios/analysis/figures/paper/main/), [supplementary/](https://github.com/Radega1993/the-one-scenario-corpus/tree/main/scenarios/analysis/figures/paper/supplementary/) |
+| Paper tables | [figures/paper/tables/](https://github.com/Radega1993/the-one-scenario-corpus/tree/main/scenarios/analysis/figures/paper/tables/) |
+| Repo map | [INVENTARIO.md](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/INVENTARIO.md) |
+| Pipeline | [SCRIPTS_INDEX.md](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/analysis/SCRIPTS_INDEX.md) |
 
 ## Methodological interpretation
 
@@ -39,7 +39,7 @@ Routing outputs serve **protocol benchmarking**, not claims of real-world deploy
 | Active corpus | `corpus_v1` — **570** scenarios (540 environmental + 30 stress/control) (45 environmental bases × active TP subset + 15 stress bases × TP01/TP10) |
 | Output metrics | **570/570** rows in `output_metrics.csv` |
 | Spatial metrics | **570/570** rows in `spatial_occupancy_metrics.csv` |
-| Diversity freeze | [RESULTADOS_ACTUALES.md](../analysis/reports/RESULTADOS_ACTUALES.md) |
+| Diversity freeze | [RESULTADOS_ACTUALES.md](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/analysis/reports/RESULTADOS_ACTUALES.md) |
 
 ## Pending items
 

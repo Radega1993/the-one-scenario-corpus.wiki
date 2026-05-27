@@ -1,6 +1,6 @@
 # Output metrics
 
-**Status:** needs validation | **Updated:** 2026-05-27 13:57 UTC
+**Status:** needs validation | **Updated:** 2026-05-27 14:14 UTC
 
 ## Purpose
 
@@ -12,9 +12,9 @@ Define routing benchmark metrics from simulation outputs.
 |----------|------|
 | Output CSV | `data/output_metrics.csv` (**570 rows**) |
 | Indirect (Diego-style) | `data/indirect_features_diego.csv` |
-| Review | [evaluation_metrics_review.md](../analysis/reports/validation/evaluation_metrics_review.md) |
-| Diagnosis | [scenario_diagnosis.md](../analysis/reports/validation/scenario_diagnosis.md) |
-| Paper tables | [figures/paper/tables/](../analysis/figures/paper/tables/) |
+| Review | [evaluation_metrics_review.md](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/analysis/reports/validation/evaluation_metrics_review.md) |
+| Diagnosis | [scenario_diagnosis.md](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/analysis/reports/validation/scenario_diagnosis.md) |
+| Paper tables | [figures/paper/tables/](https://github.com/Radega1993/the-one-scenario-corpus/tree/main/scenarios/analysis/figures/paper/tables/) |
 
 **Primary metrics (protocol comparison):**
 

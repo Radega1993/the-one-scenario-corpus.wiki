@@ -1,6 +1,6 @@
 # Simulation time policy
 
-**Status:** draft | **Updated:** 2026-05-27 13:57 UTC
+**Status:** draft | **Updated:** 2026-05-27 14:14 UTC
 
 ## Purpose
 
@@ -10,7 +10,7 @@ Define useful simulation duration and warmup.
 
 | Artifact | Path |
 |----------|------|
-| Policy | [simulation_time_policy.md](../analysis/reports/policies/simulation_time_policy.md) |
+| Policy | [simulation_time_policy.md](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/analysis/reports/policies/simulation_time_policy.md) |
 | Useful time CSV | `data/useful_simulation_time_metrics.csv` |
 | Policy CSV | `data/simulation_time_policy.csv` |
 
