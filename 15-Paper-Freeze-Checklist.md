@@ -1,6 +1,6 @@
 # Paper freeze checklist
 
-**Status:** draft | **Updated:** 2026-05-27 17:31 UTC
+**Status:** draft | **Updated:** 2026-05-27 17:41 UTC
 
 ## Purpose
 
@@ -16,9 +16,9 @@ All items must pass before submission claims.
 
 ## Current status
 
-- [x] Regenerate output_metrics (570/570)
-- [x] Regenerate spatial metrics (570/570)
-- [x] Diversity metrics frozen ([RESULTADOS_ACTUALES.md](../analysis/reports/RESULTADOS_ACTUALES.md))
+- [ ] Regenerate output_metrics (566/570)
+- [ ] Regenerate spatial metrics (720 rows (legacy; objetivo 570))
+- [x] Diversity metrics frozen (540, [RESULTADOS_ACTUALES.md](../analysis/reports/RESULTADOS_ACTUALES.md))
 - [ ] **Message analysis window implemented in pipeline**
 - [ ] Re-run diagnosis; P0 scenarios resolved or excluded
 - [ ] Freeze `manifest_revision.csv` into main manifest

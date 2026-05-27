@@ -1,10 +1,10 @@
 # The ONE Scenario Corpus — Wiki
 
-**Status:** draft | **Updated:** 2026-05-27 17:31 UTC
+**Status:** draft | **Updated:** 2026-05-27 17:41 UTC
 
 ## Purpose
 
-Entry point for reviewers and thesis readers. Documents the **corpus_v1** benchmark (570 scenarios) for DTN/opportunistic routing research.
+Entry point for reviewers and thesis readers. Documents the **combined paper benchmark** (**570** scenarios: 540 `corpus_v1` + 30 `stress_controls`) and the **diversity-validation freeze** (540 scenarios, `corpus_v1` only, sin stress) for DTN/opportunistic routing research.
 
 ## Relevant data and paths
 
@@ -32,14 +32,28 @@ This project provides a **controlled synthetic / semi-synthetic benchmark** — 
 
 Routing outputs serve **protocol benchmarking**, not claims of real-world deployment realism.
 
+**Wiki maintenance:** páginas generadas por `scenarios/analysis/scripts/wiki/populate_wiki_paper.py` a partir de plantillas + conteos/métricas en `scenarios/analysis/data/` (regenerar tras cambios en el pipeline).
+
 ## Current status
 
 | Item | Value |
 |------|-------|
-| Active corpus | `corpus_v1` — **570** scenarios (540 environmental + 30 stress/control) (45 environmental bases × active TP subset + 15 stress bases × TP01/TP10) |
-| Output metrics | **570/570** rows in `output_metrics.csv` |
-| Spatial metrics | **570/570** rows in `spatial_occupancy_metrics.csv` |
-| Diversity freeze (540, corpus_v1) | [Resultados actuales (wiki)](Resultados-Actuales) |
+| Combined paper benchmark | **570** = 540 `corpus_v1` + 30 `stress_controls` |
+| Structural bases | 45 en `base_scenarios/` (sin TP) |
+| Combined manifest | 570 rows en `corpus_v1_combined_manifest.csv` |
+| Diversity validation | **540** escenarios (`corpus_v1`, sin stress) — [Resultados-Actuales](Resultados-Actuales) |
+| Output metrics | 566/570 (objetivo 570; pendiente regenerar) en `output_metrics.csv` |
+| Spatial metrics | 720 (legacy 720; pendiente alinear a 540/570) en `spatial_occupancy_metrics.csv` |
+
+### Diversity freeze (540) — resumen
+
+| Espacio | Pares |r| ≥ 0.7 | % | Silhouette |
+|---------|----------------:|---:|-----------:|
+| **Reduced-17** | 7425 | 5.1% | 0.3355 |
+| **Core-23** | 5029 | 3.5% | 0.3045 |
+| **Full-46** | 3378 | 2.3% | 0.2354 |
+
+Ver detalle: [Resultados-Actuales](Resultados-Actuales), [Figuras-y-Tablas](Figuras-y-Tablas).
 
 ## Pending items
 

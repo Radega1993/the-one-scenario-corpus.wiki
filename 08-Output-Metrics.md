@@ -1,6 +1,6 @@
 # Output metrics
 
-**Status:** needs validation | **Updated:** 2026-05-27 17:31 UTC
+**Status:** needs validation | **Updated:** 2026-05-27 17:41 UTC
 
 ## Purpose
 
@@ -10,7 +10,7 @@ Define routing benchmark metrics from simulation outputs.
 
 | Artifact | Path |
 |----------|------|
-| Output CSV | `data/output_metrics.csv` (**570 rows**) |
+| Output CSV | `data/output_metrics.csv` (**566 rows — objetivo 570**) |
 | Indirect (Diego-style) | `data/indirect_features_diego.csv` |
 | Review | [evaluation_metrics_review.md](../analysis/reports/validation/evaluation_metrics_review.md) |
 | Diagnosis | [scenario_diagnosis.md](../analysis/reports/validation/scenario_diagnosis.md) |
@@ -36,7 +36,7 @@ Highlights (570 scenarios): zero delivery in structural cases (TP12), misconfigu
 
 ## Current status
 
-570/570 rows in output_metrics.csv; indirect features available.
+566/570 rows in output_metrics.csv (pendiente regenerar hasta 570); indirect features available.
 
 ## Pending items
 

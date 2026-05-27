@@ -1,6 +1,6 @@
 # Spatial occupancy
 
-**Status:** stable | **Updated:** 2026-05-27 17:31 UTC
+**Status:** stable | **Updated:** 2026-05-27 17:41 UTC
 
 ## Purpose
 
@@ -10,7 +10,7 @@ Grid-based mobility coverage methodology.
 
 | Artifact | Path |
 |----------|------|
-| Metrics CSV | `data/spatial_occupancy_metrics.csv` (**570 rows**) |
+| Metrics CSV | `data/spatial_occupancy_metrics.csv` (**720 rows — legacy 720**) |
 | Heatmaps | `figures/spatial_heatmaps/` |
 | Methodology | [spatial_occupancy_report.md](../analysis/reports/spatial/spatial_occupancy_report.md) |
 
@@ -34,7 +34,7 @@ Spatial occupancy measures **where nodes move**, not **who meets whom**. Do not 
 
 ## Current status
 
-**570/570** scenarios have spatial metrics and heatmaps.
+**720** rows in spatial_occupancy_metrics.csv (legacy 720; pendiente alinear a 570). Heatmaps disponibles.
 
 ## Pending items
 

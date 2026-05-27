@@ -1,6 +1,6 @@
 # Figuras y tablas (paper)
 
-**Status:** stable | **Updated:** 2026-05-27 17:31 UTC
+**Status:** stable | **Updated:** 2026-05-27 17:41 UTC
 
 ## Purpose
 
