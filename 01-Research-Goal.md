@@ -1,6 +1,6 @@
 # Research goal
 
-**Status:** stable | **Updated:** 2026-05-27 14:14 UTC
+**Status:** stable | **Updated:** 2026-05-27 14:25 UTC
 
 ## Purpose
 
@@ -8,7 +8,7 @@ Define the scientific question the corpus supports.
 
 ## Relevant data and paths
 
-- Corpus design: [corpus_v1/README.md](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/corpus_v1/README.md)
+- Corpus design: [corpus_v1/README.md](../corpus_v1/README.md)
 - Benchmark protocol plan: [13-Benchmark-Protocol-Comparison](13-Benchmark-Protocol-Comparison)
 
 ## Methodological interpretation

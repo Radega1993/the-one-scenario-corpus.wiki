@@ -1,6 +1,6 @@
 # Feature space
 
-**Status:** stable | **Updated:** 2026-05-27 14:14 UTC
+**Status:** stable | **Updated:** 2026-05-27 14:25 UTC
 
 ## Purpose
 
@@ -10,8 +10,8 @@ Define the 46 extended / 23 core feature vector extracted from `.settings`.
 
 | Artifact | Path |
 |----------|------|
-| Methodology | [features_core_vs_extended.md](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/analysis/docs/features_core_vs_extended.md) |
-| Feature list | [features_report.md](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/analysis/reports/pipeline/features_report.md) |
+| Methodology | [features_core_vs_extended.md](../analysis/docs/features_core_vs_extended.md) |
+| Feature list | [features_report.md](../analysis/reports/pipeline/features_report.md) |
 | Extracted CSV | `data/features.csv`, `features_core.csv` (23 cols), `features_reduced.csv` (17 cols) |
 | Normalization | `data/features_normalized.csv`, `normalization_params.csv` |
 
@@ -35,7 +35,7 @@ Confirm core-23 list frozen for paper; document any post-revision feature drift.
 
 ## Internal links
 
-[07-Diversity-Validation](07-Diversity-Validation), [features_core_vs_extended.md](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/analysis/docs/features_core_vs_extended.md)
+[07-Diversity-Validation](07-Diversity-Validation), [features_core_vs_extended.md](../analysis/docs/features_core_vs_extended.md)
 
 ## Paper usage
 

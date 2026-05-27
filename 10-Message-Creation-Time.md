@@ -1,6 +1,6 @@
 # Message creation time
 
-**Status:** draft | **Updated:** 2026-05-27 14:14 UTC
+**Status:** draft | **Updated:** 2026-05-27 14:25 UTC
 
 ## Purpose
 
@@ -10,7 +10,7 @@ When messages are created during simulation.
 
 | Artifact | Path |
 |----------|------|
-| Audit | [message_creation_time_audit.md](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/analysis/reports/validation/message_creation_time_audit.md) |
+| Audit | [message_creation_time_audit.md](../analysis/reports/validation/message_creation_time_audit.md) |
 | Summary CSV | `data/message_creation_time_summary.csv` |
 
 **Default:** `Scenario.endTime = 43200` s (12 h).

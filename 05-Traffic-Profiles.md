@@ -1,6 +1,6 @@
 # Traffic profiles (TP01–TP12)
 
-**Status:** stable | **Updated:** 2026-05-27 14:14 UTC
+**Status:** stable | **Updated:** 2026-05-27 14:25 UTC
 
 ## Purpose
 
@@ -23,8 +23,8 @@ Document traffic overlays as **experimental factors**.
 | TP11 | ManyToOne | Many-to-one |
 | TP12 | GroupToGroup | Cross-group (partition control) |
 
-**Docs:** [corpus_v1/README.md](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/corpus_v1/README.md)  
-**Validation:** [tp_validation_report.md](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/analysis/reports/validation/tp_validation_report.md)
+**Docs:** [corpus_v1/README.md](../corpus_v1/README.md)  
+**Validation:** [tp_validation_report.md](../analysis/reports/validation/tp_validation_report.md)
 
 ## Methodological interpretation
 

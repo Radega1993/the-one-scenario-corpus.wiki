@@ -1,6 +1,6 @@
 # Spatial occupancy
 
-**Status:** stable | **Updated:** 2026-05-27 14:14 UTC
+**Status:** stable | **Updated:** 2026-05-27 14:25 UTC
 
 ## Purpose
 
@@ -12,7 +12,7 @@ Grid-based mobility coverage methodology.
 |----------|------|
 | Metrics CSV | `data/spatial_occupancy_metrics.csv` (**570 rows**) |
 | Heatmaps | `figures/spatial_heatmaps/` |
-| Methodology | [spatial_occupancy_report.md](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/analysis/reports/spatial/spatial_occupancy_report.md) |
+| Methodology | [spatial_occupancy_report.md](../analysis/reports/spatial/spatial_occupancy_report.md) |
 
 **Reports:** `SpatialOccupancyReport` + `NodePositionReport` (overlays: `spatial_occupancy_reports_overrides.txt`)
 

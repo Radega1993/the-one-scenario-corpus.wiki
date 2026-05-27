@@ -1,6 +1,6 @@
 # Diversity validation
 
-**Status:** stable | **Updated:** 2026-05-27 14:14 UTC
+**Status:** stable | **Updated:** 2026-05-27 14:25 UTC
 
 ## Purpose
 
@@ -10,12 +10,12 @@ Document scenario–scenario diversity metrics for the 570-scenario corpus.
 
 | Metric | Source |
 |--------|--------|
-| Canonical results | [RESULTADOS_ACTUALES.md](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/analysis/reports/RESULTADOS_ACTUALES.md) |
-| Core-23 correlation | [correlation_core23_report.txt](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/analysis/reports/pipeline/correlation_core23_report.txt) |
-| Full-46 correlation | [correlation_report.txt](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/analysis/reports/pipeline/correlation_report.txt) |
-| Ablation | [ablation_report.txt](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/analysis/reports/pipeline/ablation_report.txt) |
-| Feature–feature | [feature_feature_correlation_report.txt](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/analysis/reports/pipeline/feature_feature_correlation_report.txt) |
-| Paper figures | [figures/paper/main/](https://github.com/Radega1993/the-one-scenario-corpus/tree/main/scenarios/analysis/figures/paper/main/) |
+| Canonical results | [Resultados actuales (wiki)](Resultados-Actuales) |
+| Core-23 correlation | [correlation_core23_report.txt](../analysis/reports/pipeline/correlation_core23_report.txt) |
+| Full-46 correlation | [correlation_report.txt](../analysis/reports/pipeline/correlation_report.txt) |
+| Ablation | [ablation_report.txt](../analysis/reports/pipeline/ablation_report.txt) |
+| Feature–feature | [feature_feature_correlation_report.txt](../analysis/reports/pipeline/feature_feature_correlation_report.txt) |
+| Paper figures | [Figuras-y-Tablas](Figuras-y-Tablas) |
 
 **Frozen metrics (570 scenarios, |r| threshold 0.7):**
 
@@ -42,7 +42,7 @@ Re-run correlation after any settings revision; update paper figures if metrics 
 
 ## Internal links
 
-[06-Feature-Space](06-Feature-Space), [08-Output-Metrics](08-Output-Metrics), [RESULTADOS_ACTUALES.md](https://github.com/Radega1993/the-one-scenario-corpus/blob/main/scenarios/analysis/reports/RESULTADOS_ACTUALES.md)
+[06-Feature-Space](06-Feature-Space), [08-Output-Metrics](08-Output-Metrics), [Resultados-Actuales](Resultados-Actuales), [Figuras-y-Tablas](Figuras-y-Tablas)
 
 ## Paper usage
 
