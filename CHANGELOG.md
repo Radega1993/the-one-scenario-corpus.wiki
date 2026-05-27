@@ -1,6 +1,6 @@
 # Wiki changelog
 
-**Status:** draft | **Updated:** 2026-05-27 17:41 UTC
+**Status:** draft | **Updated:** 2026-05-27 18:12 UTC
 
 ## Purpose
 
@@ -16,7 +16,7 @@ N/A
 
 ## Current status
 
-- **2026-05-27 17:41 UTC:** Round2 restructure — 18-page flat taxonomy (06-Feature-Space … 14-Dashboard-and-Reproducibility); metrics updated to 570; spatial 570/570.
+- **2026-05-27 18:12 UTC:** Diversity freeze documented (540 corpus_v1); wiki status reads live CSV counts (output/spatial may lag combined benchmark 570).
 - **2026-06-20 11:41 UTC:** Full rebuild (paper-oriented). Old wiki in `wiki_backup_20260520_133832/`.
 
 ## Pending items
