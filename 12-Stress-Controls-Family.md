@@ -1,5 +1,3 @@
-[Home](../Home.md) · [Scenario Families](README.md) · [Maps](../05-maps-and-map-generation/README.md) · [Traffic Profiles](../07-traffic-profiles/README.md) · [Running Simulations](../08-running-simulations/README.md)
-
 # Stress / control family (`07_stress_controls`)
 
 Protocol stress and control scenarios on a single synthetic grid map. This family is **not** part of the environmental paper corpus in `corpus_v1/`.
@@ -21,7 +19,7 @@ Use this family to probe protocol behaviour under overload; do **not** interpret
 | Main movement models | ShortestPathMapBasedMovement |
 | Corpus role | **Stress / control only** (not environmental corpus) |
 
-![ControlCompactGrid synthetic grid](../../assets/maps/ControlCompactGrid.png)
+![ControlCompactGrid synthetic grid](assets/maps/ControlCompactGrid.png)
 
 **Visual legend:** Blue lines = road/trail graph. Solid coloured routes = resolved graph paths. Dotted lines = stop-order references. Points = POIs.
 
@@ -69,6 +67,8 @@ Fifteen structural stress scenarios (`T1`–`T15`), each defined directly under 
 | `roads.wkt` | Synthetic street grid (`mapFile1`) |
 | `A_homes.wkt`, `A_offices.wkt`, `A_meetingspots.wkt` | POI layers (synthetic placement) |
 | `A_control_route.wkt` | Optional figure asset (no `routeFile` in stress `.settings`) |
+
+**Legacy / retired:** `A_bus.wkt` renamed to `A_control_route.wkt` in semantic policy.
 
 Canonical: `scenarios/maps/wkt/ControlCompactGrid/`. Runtime: `data/ControlCompactGrid/`.
 

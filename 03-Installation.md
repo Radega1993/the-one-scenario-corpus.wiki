@@ -2,7 +2,7 @@
 
 How to prepare a machine to run The ONE simulations and analysis scripts for this benchmark.
 
-**Related:** [Home](../Home.md) · [Maps](../05-maps-and-map-generation/README.md) · [Scenario Families](../06-scenario-families/README.md)
+**Related:** [Home](Home) · [Maps](02-Maps-and-Map-Generation) · [Scenario Families](05-Scenario-Families) · [Usage](04-Usage)
 
 ## Purpose
 
@@ -18,9 +18,9 @@ This page describes how to install dependencies, install map assets, validate th
 | **Git** | To clone the repository. |
 | **Bash** | For `one.sh`, `compile.sh`, `bootstrap_maps.sh`. |
 
-Python packages for analysis (from repository root [`requirements.txt`](../../../requirements.txt)) include among others: `pandas`, `numpy`, `matplotlib`, `scipy`, `streamlit`.
+Python packages for analysis (from repository root [`requirements.txt`](../../requirements.txt)) include among others: `pandas`, `numpy`, `matplotlib`, `scipy`, `streamlit`.
 
-Map preparation additionally uses [`scenarios/setup/requirements_maps.txt`](../../setup/requirements_maps.txt): `osmnx`, `shapely`, `geopandas`, `pyproj`, `networkx`.
+Map preparation additionally uses [`scenarios/setup/requirements_maps.txt`](../setup/requirements_maps.txt): `osmnx`, `shapely`, `geopandas`, `pyproj`, `networkx`.
 
 Do not assume a fixed JDK version unless your environment documents one; compile with the project’s `compile.sh` and fix any compiler errors locally.
 
@@ -200,6 +200,8 @@ Default timeout per scenario: 7200 s (2 h); see `--timeout` in `--help`.
 | Wrong report directory | `Report.reportDir` in `.settings` vs analysis expecting `scenarios/analysis/reports/`. |
 | Very long runs | Use `--dry-run`, `--family`, `--tp`, or `--settings` to subset; stress scenarios are intentionally heavy. |
 
+**Legacy note:** older docs or examples may reference `HelsinkiMedium` or `corpus_v2`. The active corpus uses `HelsinkiDowntown`, `ManhattanMidtownGrid`, etc., and **`corpus_v1`** + **`stress_controls`**.
+
 ## Reproducibility checklist
 
 - [ ] Repository cloned
@@ -212,4 +214,4 @@ Default timeout per scenario: 7200 s (2 h); see `--timeout` in `--help`.
 - [ ] (Optional) Wiki map PNGs present in `scenarios/.wiki-clone/assets/maps/`
 - [ ] (Optional) Analysis scripts run from `scenarios/analysis/` with venv active
 
-For full benchmark regeneration and paper figures, see [Reproducibility](../15-reproducibility-checklist/README.md) when that page is available.
+For full benchmark regeneration and paper figures, see [Reproducibility](Reproducibility) when that page is available.

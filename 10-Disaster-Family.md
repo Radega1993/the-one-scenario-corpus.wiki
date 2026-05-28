@@ -1,5 +1,3 @@
-[Home](../Home.md) · [Scenario Families](README.md) · [Maps](../05-maps-and-map-generation/README.md) · [Traffic Profiles](../07-traffic-profiles/README.md) · [Running Simulations](../08-running-simulations/README.md)
-
 # Disaster family (`05_disaster`)
 
 Degraded urban mobility on a single HelsinkiDisrupted OSM extract (Kalasatama / Sörnäinen).
@@ -19,7 +17,7 @@ The disaster family models **disrupted urban response**: shelter clusters, parti
 | Main movement models | ShortestPathMapBasedMovement, ClusterMovement, MapRouteMovement |
 | Corpus role | Environmental corpus |
 
-![Helsinki disrupted map](../../assets/maps/HelsinkiDisrupted.png)
+![Helsinki disrupted map](assets/maps/HelsinkiDisrupted.png)
 
 **Visual legend:** Blue lines = road/trail graph. Solid coloured routes = resolved graph paths. Dotted lines = stop-order references. Points = POIs.
 

@@ -1,5 +1,3 @@
-[Home](../Home.md) · [Scenario Families](README.md) · [Maps](../05-maps-and-map-generation/README.md) · [Traffic Profiles](../07-traffic-profiles/README.md) · [Running Simulations](../08-running-simulations/README.md)
-
 # Vehicles family (`03_vehicles`)
 
 Vehicle-centric mobility on a single Midtown Manhattan OSM grid extract.
@@ -19,7 +17,7 @@ The vehicles family models **road-constrained carriers**: taxis (`MapRouteMoveme
 | Main movement models | MapRouteMovement, BusMovement, WorkingDayMovement |
 | Corpus role | Environmental corpus |
 
-![Manhattan Midtown grid](../../assets/maps/ManhattanMidtownGrid.png)
+![Manhattan Midtown grid](assets/maps/ManhattanMidtownGrid.png)
 
 **Visual legend:** Blue lines = road/trail graph. Solid coloured routes = resolved graph paths. Dotted lines = stop-order references. Points = POIs.
 
@@ -48,7 +46,7 @@ The vehicles family models **road-constrained carriers**: taxis (`MapRouteMoveme
 - **BusMovement:** V3 on `A_vehicle_route.wkt` / `B_vehicle_route.wkt`.
 - **WorkingDayMovement:** V4/V5 with POI files.
 
-Bus and taxi groups use `A_vehicle_route.wkt` and `B_vehicle_route.wkt` (not separate `A_bus.wkt` filenames).
+**Legacy / retired:** `A_bus.wkt` / `B_bus.wkt` are not on disk; corpus uses `*_vehicle_route.wkt`.
 
 ## WKT assets
 

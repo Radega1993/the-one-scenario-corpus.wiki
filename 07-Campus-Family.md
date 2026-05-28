@@ -1,5 +1,3 @@
-[Home](../Home.md) · [Scenario Families](README.md) · [Maps](../05-maps-and-map-generation/README.md) · [Traffic Profiles](../07-traffic-profiles/README.md) · [Running Simulations](../08-running-simulations/README.md)
-
 # Campus family (`02_campus`)
 
 Compact university-scale mobility on a single Kumpula OSM extract.
@@ -19,7 +17,7 @@ The campus family models **pedestrian-scale movement** on a compact university p
 | Main movement models | ShortestPathMapBasedMovement |
 | Corpus role | Environmental corpus |
 
-![Kumpula campus map](../../assets/maps/KumpulaCampus.png)
+![Kumpula campus map](assets/maps/KumpulaCampus.png)
 
 **Visual legend:** Blue lines = road/trail graph. Solid coloured routes = resolved graph paths. Dotted lines = stop-order references. Points = POIs.
 

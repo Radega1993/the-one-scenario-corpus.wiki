@@ -1,5 +1,3 @@
-[Home](../Home.md) · [Scenario Families](README.md) · [Maps](../05-maps-and-map-generation/README.md) · [Traffic Profiles](../07-traffic-profiles/README.md) · [Running Simulations](../08-running-simulations/README.md)
-
 # Urban family (`01_urban`)
 
 Dense pedestrian and commuter mobility on a single Helsinki city-centre OSM extract.
@@ -19,7 +17,7 @@ The urban family models **commuter-like mobility** in a dense downtown: homes, o
 | Main movement models | WorkingDayMovement, BusMovement |
 | Corpus role | Environmental corpus (`base_scenarios/` + `corpus_v1/`) |
 
-![HelsinkiDowntown urban map](../../assets/maps/HelsinkiDowntown.png)
+![HelsinkiDowntown urban map](assets/maps/HelsinkiDowntown.png)
 
 **Visual legend:** Blue lines = road/trail graph. Solid coloured routes = resolved graph paths. Dotted lines = stop-order references. Points = POIs.
 

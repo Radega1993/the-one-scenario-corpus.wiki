@@ -1,5 +1,3 @@
-[Home](../Home.md) · [Scenario Families](README.md) · [Maps](../05-maps-and-map-generation/README.md) · [Traffic Profiles](../07-traffic-profiles/README.md) · [Running Simulations](../08-running-simulations/README.md)
-
 # Rural family (`04_rural`)
 
 Sparse trail mobility on a single Nuuksio National Park OSM extract.
@@ -19,7 +17,7 @@ The rural family models **low-density trail networks**: sparse SPMM, cluster “
 | Main movement models | ShortestPathMapBasedMovement, ClusterMovement, MapRouteMovement |
 | Corpus role | Environmental corpus |
 
-![Nuuksio sparse trails](../../assets/maps/NuuksioSparseTrails.png)
+![Nuuksio sparse trails](assets/maps/NuuksioSparseTrails.png)
 
 **Visual legend:** Blue lines = road/trail graph. Solid coloured routes = resolved graph paths. Dotted lines = stop-order references. Points = POIs.
 
@@ -40,7 +38,7 @@ Low spatial coverage, low encounter rates, and low delivery ratios are **expecte
 
 | Scenario ID | Scenario name | Purpose |
 |-------------|---------------|---------|
-| R1 | Rural_SparseSPMM | Few hosts on trails |
+| R1 | Rural_SparseSPMM | Few hosts on trails (renamed from legacy RandomWaypoint) |
 | R2 | VillagesTrails | Three cluster villages |
 | R3 | WildlifeTracking | Dispersed nodes |
 | R4 | ParkRangers | MapRoute on `A_ranger_patrol.wkt` |

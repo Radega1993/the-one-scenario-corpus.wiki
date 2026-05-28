@@ -2,19 +2,19 @@
 
 The benchmark defines **six environmental families** for the paper plus **one separate protocol stress/control family** (`07_stress_controls`). Stress scenarios are **not** part of the environmental corpus in `corpus_v1/`.
 
-See also: [Maps](../05-maps-and-map-generation/README.md) · [Installation](../03-installation/README.md) · [Traffic Profiles](../07-traffic-profiles/README.md)
+See also: [Maps](02-Maps-and-Map-Generation) · [Installation](03-Installation) · [Usage](04-Usage) · [Traffic Profiles](06-Traffic-Profiles)
 
 ## Family index
 
 | Family | Page | Map | Main purpose | Corpus role |
 |--------|------|-----|--------------|-------------|
-| `01_urban` | [Urban](01-urban.md) | HelsinkiDowntown | Urban commuter and city-centre mobility | Environmental corpus |
-| `02_campus` | [Campus](02-campus.md) | KumpulaCampus | Campus mobility and local repeated encounters | Environmental corpus |
-| `03_vehicles` | [Vehicles](03-vehicles.md) | ManhattanMidtownGrid | Vehicle, taxi, bus and route-based mobility | Environmental corpus |
-| `04_rural` | [Rural](04-rural.md) | NuuksioSparseTrails | Sparse rural / trail mobility | Environmental corpus |
-| `05_disaster` | [Disaster](05-disaster.md) | HelsinkiDisrupted | Disrupted emergency / rescue mobility | Environmental corpus |
-| `06_social` | [Social](06-social.md) | KallioCommunityCompact | Social / community clustered mobility | Environmental corpus |
-| `07_stress_controls` | [Stress](07-stress-scenarios.md) | ControlCompactGrid | Protocol stress and control cases | **Stress / control only** |
+| `01_urban` | [06-Urban-Family](06-Urban-Family.md) | HelsinkiDowntown | Urban commuter and city-centre mobility | Environmental corpus |
+| `02_campus` | [07-Campus-Family](07-Campus-Family.md) | KumpulaCampus | Campus mobility and local repeated encounters | Environmental corpus |
+| `03_vehicles` | [08-Vehicles-Family](08-Vehicles-Family.md) | ManhattanMidtownGrid | Vehicle, taxi, bus and route-based mobility | Environmental corpus |
+| `04_rural` | [09-Rural-Family](09-Rural-Family.md) | NuuksioSparseTrails | Sparse rural / trail mobility | Environmental corpus |
+| `05_disaster` | [10-Disaster-Family](10-Disaster-Family.md) | HelsinkiDisrupted | Disrupted emergency / rescue mobility | Environmental corpus |
+| `06_social` | [11-Social-Family](11-Social-Family.md) | KallioCommunityCompact | Social / community clustered mobility | Environmental corpus |
+| `07_stress_controls` | [12-Stress-Controls-Family](12-Stress-Controls-Family.md) | ControlCompactGrid | Protocol stress and control cases | **Stress / control only** |
 
 ### Scenario counts (verified)
 

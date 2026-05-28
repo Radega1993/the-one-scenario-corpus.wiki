@@ -1,5 +1,3 @@
-[Home](../Home.md)
-
 # References
 
 This page summarizes the bibliography used by this project. Source file: `scenarios/internal/12-references.bib`.

@@ -1,5 +1,3 @@
-[Home](../Home.md) · [Scenario Families](README.md) · [Maps](../05-maps-and-map-generation/README.md) · [Traffic Profiles](../07-traffic-profiles/README.md) · [Running Simulations](../08-running-simulations/README.md)
-
 # Social family (`06_social`)
 
 Compact urban community mobility on a single KallioCommunityCompact OSM extract (Kallio, Helsinki).
@@ -19,7 +17,7 @@ The social family models **community structure and mixing** in a dense residenti
 | Main movement models | ShortestPathMapBasedMovement, ClusterMovement |
 | Corpus role | Environmental corpus |
 
-![Kallio community map](../../assets/maps/KallioCommunityCompact.png)
+![Kallio community map](assets/maps/KallioCommunityCompact.png)
 
 **Visual legend:** Blue lines = road/trail graph. Solid coloured routes = resolved graph paths. Dotted lines = stop-order references. Points = POIs.
 

@@ -1,67 +1,128 @@
-# The ONE Synthetic DTN/OppNet Benchmark — Wiki
+# The ONE Scenario Corpus
 
-Synthetic benchmark for **The ONE Simulator**: fixed maps, scenario families, twelve traffic profiles (TP01–TP12), protocol overlays, and analysis pipeline for paper-ready evaluation.
+A reproducible benchmark corpus of synthetic DTN/OppNet scenarios and traffic profiles for routing research.
 
-## Corpus inventory (verified `.settings` files)
+## Project summary
 
-| Layer | Path | Count |
-|-------|------|------:|
-| Base scenarios (no TP) | `scenarios/base_scenarios/` | 45 |
-| Environmental corpus | `scenarios/corpus_v1/` | 540 |
-| Stress / control | `scenarios/stress_controls/` | 30 |
-| **Total** | | **615** |
+This project provides a curated and reproducible **synthetic benchmark** for The ONE Simulator, designed to evaluate routing protocols in Delay-Tolerant and Opportunistic Networks.
 
-**Families:** six **environmental** families (`01_urban` … `06_social`) plus one **stress/control** family (`07_stress_controls` on `ControlCompactGrid`). Each environmental base × 12 TPs → 540; stress uses 15 bases × TP01 + TP10 → 30.
+The corpus is **not** built from real-world mobility traces. Mobility, traffic generation, and routing are parameterised in `.settings` files on fixed maps per family.
 
-**Simulation runs (paper core):** 540 environmental + 30 stress = **570** paired with routing overlays when benchmarking protocols.
+The corpus separates:
 
-## Wiki sections (18)
+- base mobility scenarios (`base_scenarios/`);
+- traffic profiles (TP01–TP12);
+- protocol stress scenarios (`stress_controls/`, separate from the environmental paper corpus);
+- protocol overlays;
+- analysis scripts;
+- generated metrics, figures, and reports.
 
-| # | Section | Page |
-|---|---------|------|
-| 01 | Research goal & scope | [01-research-goal-and-scope/README.md](01-research-goal-and-scope/README.md) |
-| 02 | Benchmark methodology | [02-benchmark-methodology/README.md](02-benchmark-methodology/README.md) |
-| 03 | Installation | [03-installation/README.md](03-installation/README.md) |
-| 04 | Repository structure | [04-repository-structure/README.md](04-repository-structure/README.md) |
-| 05 | Maps & map generation | [05-maps-and-map-generation/README.md](05-maps-and-map-generation/README.md) |
-| 06 | Scenario families | [06-scenario-families/README.md](06-scenario-families/README.md) |
-| 07 | Traffic profiles | [07-traffic-profiles/README.md](07-traffic-profiles/README.md) |
-| 08 | Running simulations | [08-running-simulations/README.md](08-running-simulations/README.md) |
-| 09 | Protocol benchmarking | [09-protocol-benchmarking/README.md](09-protocol-benchmarking/README.md) |
-| 10 | Output metrics & KPIs | [10-output-metrics-and-kpis/README.md](10-output-metrics-and-kpis/README.md) |
-| 11 | Message analysis window policy | [11-message-analysis-window-policy/README.md](11-message-analysis-window-policy/README.md) |
-| 12 | Spatial occupancy & useful sim time | [12-spatial-occupancy-and-useful-simulation-time/README.md](12-spatial-occupancy-and-useful-simulation-time/README.md) |
-| 13 | Corpus diversity validation | [13-corpus-diversity-validation/README.md](13-corpus-diversity-validation/README.md) |
-| 14 | Figures & tables | [14-figures-and-tables/README.md](14-figures-and-tables/README.md) |
-| 15 | Reproducibility checklist | [15-reproducibility-checklist/README.md](15-reproducibility-checklist/README.md) |
-| 16 | Known limitations | [16-known-limitations/README.md](16-known-limitations/README.md) |
-| 17 | References | [17-references/README.md](17-references/README.md) |
-| 18 | Changelog & freeze status | [18-changelog-freeze-status/README.md](18-changelog-freeze-status/README.md) |
+## Corpus structure
 
-## Scenario families (quick links)
+Counts verified from `.settings` files in the repository (2026-05):
 
-| Family | Wiki | Corpus folder |
-|--------|------|---------------|
-| Urban | [01-urban](06-scenario-families/01-urban.md) | `01_urban` |
-| Campus | [02-campus](06-scenario-families/02-campus.md) | `02_campus` |
-| Vehicles | [03-vehicles](06-scenario-families/03-vehicles.md) | `03_vehicles` |
-| Rural | [04-rural](06-scenario-families/04-rural.md) | `04_rural` |
-| Disaster | [05-disaster](06-scenario-families/05-disaster.md) | `05_disaster` |
-| Social | [06-social](06-scenario-families/06-social.md) | `06_social` |
-| Stress / controls | [07-stress](06-scenario-families/07-stress-scenarios.md) | `07_stress_controls` |
+| Tree | Path | Role | Settings count |
+|------|------|------|---------------:|
+| Base | `scenarios/base_scenarios/` | Environmental mobility only (no Traffic Profile block) | **45** |
+| Main corpus | `scenarios/corpus_v1/` | Base × 12 traffic profiles (TP01–TP12), families `01_urban`–`06_social` | **540** |
+| Stress / control | `scenarios/stress_controls/` | Protocol stress on `ControlCompactGrid` — **not** environmental corpus | **30** |
+| **Total (active)** | | | **615** |
 
-## Maps
+The environmental benchmark for the paper is **585** settings (`base_scenarios` + `corpus_v1`). Stress scenarios are documented separately and must not be counted as a seventh environmental family.
 
-Seven paper-ready map assets: [05 — Maps & map generation](05-maps-and-map-generation/README.md) · `assets/maps/` (7 PNG).
+**Legacy note:** an older naming `corpus_v2` and a 720-scenario count are **retired**; the active layout is `corpus_v1` + `stress_controls` as above.
 
-## Quick start
+## Environmental families (six) + stress/control (one)
 
-- [Installation](03-installation/README.md)
-- [Running simulations](08-running-simulations/README.md)
-- [Traffic profiles](07-traffic-profiles/README.md)
-- [Protocol benchmarking](09-protocol-benchmarking/README.md)
-- [Reproducibility](15-reproducibility-checklist/README.md)
+| Family | Map | Wiki |
+|--------|-----|------|
+| `01_urban` | HelsinkiDowntown | [06-Urban-Family](06-Urban-Family) |
+| `02_campus` | KumpulaCampus | [07-Campus-Family](07-Campus-Family) |
+| `03_vehicles` | ManhattanMidtownGrid | [08-Vehicles-Family](08-Vehicles-Family) |
+| `04_rural` | NuuksioSparseTrails | [09-Rural-Family](09-Rural-Family) |
+| `05_disaster` | HelsinkiDisrupted | [10-Disaster-Family](10-Disaster-Family) |
+| `06_social` | KallioCommunityCompact | [11-Social-Family](11-Social-Family) |
+| `07_stress_controls` | ControlCompactGrid | [12-Stress-Controls-Family](12-Stress-Controls-Family) |
 
-## Scope
+Each environmental family uses **one fixed map** so within-family differences reflect mobility, density, traffic profiles, and routing — not topology confounds.
 
-This wiki documents the **paper benchmark** (synthetic mobility + traffic, not real traces). Environmental diversity lives in `corpus_v1`; deliberate overload and parameter extremes live in `stress_controls` and aggressive TPs (especially TP10), documented separately from ambient families.
+## Project status
+
+- **Paper-oriented** corpus documentation and validated map assets for six environmental families.
+- **Synthetic benchmark** with reproducible WKT maps, `.settings`, and setup/analysis scripts.
+- **Reproducible** from version-controlled scenarios, `scenarios/maps/wkt/`, and documented commands (see [Installation](03-Installation)).
+
+## Benchmark structure
+
+```text
+Base scenario (base_scenarios/)
+    + Traffic Profile (corpus_v1/)
+    + Routing Protocol Overlay
+    + Report Configuration
+    = Simulation Run
+
+Simulation Run
+    -> MessageStatsReport (The ONE, under reports/)
+    -> Connectivity / spatial reports
+    -> Analysis pipeline (scenarios/analysis/)
+    -> Figures, tables, and benchmark KPIs
+```
+
+Mobility, traffic, protocol, and outcome are separate layers by design.
+
+## Wiki navigation
+
+| Section | Description |
+|---------|-------------|
+| [Installation](03-Installation) | Java, Python, maps, smoke test, batch runs |
+| [Maps](02-Maps-and-Map-Generation) | Maps per family, WKT policy, figures |
+| [Scenario Families](05-Scenario-Families) | Family index, maps, objectives |
+| [Urban family](06-Urban-Family) | HelsinkiDowntown, U1–U7 |
+| [Campus family](07-Campus-Family) | KumpulaCampus, C1–C6 |
+| [Vehicles family](08-Vehicles-Family) | ManhattanMidtownGrid, V1–V5 |
+| [Rural family](09-Rural-Family) | NuuksioSparseTrails, R1–R12 |
+| [Disaster family](10-Disaster-Family) | HelsinkiDisrupted, D1–D9 |
+| [Social family](11-Social-Family) | KallioCommunityCompact, S1–S6 |
+| [Stress / control family](12-Stress-Controls-Family) | ControlCompactGrid, T1–T15 (not environmental corpus) |
+| [Traffic Profiles](06-Traffic-Profiles) | TP01–TP12 definitions and methodology |
+| [Diversity and Correlation](07-Diversity-and-Correlation-Demonstration) | Feature-space diversity validation (`corpus_v1`, n=540) |
+| [Usage](04-Usage) | Run simulations, analysis, and validation |
+| [Reproducibility](Reproducibility) | Full regeneration workflow (forward reference) |
+| [References](References) | Bibliography |
+
+## Repository structure
+
+| Path | Purpose |
+|------|---------|
+| `scenarios/base_scenarios/` | Base mobility scenarios without Traffic Profiles |
+| `scenarios/corpus_v1/` | Main benchmark corpus with Traffic Profiles |
+| `scenarios/stress_controls/` | Protocol stress / control (synthetic grid map) |
+| `scenarios/maps/` | WKT sources and map pipeline |
+| `scenarios/analysis/` | Feature extraction, validation, figures, reports |
+| `scenarios/.wiki-clone/` | This documentation wiki |
+| `data/{MapName}/` | Runtime map copy for The ONE (after `bootstrap_maps.sh --install`) |
+| `reports/` | The ONE simulation reports (default in `.settings`) |
+
+## What you can do
+
+With this repository you can:
+
+- run a single The ONE scenario (`./one.sh`) — see [Usage](04-Usage);
+- run a complete scenario family or traffic profile — see [Usage](04-Usage) and [Traffic Profiles](06-Traffic-Profiles);
+- compare routing protocols under identical conditions;
+- regenerate benchmark metrics and paper figures;
+- inspect scenario diversity using correlation, distance, and clustering analyses.
+
+## Scientific status
+
+The benchmark is documented for paper writing as a **curated synthetic corpus**. It does not claim to reproduce real-world trace mobility.
+
+Known limitations are documented explicitly, including synthetic mobility, map-dependent spatial coverage, finite simulation windows, traffic-profile sensitivity, and routing-protocol-dependent performance.
+
+## Main references
+
+- The ONE simulator for DTN protocol evaluation;
+- Delay-Tolerant and Opportunistic Network evaluation literature;
+- routing protocol evaluation and corpus validation methods.
+
+Detailed bibliography: [References](References).
