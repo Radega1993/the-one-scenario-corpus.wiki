@@ -15,7 +15,7 @@ It covers the active benchmark trees:
 
 The corpus is a **synthetic benchmark**, not a collection of real-world mobility traces. Map choice is part of the experimental design: it must be documented and reproducible.
 
-**Related wiki pages:** [Home](Home) · [Installation](Installation) · [Usage](Usage) · [Scenario Families](05-Scenario-Families) · [Diversity Validation](Diversity-Validation) · [Reproducibility](Reproducibility)
+**Related wiki pages:** [Home](../Home.md) · [Installation](../03-installation/README.md) · [Scenario Families](../06-scenario-families/README.md) · [Corpus diversity](../13-corpus-diversity-validation/README.md) · [Reproducibility](../15-reproducibility-checklist/README.md)
 
 ---
 
@@ -78,12 +78,12 @@ Counts are the number of **distinct `.settings` files** with the given `MapBased
 
 | Map / dataset name | File path in settings | Scenario families | Scenario count | Movement models affected | `worldSize` (m) | Notes |
 |--------------------|----------------------|-------------------|---------------:|--------------------------|-----------------|-------|
-| HelsinkiDowntown | `data/HelsinkiDowntown/roads.wkt` | `01_urban` | 91 | WorkingDayMovement, BusMovement | 2093 × 1838 | **Paper-ready** — see [06-Urban-Family](06-Urban-Family.md) |
-| KumpulaCampus | `data/KumpulaCampus/roads.wkt` | `02_campus` | 78 | ShortestPathMapBasedMovement | 1524 × 1416 | **Paper-ready** — see [07-Campus-Family](07-Campus-Family.md) |
-| ManhattanMidtownGrid | `data/ManhattanMidtownGrid/roads.wkt` | `03_vehicles` | 65 | WorkingDayMovement, BusMovement, MapRouteMovement | 2500 × 2366 | **Paper-ready** — see [08-Vehicles-Family](08-Vehicles-Family.md) |
-| NuuksioSparseTrails | `data/NuuksioSparseTrails/roads.wkt` | `04_rural` | 156 | ShortestPathMapBasedMovement, ClusterMovement, MapRouteMovement | 2848 × 2945 | **Paper-ready** — see [09-Rural-Family](09-Rural-Family.md) |
-| HelsinkiDisrupted | `data/HelsinkiDisrupted/roads.wkt` | `05_disaster` | 117 | ShortestPathMapBasedMovement, ClusterMovement, MapRouteMovement | 2067 × 2206 | **Paper-ready** — see [10-Disaster-Family](10-Disaster-Family.md) |
-| KallioCommunityCompact | `data/KallioCommunityCompact/roads.wkt` | `06_social` | 78 | ShortestPathMapBasedMovement, ClusterMovement | 1458 × 1529 | **Paper-ready** — see [11-Social-Family](11-Social-Family.md) |
+| HelsinkiDowntown | `data/HelsinkiDowntown/roads.wkt` | `01_urban` | 91 | WorkingDayMovement, BusMovement | 2093 × 1838 | **Paper-ready** — see [Urban](../06-scenario-families/01-urban.md) |
+| KumpulaCampus | `data/KumpulaCampus/roads.wkt` | `02_campus` | 78 | ShortestPathMapBasedMovement | 1524 × 1416 | **Paper-ready** — see [Campus](../06-scenario-families/02-campus.md) |
+| ManhattanMidtownGrid | `data/ManhattanMidtownGrid/roads.wkt` | `03_vehicles` | 65 | WorkingDayMovement, BusMovement, MapRouteMovement | 2500 × 2366 | **Paper-ready** — see [Vehicles](../06-scenario-families/03-vehicles.md) |
+| NuuksioSparseTrails | `data/NuuksioSparseTrails/roads.wkt` | `04_rural` | 156 | ShortestPathMapBasedMovement, ClusterMovement, MapRouteMovement | 2848 × 2945 | **Paper-ready** — see [Rural](../06-scenario-families/04-rural.md) |
+| HelsinkiDisrupted | `data/HelsinkiDisrupted/roads.wkt` | `05_disaster` | 117 | ShortestPathMapBasedMovement, ClusterMovement, MapRouteMovement | 2067 × 2206 | **Paper-ready** — see [Disaster](../06-scenario-families/05-disaster.md) |
+| KallioCommunityCompact | `data/KallioCommunityCompact/roads.wkt` | `06_social` | 78 | ShortestPathMapBasedMovement, ClusterMovement | 1458 × 1529 | **Paper-ready** — see [Social](../06-scenario-families/06-social.md) |
 | ControlCompactGrid | `data/ControlCompactGrid/roads.wkt` | `07_stress_controls` | 30 | ShortestPathMapBasedMovement | 2000 × 1700 | Synthetic grid; **stress lab only** |
 
 **Count breakdown:** 45 base scenarios + 540 `corpus_v1` TP variants + 30 `stress_controls` = **615**. Each environmental family has 7–12 base scenarios × 12 traffic profiles (TP01–TP12) in `corpus_v1/`.
@@ -114,18 +114,20 @@ Counts are the number of **distinct `.settings` files** with the given `MapBased
 
 The following previews show the final map assigned to each family in simulation-aligned coordinates. Blue lines represent the road/trail graph. Solid coloured routes represent resolved paths over the graph. Dotted routes represent stop order references. Points represent POIs. The stress-control map is synthetic and is not used as an environmental scenario family.
 
-Wiki figures use `assets/maps/*.png` (paper/wiki previews, no red QA markers). Figures named `*_validation.png` under `scenarios/analysis/figures/maps/` are for internal QA only and are **not** used in this gallery.
+Wiki figures use `assets/maps/*.png` (paper/wiki previews, no red QA markers). Figures named `*_validation.png` under `scenarios/analysis/figures/maps/` are for internal QA only and are **not** used in this gallery. **Red markers** (when present) indicate geometry warnings on validation figures only.
+
+For a first-time environment setup, see [Installation](../03-installation/README.md).
 
 | | |
 |:---:|:---:|
 | **HelsinkiDowntown** (`01_urban`) | **KumpulaCampus** (`02_campus`) |
-| ![HelsinkiDowntown road network](assets/maps/HelsinkiDowntown.png) | ![KumpulaCampus road network](assets/maps/KumpulaCampus.png) |
+| ![HelsinkiDowntown road network](../../assets/maps/HelsinkiDowntown.png) | ![KumpulaCampus road network](../../assets/maps/KumpulaCampus.png) |
 | **ManhattanMidtownGrid** (`03_vehicles`) | **NuuksioSparseTrails** (`04_rural`) |
-| ![ManhattanMidtownGrid road network](assets/maps/ManhattanMidtownGrid.png) | ![NuuksioSparseTrails road network](assets/maps/NuuksioSparseTrails.png) |
+| ![ManhattanMidtownGrid road network](../../assets/maps/ManhattanMidtownGrid.png) | ![NuuksioSparseTrails road network](../../assets/maps/NuuksioSparseTrails.png) |
 | **HelsinkiDisrupted** (`05_disaster`) | **KallioCommunityCompact** (`06_social`) |
-| ![HelsinkiDisrupted road network](assets/maps/HelsinkiDisrupted.png) | ![KallioCommunityCompact road network](assets/maps/KallioCommunityCompact.png) |
+| ![HelsinkiDisrupted road network](../../assets/maps/HelsinkiDisrupted.png) | ![KallioCommunityCompact road network](../../assets/maps/KallioCommunityCompact.png) |
 | **ControlCompactGrid** (`07_stress_controls`) | |
-| ![ControlCompactGrid synthetic grid](assets/maps/ControlCompactGrid.png) | |
+| ![ControlCompactGrid synthetic grid](../../assets/maps/ControlCompactGrid.png) | |
 
 Source WKT: `scenarios/maps/wkt/{MapName}/`. Regenerate figures:
 
@@ -167,8 +169,6 @@ Coverage is road length divided by `worldSize` area; **low coverage is expected*
 | `data/NuuksioSparseTrails/A_ranger_patrol.wkt` | Rural patrol / mule routes | 13 |
 | `data/HelsinkiDisrupted/A_emergency_route.wkt` | Disaster bus routes | 13 |
 
-**Legacy / retired:** maps `HelsinkiMedium` and `Manhattan` appear only under `scenarios/_archive/` and are **not** part of the active benchmark.
-
 ---
 
 ## Map assignment by family
@@ -183,7 +183,19 @@ Coverage is road length divided by `worldSize` area; **low coverage is expected*
 | `06_social` | KallioCommunityCompact | OSM compact residential neighbourhood | ShortestPathMapBasedMovement, ClusterMovement | Compact dense neighbourhood suitable for community clusters, repeated local contacts and social mixing | **Paper-ready** |
 | `07_stress_controls` | ControlCompactGrid | Synthetic grid | ShortestPathMapBasedMovement | Controlled artificial topology used to isolate protocol stress behaviour; not part of the environmental corpus | **Stress/control only** |
 
-Family detail pages: [06-Urban-Family](06-Urban-Family.md) · [07-Campus-Family](07-Campus-Family.md) · [08-Vehicles-Family](08-Vehicles-Family.md) · [09-Rural-Family](09-Rural-Family.md) · [10-Disaster-Family](10-Disaster-Family.md) · [11-Social-Family](11-Social-Family.md)
+Family detail pages: [Urban](../06-scenario-families/01-urban.md) · [Campus](../06-scenario-families/02-campus.md) · [Vehicles](../06-scenario-families/03-vehicles.md) · [Rural](../06-scenario-families/04-rural.md) · [Disaster](../06-scenario-families/05-disaster.md) · [Social](../06-scenario-families/06-social.md) · [Stress](../06-scenario-families/07-stress-scenarios.md)
+
+### Summary (family → map → type)
+
+| Family | Assigned map | Type | Reason |
+|--------|--------------|------|--------|
+| `01_urban` | HelsinkiDowntown | OSM urban downtown | Dense city-centre environment for commuter-like mobility |
+| `02_campus` | KumpulaCampus | OSM campus-scale | Compact university-like environment |
+| `03_vehicles` | ManhattanMidtownGrid | OSM grid / vehicle-oriented | Vehicle and route-based mobility |
+| `04_rural` | NuuksioSparseTrails | OSM sparse trails | Sparse low-contact rural mobility |
+| `05_disaster` | HelsinkiDisrupted | OSM disrupted urban area | Emergency / disrupted mobility |
+| `06_social` | KallioCommunityCompact | OSM compact neighbourhood | Community clusters and repeated local contacts |
+| `07_stress_controls` | ControlCompactGrid | Synthetic grid | Protocol stress / control only |
 
 ### Stress vs traffic-stress (important distinction)
 
@@ -194,7 +206,7 @@ Family detail pages: [06-Urban-Family](06-Urban-Family.md) · [07-Campus-Family]
 
 ## Methodological assignment criteria
 
-**Current implementation (2026-05 migration):** one fixed map (and one `worldSize`) per family. This replaced the **legacy / retired** practice of mixing `HelsinkiMedium` / `Manhattan` and tuning `worldSize` per scenario (see superseded note in `scenarios/analysis/docs/MAPAS_Y_VARIEDAD.md`).
+**Policy:** one fixed map (and one `worldSize`) per family. All scenarios in a family share the same geographic layout.
 
 Assignment criteria by archetype:
 
@@ -305,7 +317,7 @@ Maps define the **spatial domain** for movement and for post-processing of `Spat
 
 When comparing families, interpret occupancy together with map span and coverage, not as a standalone “activity score.”
 
-See also (when available): [Spatial Occupancy](08-Spatial-Occupancy) and useful simulation time documentation in the analysis reports under `scenarios/analysis/reports/validation/`.
+See also: [Spatial occupancy](../12-spatial-occupancy-and-useful-simulation-time/README.md) and useful simulation time documentation in the analysis reports under `scenarios/analysis/reports/validation/`.
 
 ---
 
@@ -384,7 +396,7 @@ python3 scenarios/analysis/scripts/validation/analyze_spatial_occupancy.py \
 |--------|----------:|------------------------|
 | `corpus_v1/` | 540 | `--corpus corpus_v1` (environmental benchmark) |
 | `stress_controls/` | 30 | Separate; `--include-stress` for 570 total |
-| Combined | 570 | Not the same as legacy `corpus_v2` (retired name) |
+| Combined | 570 | Environmental + stress for full protocol benchmark |
 
 ---
 
@@ -394,8 +406,6 @@ python3 scenarios/analysis/scripts/validation/analyze_spatial_occupancy.py \
 - **OSM variability:** re-downloads can differ slightly unless `scenarios/maps/raw/` is cached and committed or archived.
 - **Coverage vs worldSize:** several maps use a wide bounding box relative to road length; occupancy heatmaps can look “empty” at a glance.
 - **Synthetic stress grid:** `ControlCompactGrid` is for protocol isolation, not ecological validation.
-- **Superseded documentation:** `scenarios/analysis/docs/MAPAS_Y_VARIEDAD.md` describes the old **HelsinkiMedium + per-scenario worldSize** diversity strategy; the active corpus uses **family-fixed OSM maps** instead.
-- **Analysis labels:** `map_context.py` may still infer legacy dataset names (`HelsinkiMedium`, `Manhattan`) for spatial plots even when settings reference `HelsinkiDowntown` / `ManhattanMidtownGrid`.
 
 ---
 
@@ -403,10 +413,7 @@ python3 scenarios/analysis/scripts/validation/analyze_spatial_occupancy.py \
 
 | Item | Status |
 |------|--------|
-| Wiki pages [Installation](Installation), [Usage](Usage), [Scenario Families](Scenario-Families), etc. | Forward references only |
 | POI files with FAIL in `map_poi_validation.csv` | Documented exceptions (OSM offices/meetingspots); 100% inside `worldSize` |
-| `audit_settings.py` report template | May still mention HelsinkiMedium; regenerate if needed |
-| `map_context.py` labels | May alias new map names to legacy labels in spatial plots |
 | Re-simulation after bus repair | Recommended for urban, vehicles, R4, D5 (see `bus_route_repair_plan.md`) |
 
 ---

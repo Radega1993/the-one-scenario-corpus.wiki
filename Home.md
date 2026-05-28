@@ -1,128 +1,67 @@
-# The ONE Scenario Corpus
+# The ONE Synthetic DTN/OppNet Benchmark — Wiki
 
-A reproducible benchmark corpus of synthetic DTN/OppNet scenarios and traffic profiles for routing research.
+Synthetic benchmark for **The ONE Simulator**: fixed maps, scenario families, twelve traffic profiles (TP01–TP12), protocol overlays, and analysis pipeline for paper-ready evaluation.
 
-## Project summary
+## Corpus inventory (verified `.settings` files)
 
-This project provides a curated and reproducible corpus of synthetic scenarios for The ONE simulator, designed to evaluate routing protocols in Delay-Tolerant and Opportunistic Networks.
+| Layer | Path | Count |
+|-------|------|------:|
+| Base scenarios (no TP) | `scenarios/base_scenarios/` | 45 |
+| Environmental corpus | `scenarios/corpus_v1/` | 540 |
+| Stress / control | `scenarios/stress_controls/` | 30 |
+| **Total** | | **615** |
 
-The corpus separates:
-- base mobility scenarios;
-- traffic profiles;
-- stress scenarios;
-- protocol overlays;
-- analysis scripts;
-- generated metrics, figures, and reports.
+**Families:** six **environmental** families (`01_urban` … `06_social`) plus one **stress/control** family (`07_stress_controls` on `ControlCompactGrid`). Each environmental base × 12 TPs → 540; stress uses 15 bases × TP01 + TP10 → 30.
 
-The goal is to support controlled comparison of DTN routing protocols and to provide a foundation for future dynamic routing protocol selection based on scenario features and simulation outcomes.
+**Simulation runs (paper core):** 540 environmental + 30 stress = **570** paired with routing overlays when benchmarking protocols.
 
-This is a synthetic benchmark corpus, not a collection of real-world traces.
+## Wiki sections (18)
 
-## Current corpus status
+| # | Section | Page |
+|---|---------|------|
+| 01 | Research goal & scope | [01-research-goal-and-scope/README.md](01-research-goal-and-scope/README.md) |
+| 02 | Benchmark methodology | [02-benchmark-methodology/README.md](02-benchmark-methodology/README.md) |
+| 03 | Installation | [03-installation/README.md](03-installation/README.md) |
+| 04 | Repository structure | [04-repository-structure/README.md](04-repository-structure/README.md) |
+| 05 | Maps & map generation | [05-maps-and-map-generation/README.md](05-maps-and-map-generation/README.md) |
+| 06 | Scenario families | [06-scenario-families/README.md](06-scenario-families/README.md) |
+| 07 | Traffic profiles | [07-traffic-profiles/README.md](07-traffic-profiles/README.md) |
+| 08 | Running simulations | [08-running-simulations/README.md](08-running-simulations/README.md) |
+| 09 | Protocol benchmarking | [09-protocol-benchmarking/README.md](09-protocol-benchmarking/README.md) |
+| 10 | Output metrics & KPIs | [10-output-metrics-and-kpis/README.md](10-output-metrics-and-kpis/README.md) |
+| 11 | Message analysis window policy | [11-message-analysis-window-policy/README.md](11-message-analysis-window-policy/README.md) |
+| 12 | Spatial occupancy & useful sim time | [12-spatial-occupancy-and-useful-simulation-time/README.md](12-spatial-occupancy-and-useful-simulation-time/README.md) |
+| 13 | Corpus diversity validation | [13-corpus-diversity-validation/README.md](13-corpus-diversity-validation/README.md) |
+| 14 | Figures & tables | [14-figures-and-tables/README.md](14-figures-and-tables/README.md) |
+| 15 | Reproducibility checklist | [15-reproducibility-checklist/README.md](15-reproducibility-checklist/README.md) |
+| 16 | Known limitations | [16-known-limitations/README.md](16-known-limitations/README.md) |
+| 17 | References | [17-references/README.md](17-references/README.md) |
+| 18 | Changelog & freeze status | [18-changelog-freeze-status/README.md](18-changelog-freeze-status/README.md) |
 
-| Component | Description | Status |
-|---|---|---|
-| Base scenarios | Mobility-only scenarios without traffic profiles | Available |
-| Main corpus | Base scenarios combined with Traffic Profiles | Available |
-| Stress set | Extreme scenarios for protocol stress testing | Available |
-| Traffic Profiles | 12 controlled message-generation profiles | Available |
-| Protocol overlays | Epidemic, Prophet, Spray-and-Wait, MaxProp, etc. | Available |
-| Analysis pipeline | Features, correlation, clustering, figures, and reports | Available |
+## Scenario families (quick links)
 
-## Why this corpus exists
+| Family | Wiki | Corpus folder |
+|--------|------|---------------|
+| Urban | [01-urban](06-scenario-families/01-urban.md) | `01_urban` |
+| Campus | [02-campus](06-scenario-families/02-campus.md) | `02_campus` |
+| Vehicles | [03-vehicles](06-scenario-families/03-vehicles.md) | `03_vehicles` |
+| Rural | [04-rural](06-scenario-families/04-rural.md) | `04_rural` |
+| Disaster | [05-disaster](06-scenario-families/05-disaster.md) | `05_disaster` |
+| Social | [06-social](06-scenario-families/06-social.md) | `06_social` |
+| Stress / controls | [07-stress](06-scenario-families/07-stress-scenarios.md) | `07_stress_controls` |
 
-Evaluating DTN routing protocols is difficult because results depend strongly on mobility, contact opportunities, message generation, TTL, buffer pressure, and traffic directionality.
+## Maps
 
-This project addresses that problem by providing:
-- a controlled set of scenario families;
-- explicit traffic profiles;
-- reproducible simulation commands;
-- measurable diversity validation;
-- documented benchmark metrics.
+Seven paper-ready map assets: [05 — Maps & map generation](05-maps-and-map-generation/README.md) · `assets/maps/` (7 PNG).
 
-## Benchmark structure
+## Quick start
 
-```text
-Base scenario
-    + Traffic Profile
-    + Routing Protocol Overlay
-    + Report Configuration
-    = Simulation Run
+- [Installation](03-installation/README.md)
+- [Running simulations](08-running-simulations/README.md)
+- [Traffic profiles](07-traffic-profiles/README.md)
+- [Protocol benchmarking](09-protocol-benchmarking/README.md)
+- [Reproducibility](15-reproducibility-checklist/README.md)
 
-Simulation Run
-    -> MessageStatsReport
-    -> Connectivity reports
-    -> Spatial occupancy reports
-    -> Analysis pipeline
-    -> Figures, tables, and benchmark KPIs
-```
+## Scope
 
-Mobility, traffic, protocol, and outcome are separate layers by design.
-
-## Wiki navigation
-
-| Section | Description |
-|---|---|
-| [Installation](Installation) | How to configure The ONE and prepare the environment |
-| [Maps](02-Maps-and-Map-Generation) | Maps used by each scenario family and how to generate them |
-| [Usage](Usage) | How to run simulations, protocols, reports, and analysis scripts |
-| [Scenario Families](05-Scenario-Families) | Overview of all families and their methodological role |
-| [Urban family](06-Urban-Family) | HelsinkiDowntown map, U1–U7, paper-ready figures |
-| [Campus family](07-Campus-Family) | KumpulaCampus map, C1–C6, paper-ready figures |
-| [Vehicles family](08-Vehicles-Family) | ManhattanMidtownGrid map, V1–V5, paper-ready figures |
-| [Rural family](09-Rural-Family) | NuuksioSparseTrails map, R1–R12, paper-ready figures |
-| [Disaster family](10-Disaster-Family) | HelsinkiDisrupted map, D1–D9, paper-ready figures |
-| [Social family](11-Social-Family) | KallioCommunityCompact map, S1–S6, paper-ready figures |
-| [Traffic Profiles](Traffic-Profiles) | Definition and justification of TP01-TP12 |
-| [Protocol Benchmarking](Protocol-Benchmarking) | How to compare routing protocols using the corpus |
-| [Diversity Validation](Diversity-Validation) | Pearson, Spearman, cosine distance, clustering, silhouette, and ablation |
-| [Figures and Tables](Figures-and-Tables) | Final figures and tables used for the paper |
-| [Reproducibility](Reproducibility) | Exact commands, expected outputs, and regeneration workflow |
-| [References](References) | Main references and bibliography |
-
-## Repository structure
-
-| Path | Purpose |
-|---|---|
-| `base_scenarios/` | Base mobility scenarios without Traffic Profiles |
-| `corpus_v1/` | Main benchmark corpus with Traffic Profiles |
-| `stress_controls/` | Stress scenarios for extreme protocol evaluation |
-| `analysis/` | Scripts for feature extraction, validation, figures, and reports |
-| `analysis/data/` | Generated CSV files |
-| `analysis/reports/` | Generated methodological and validation reports |
-| `analysis/figures/` | Generated figures |
-| `analysis/protocol_overlays/` | Routing protocol configurations |
-
-## What you can do
-
-With this repository you can:
-- run a single The ONE scenario;
-- run a complete scenario family;
-- run all scenarios using the same Traffic Profile;
-- compare routing protocols under identical conditions;
-- regenerate all benchmark metrics;
-- reproduce the figures and tables used in the paper;
-- inspect scenario diversity using correlation, distance, and clustering analyses.
-
-## Scientific status
-
-The current benchmark is considered ready for paper writing as a curated synthetic benchmark corpus.
-
-The corpus is not intended to be a collection of real-world traces. Instead, it is a controlled synthetic benchmark designed to cover relevant DTN/OppNet conditions.
-
-Known limitations are documented explicitly, including:
-- synthetic mobility;
-- map-dependent spatial coverage;
-- finite simulation windows;
-- traffic-profile sensitivity;
-- routing-protocol-dependent performance.
-
-## Main references
-
-This project builds on:
-- The ONE simulator for DTN protocol evaluation;
-- Delay-Tolerant and Opportunistic Network evaluation literature;
-- routing protocol evaluation studies;
-- clustering, correlation, and silhouette analysis for corpus validation.
-
-Detailed bibliography: [References](References).
+This wiki documents the **paper benchmark** (synthetic mobility + traffic, not real traces). Environmental diversity lives in `corpus_v1`; deliberate overload and parameter extremes live in `stress_controls` and aggressive TPs (especially TP10), documented separately from ambient families.
