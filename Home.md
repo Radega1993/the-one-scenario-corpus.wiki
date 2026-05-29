@@ -86,6 +86,7 @@ Mobility, traffic, protocol, and outcome are separate layers by design.
 | [Stress / control family](12-Stress-Controls-Family) | ControlCompactGrid, T1–T15 (not environmental corpus) |
 | [Traffic Profiles](06-Traffic-Profiles) | TP01–TP12 definitions and methodology |
 | [Diversity and Correlation](07-Diversity-and-Correlation-Demonstration) | Feature-space diversity validation (`corpus_v1`, n=540) |
+| [Spatial occupancy](13-Spatial-Occupancy) | Multi-denominator coverage, heatmaps, `coverage_road_cells_pct` |
 | [Usage](04-Usage) | Run simulations, analysis, and validation |
 | [Reproducibility](Reproducibility) | Full regeneration workflow (forward reference) |
 | [References](References) | Bibliography |

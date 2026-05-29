@@ -351,22 +351,32 @@ Requires spatial grid CSVs in `reports/` (enable `spatial_occupancy_reports_over
 python3 scenarios/analysis/scripts/validation/analyze_spatial_occupancy.py --help
 ```
 
-Example:
+Example (full corpus, paper-default zoom on road cells):
 
 ```bash
 python3 scenarios/analysis/scripts/validation/analyze_spatial_occupancy.py \
   --corpus corpus_v1 \
-  --reports-dir reports
+  --reports-dir reports \
+  --zoom-mode roads
+```
+
+Single scenario (merges into existing metrics CSV):
+
+```bash
+python3 scenarios/analysis/scripts/validation/analyze_spatial_occupancy.py \
+  --reports-dir reports --corpus corpus_v1 \
+  --name-regex 'C1_Campus_ClassChange__TP08_HubTarget' \
+  --zoom-mode roads
 ```
 
 Typical outputs:
 
-- `scenarios/analysis/data/spatial_occupancy_metrics.csv`
-- `scenarios/analysis/data/spatial_coverage_timeseries.csv`
-- Heatmaps under `scenarios/analysis/figures/`
-- Reports under `scenarios/analysis/reports/spatial/` (e.g. `spatial_occupancy_report.md`)
+- `scenarios/analysis/data/spatial_occupancy_metrics.csv` — includes **`coverage_road_cells_pct`** (primary), `coverage_world_pct`, map bbox, buffers 10/15/25 m
+- `scenarios/analysis/data/spatial_coverage_timeseries.csv` — enriched per-bin metrics when `NodePositionReport` exists
+- Heatmaps under `scenarios/analysis/figures/spatial_heatmaps/`
+- Reports under `scenarios/analysis/reports/spatial/` (methodology, denominator validation)
 
-Spatial occupancy measures where nodes spend time on the map; it is **not** the same as contact connectivity.
+Wiki: [13-Spatial-Occupancy](13-Spatial-Occupancy). Spatial occupancy measures where nodes spend time on the map; it is **not** the same as contact connectivity.
 
 ## Traffic profile validation
 

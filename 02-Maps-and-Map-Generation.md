@@ -139,7 +139,10 @@ python3 scenarios/setup/build_map_assets_inventory.py --include-data
 python3 scenarios/setup/validate_bus_routes.py
 python3 scenarios/setup/validate_map_pois.py
 scenarios/analysis/.venv/bin/python scenarios/setup/render_wiki_map_previews.py --validation
+scenarios/analysis/.venv/bin/python scenarios/setup/render_wiki_map_previews.py --paper-ready
 ```
+
+`--paper-ready` writes the same PNG to `assets/maps/`, `analysis/figures/maps/`, and `analysis/figures/paper/maps/*_paper_ready.png`. `--validation` also writes `*_validation.png` (QA only).
 
 Reports: `scenarios/analysis/reports/maps/map_assets_final_validation.md`
 
@@ -314,12 +317,12 @@ Technical checklist before trusting new or modified maps:
 Maps define the **spatial domain** for movement and for post-processing of `SpatialOccupancyReport`:
 
 - Heatmaps overlay `roads.wkt` (via `map_context.build_map_context`) with occupancy grids.
-- **Occupancy metrics** (`spatial_occupancy_metrics.csv`, useful simulation time) depend on how much of `worldSize` nodes actually visit over the run window.
-- A large `worldSize` with low road coverage (e.g. Nuuksio at 5.35%) can yield **low mean occupancy** without being a failed scenario — it reflects sparse infrastructure by design.
+- Post-process metrics (`spatial_occupancy_metrics.csv`) include **`coverage_road_cells_pct`** (primary) and `coverage_world_pct` (full `worldSize` rectangle). Low world % on maps with large margins is **expected**, not a sign of invalid mobility.
+- A large `worldSize` with low road infrastructure density (e.g. Nuuksio) can yield low road-cell coverage without being a failed scenario — it reflects sparse infrastructure by design.
 
-When comparing families, interpret occupancy together with map span and coverage, not as a standalone “activity score.”
+When comparing families, use **road-cell coverage** together with map span and traffic profile, not `coverage_world_pct` alone.
 
-See also (when available): [Spatial Occupancy](08-Spatial-Occupancy) and useful simulation time documentation in the analysis reports under `scenarios/analysis/reports/validation/`.
+See: [13-Spatial-Occupancy](13-Spatial-Occupancy) and useful simulation time documentation under `scenarios/analysis/reports/validation/`.
 
 ---
 
