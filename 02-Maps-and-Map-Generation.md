@@ -306,8 +306,8 @@ Technical checklist before trusting new or modified maps:
 - `scenarios/base_scenarios/02_campus/C1_Campus_ClassChange.settings`
 - `scenarios/base_scenarios/03_vehicles/V1_TaxiLow_ManhattanMidtownGrid.settings`
 - `scenarios/base_scenarios/04_rural/R1_Rural_SparseSPMM.settings`
-- `scenarios/base_scenarios/05_disaster/D1_ShelterHotspots_Clusters.settings`
-- `scenarios/base_scenarios/06_social/S1_StrongCommunities_SeparateClusters.settings`
+- `scenarios/base_scenarios/05_disaster/D1_ShelterHotspots_EmergencyMobility.settings`
+- `scenarios/base_scenarios/06_social/S1_StrongCommunities_LimitedMixing.settings`
 - `scenarios/stress_controls/T1_ManySmallMsgs_HighRate__TP01_Baseline.settings`
 
 ---

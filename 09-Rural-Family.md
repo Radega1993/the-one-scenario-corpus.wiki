@@ -39,7 +39,7 @@ Low spatial coverage, low encounter rates, and low delivery ratios are **expecte
 | Scenario ID | Scenario name | Purpose |
 |-------------|---------------|---------|
 | R1 | Rural_SparseSPMM | Few hosts on trails (renamed from legacy RandomWaypoint) |
-| R2 | VillagesTrails | Three cluster villages |
+| R2 | VillagesTrails_InterVillage | Three trail villages + inter-village patrol route |
 | R3 | WildlifeTracking | Dispersed nodes |
 | R4 | ParkRangers | MapRoute on `A_ranger_patrol.wkt` |
 | R5 | MountainRescue | Rescue SPMM |

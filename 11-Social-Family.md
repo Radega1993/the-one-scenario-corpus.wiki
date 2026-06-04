@@ -34,12 +34,12 @@ The social family models **community structure and mixing** in a dense residenti
 
 | Scenario ID | Scenario name | Purpose |
 |-------------|---------------|---------|
-| S1 | StrongCommunities_SeparateClusters | 4 isolated clusters |
+| S1 | StrongCommunities_LimitedMixing | 4 communities on road loops + bridge route (limited mixing) |
 | S2 | WeakCommunities_HighMixing | High SPMM mixing |
 | S3 | PeriodicMeetings_RegularRhythm | Long wait rhythm |
 | S4 | RandomMixing_NoHotspots | Control without attractors |
 | S5 | TwoLayer_StudentsStaff | Student vs staff layers |
-| S6 | FamilyGroups_SmallPersistent | 12 microclusters |
+| S6 | FamilyGroups_LocalRoutines | 12 families on local micro-routes + shared civic loop |
 
 ## Movement models
 

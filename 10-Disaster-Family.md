@@ -38,7 +38,7 @@ Low delivery, high latency, and partitioning can be **expected outcomes** and sh
 
 | Scenario ID | Scenario name | Purpose |
 |-------------|---------------|---------|
-| D1 | ShelterHotspots_Clusters | Shelter clusters |
+| D1 | ShelterHotspots_EmergencyMobility | Shelter areas + emergency/mule routes (map-aware) |
 | D2 | PartitionedCity | Partition + SPMM mule |
 | D3 | AftershockErratic | Erratic SPMM |
 | D4 | MedicalTriage | Two-class triage |
