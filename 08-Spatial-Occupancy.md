@@ -15,6 +15,10 @@ With `spatial_occupancy_reports_overrides.txt`:
 
 Java uses denominator **`gridSize²` over full `worldSize`** → `final_coverage_pct` / `coverage_world_pct`.
 
+**After a `worldSize` change:** re-run simulations before post-processing. `analyze_spatial_occupancy.py` reads `worldSize` from `.settings` and sets `world_size_mismatch` when the summary CSV still reflects an old run. Do not compare `coverage_world_pct` across pre/post calibration reports.
+
+Calibration: [world_size_occupancy_calibration.md](../analysis/reports/spatial/world_size_occupancy_calibration.md).
+
 ## Post-process metrics (Python)
 
 Script: `scenarios/analysis/scripts/validation/analyze_spatial_occupancy.py`  

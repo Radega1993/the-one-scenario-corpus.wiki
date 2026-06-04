@@ -13,7 +13,7 @@ The campus family models **pedestrian-scale movement** on a compact university p
 | Family ID | `02_campus` |
 | Map | `KumpulaCampus` |
 | Map type | OSM campus-scale network |
-| `worldSize` | 1524 × 1416 m |
+| `worldSize` | 1148 × 1036 m |
 | Main movement models | ShortestPathMapBasedMovement |
 | Corpus role | Environmental corpus |
 

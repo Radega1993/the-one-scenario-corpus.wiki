@@ -13,7 +13,7 @@ The urban family models **commuter-like mobility** in a dense downtown: homes, o
 | Family ID | `01_urban` |
 | Map | `HelsinkiDowntown` |
 | Map type | OSM urban downtown |
-| `worldSize` | 2093 × 1838 m |
+| `worldSize` | 1713 × 1459 m |
 | Main movement models | WorkingDayMovement, BusMovement |
 | Corpus role | Environmental corpus (`base_scenarios/` + `corpus_v1/`) |
 

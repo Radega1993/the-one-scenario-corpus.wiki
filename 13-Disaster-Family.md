@@ -13,7 +13,7 @@ The disaster family models **disrupted urban response**: shelter areas, partitio
 | Family ID | `05_disaster` |
 | Map | `HelsinkiDisrupted` |
 | Map type | OSM industrial / disrupted urban area |
-| `worldSize` | 2067 × 2206 m |
+| `worldSize` | 1711 × 1874 m |
 | Main movement models | ShortestPathMapBasedMovement, MapRouteMovement |
 | Corpus role | Environmental corpus |
 

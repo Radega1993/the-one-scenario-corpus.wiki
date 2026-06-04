@@ -13,7 +13,7 @@ The vehicles family models **road-constrained carriers**: taxis (`MapRouteMoveme
 | Family ID | `03_vehicles` |
 | Map | `ManhattanMidtownGrid` |
 | Map type | OSM urban grid / vehicle-oriented |
-| `worldSize` | 2500 × 2366 m |
+| `worldSize` | 2120 × 1986 m |
 | Main movement models | MapRouteMovement, BusMovement, WorkingDayMovement |
 | Corpus role | Environmental corpus |
 

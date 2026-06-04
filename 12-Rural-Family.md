@@ -13,7 +13,7 @@ The rural family models **low-density trail networks**: sparse SPMM, inter-villa
 | Family ID | `04_rural` |
 | Map | `NuuksioSparseTrails` |
 | Map type | OSM sparse trail network |
-| `worldSize` | 2848 × 2945 m |
+| `worldSize` | 2470 × 2565 m |
 | Main movement models | ShortestPathMapBasedMovement, MapRouteMovement |
 | Corpus role | Environmental corpus |
 

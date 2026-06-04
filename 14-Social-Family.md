@@ -13,7 +13,7 @@ The social family models **community structure and mixing** in a dense residenti
 | Family ID | `06_social` |
 | Map | `KallioCommunityCompact` |
 | Map type | OSM compact residential neighbourhood |
-| `worldSize` | 1458 × 1529 m |
+| `worldSize` | 1124 × 1149 m |
 | Main movement models | ShortestPathMapBasedMovement, MapRouteMovement |
 | Corpus role | Environmental corpus |
 
