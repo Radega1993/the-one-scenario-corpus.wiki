@@ -107,7 +107,7 @@ Counts are the number of **distinct `.settings` files** with the given `MapBased
 
 ### Map previews
 
-The following previews show the final map assigned to each family in simulation-aligned coordinates. Blue lines represent the road/trail graph. Solid coloured routes represent resolved paths over the graph. Dotted routes represent stop order references. Points represent POIs. The stress-control map is synthetic and is not used as an environmental scenario family.
+The following previews show the final map assigned to each family in simulation-aligned coordinates. Blue lines represent the road/trail graph. Solid coloured routes represent resolved paths over the graph. Dotted routes represent stop order references. Points represent POIs.
 
 Wiki figures use `assets/maps/*.png` (paper/wiki previews, no red QA markers). Figures named `*_validation.png` under `scenarios/analysis/figures/maps/` are for internal QA only and are **not** used in this gallery. **Red markers** (when present) indicate geometry warnings on validation figures only.
 
@@ -179,7 +179,7 @@ Coverage is road length divided by `worldSize` area; **low coverage is expected*
 | `05_disaster` | HelsinkiDisrupted | OSM industrial/disrupted urban area | ShortestPathMapBasedMovement, ClusterMovement, MapRouteMovement | Constrained road topology suitable for emergency response, rescue, mule routes and disrupted mobility | **Paper-ready** |
 | `06_social` | KallioCommunityCompact | OSM compact residential neighbourhood | ShortestPathMapBasedMovement, ClusterMovement | Compact dense neighbourhood suitable for community clusters, repeated local contacts and social mixing | **Paper-ready** |
 
-Family detail pages: [09-Urban-Family](09-Urban-Family.md) · [10-Campus-Family](10-Campus-Family.md) · [11-Vehicles-Family](11-Vehicles-Family.md) · [12-Rural-Family](12-Rural-Family.md) · [13-Disaster-Family](13-Disaster-Family.md) · [14-Social-Family](14-Social-Family.md) · [15-Stress-Controls-Family](15-Stress-Controls-Family.md)
+Family detail pages: [09-Urban-Family](09-Urban-Family.md) · [10-Campus-Family](10-Campus-Family.md) · [11-Vehicles-Family](11-Vehicles-Family.md) · [12-Rural-Family](12-Rural-Family.md) · [13-Disaster-Family](13-Disaster-Family.md) · [14-Social-Family](14-Social-Family.md)
 
 ### Summary (family → map → type)
 
@@ -192,9 +192,9 @@ Family detail pages: [09-Urban-Family](09-Urban-Family.md) · [10-Campus-Family]
 | `05_disaster` | HelsinkiDisrupted | OSM disrupted urban area | Emergency / disrupted mobility |
 | `06_social` | KallioCommunityCompact | OSM compact neighbourhood | Community clusters and repeated local contacts |
 
-### Stress vs traffic-stress (important distinction)
+### Traffic load vs map topology
 
-- **Traffic-profile stress inside `corpus_v1/`:** TP04, TP05, TP09, TP10, TP11 (and related load patterns) still run on the **family-assigned real maps**. They stress message generation and buffers, not map topology.
+Traffic profiles TP04, TP05, TP09, TP10, and TP11 vary message generation and buffers on the **family-assigned maps**; they do not change map topology.
 
 ---
 
@@ -215,7 +215,6 @@ Assignment criteria by archetype:
 
 **Social scenarios:** community structure is primarily encoded in `ClusterMovement` and group parameters; the map provides a plausible spatial canvas but does not define communities by itself.
 
-**Stress scenarios:** intentionally **not** representative environments; they are controlled extremes for protocol behaviour.
 
 ---
 
@@ -364,9 +363,9 @@ python3 scenarios/analysis/scripts/validation/audit_settings.py \
   --manifest scenarios/corpus_v1/manifest.csv
 python3 scenarios/analysis/scripts/validation/audit_settings.py \
   --manifest scenarios/base_scenarios/manifest.csv
-python3 scenarios/analysis/scripts/validation/audit_settings.py \
 
 # Detect broken map paths
+grep -rh 'mapFile1' scenarios/base_scenarios scenarios/corpus_v1 \
   | sed 's/.*= //' | sort -u
 ls -d data/*/roads.wkt 2>/dev/null | sort
 
@@ -384,8 +383,7 @@ python3 scenarios/analysis/scripts/validation/analyze_spatial_occupancy.py \
 
 | Corpus | Scenarios | CLI / analysis default |
 |--------|----------:|------------------------|
-| `corpus_v1/` | 540 | `--corpus corpus_v1` (environmental benchmark) |
-| Combined | 570 | Not the same as legacy `corpus_v2` (retired name) |
+| `corpus_v1/` | 540 | `--corpus corpus_v1` (paper benchmark) |
 
 ---
 

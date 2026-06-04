@@ -485,7 +485,7 @@ Aggressive steady load.
 
 ### Interpretation notes
 
-Treat as stress; document separately from ambient families.
+Treat as high-load traffic (TP10); compare against baseline TPs on the same mobility base.
 
 ### Paper usage
 

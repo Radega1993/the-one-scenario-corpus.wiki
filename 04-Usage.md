@@ -7,7 +7,7 @@
 This page documents how to run:
 
 - individual The ONE simulations (`one.sh`);
-- batch simulation over `base_scenarios/` or `corpus_v1/` (stress tier **out of scope** this phase);
+- batch simulation over `base_scenarios/` or `corpus_v1/`;
 - routing protocol and report overlays;
 - the Python analysis pipeline (`run_analysis.py`);
 - aggregated figures and validation scripts;
@@ -90,7 +90,7 @@ python3 scenarios/analysis/run_all_scenarios.py --help
 | `--name-regex REGEX` | Filter paths with `re.search` |
 | `--settings PATH` | Explicit `.settings` file(s); repeatable |
 | `--select-file PATH` | Selection file (see below) |
-| `--benchmark {core,stress,all}` | Filter by `benchmark_definition.csv` tier |
+| `--benchmark {core,all}` | Filter by `benchmark_definition.csv` tier (`stress` tier removed) |
 | `--exclude-deprecated` | Skip deprecated scenarios |
 | `--estimate-runtime` | Print runtime estimate and exit |
 | `--reproducibility-log PATH` | Write JSON metadata (default: `reports/reproducibility_metadata.json`) |
@@ -109,7 +109,6 @@ python3 scenarios/analysis/run_all_scenarios.py --corpus corpus_v1 --jobs 4 --ti
 # Dry-run: list only
 python3 scenarios/analysis/run_all_scenarios.py --corpus corpus_v1 --dry-run
 
-# Do not use in current phase:
 ```
 
 ## Selecting what to run
@@ -170,8 +169,6 @@ Combine family and TP:
 ```bash
 python3 scenarios/analysis/run_all_scenarios.py --corpus corpus_v1 --family 01_urban --tp TP01
 ```
-
-### Stress tier (deferred)
 
 ### Run a custom selection file
 

@@ -140,7 +140,7 @@ grep -rh 'mapFile1' scenarios/base_scenarios scenarios/corpus_v1 \
   | sed 's/.*= //' | sort -u
 ```
 
-Expect **45**, **540**, and **30** respectively, and seven map preview PNGs under `scenarios/.wiki-clone/assets/maps/`.
+Expect **45**, **540**, and six map preview PNGs under `scenarios/.wiki-clone/assets/maps/`.
 
 ## Running a smoke test
 
@@ -175,8 +175,6 @@ python3 scenarios/analysis/run_all_scenarios.py --corpus corpus_v1 --dry-run
 # One family
 python3 scenarios/analysis/run_all_scenarios.py --corpus corpus_v1 --family 01_urban --dry-run
 
-# Stress set only (separate corpus directory)
-
 # Single settings file
 python3 scenarios/analysis/run_all_scenarios.py --corpus corpus_v1 \
   --settings scenarios/corpus_v1/01_urban/U1_CBD_Commuting_HelsinkiDowntown__TP01_Baseline.settings
@@ -194,7 +192,7 @@ Default timeout per scenario: 7200 s (2 h); see `--timeout` in `--help`.
 | Empty reports after run | Scenario timeout (`--timeout`); disk permissions on `reports/`. |
 | Analysis script import errors | Activate venv; `pip install -r requirements.txt` from repo root. |
 | Wrong report directory | `Report.reportDir` in `.settings` vs analysis expecting `scenarios/analysis/reports/`. |
-| Very long runs | Use `--dry-run`, `--family`, `--tp`, or `--settings` to subset; stress scenarios are intentionally heavy. |
+| Very long runs | Use `--dry-run`, `--family`, `--tp`, or `--settings` to subset; TP03/TP10 on dense scenarios are often heavy. |
 
 ## Reproducibility checklist
 
@@ -202,7 +200,7 @@ Default timeout per scenario: 7200 s (2 h); see `--timeout` in `--help`.
 - [ ] Java available; `./compile.sh` succeeds
 - [ ] Python venv created; `requirements.txt` installed
 - [ ] Maps installed to `data/` (`bootstrap_maps.sh --install`)
-- [ ] Settings counts: 45 / 540 / 30
+- [ ] Settings counts: 45 / 540
 - [ ] Smoke test: `./one.sh` on one base scenario completes
 - [ ] Reports appear under configured `reports/` directory
 - [ ] (Optional) Wiki map PNGs present in `scenarios/.wiki-clone/assets/maps/`
