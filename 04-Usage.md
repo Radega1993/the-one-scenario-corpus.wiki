@@ -7,7 +7,7 @@
 This page documents how to run:
 
 - individual The ONE simulations (`one.sh`);
-- batch simulation over `base_scenarios/`, `corpus_v1/`, or `stress_controls/`;
+- batch simulation over `base_scenarios/` or `corpus_v1/` (stress tier **out of scope** this phase);
 - routing protocol and report overlays;
 - the Python analysis pipeline (`run_analysis.py`);
 - aggregated figures and validation scripts;
@@ -33,10 +33,9 @@ pwd
 ls one.sh
 ls scenarios/base_scenarios
 ls scenarios/corpus_v1
-ls scenarios/stress_controls
 ```
 
-Expect `one.sh` at the root and the three scenario trees above. Map files must be installed under `data/{MapName}/` (see Installation).
+Expect `one.sh` at the root and `base_scenarios/` + `corpus_v1/`. Map files must be installed under `data/{MapName}/` (see Installation).
 
 ## Scenario folders
 
@@ -44,11 +43,8 @@ Expect `one.sh` at the root and the three scenario trees above. Map files must b
 |--------|------|
 | `scenarios/base_scenarios/` | Base environmental scenarios **without** Traffic Profiles (45 `.settings`) |
 | `scenarios/corpus_v1/` | Main paper corpus: each base × TP01–TP12 (540 `.settings`, families `01_urban`–`06_social`) |
-| `scenarios/stress_controls/` | Protocol stress/control on `ControlCompactGrid` (30 `.settings`; **not** part of the environmental paper corpus) |
 
-**Counts:** 45 + 540 + 30 = **615** settings files. Paper simulation set for protocol comparison: **570** (540 environmental + 30 stress).
-
-**Families:** six environmental families plus one stress/control family (`07_stress_controls`). Do not count stress as a seventh environmental family.
+**Active benchmark:** **540** scenarios in `corpus_v1/` (six environmental families × 12 TPs). Mobility bases: **45** in `base_scenarios/`.
 
 ## Running one scenario with The ONE
 
@@ -84,7 +80,6 @@ python3 scenarios/analysis/run_all_scenarios.py --help
 
 | Flag | Description |
 |------|-------------|
-| `--corpus CORPUS` | Corpus under `scenarios/` (default: `corpus_v1`). Also: `base_scenarios`, `stress_controls` |
 | `--dry-run` | List scenarios only; do not run |
 | `--jobs N` | Parallel simulations (default: 1) |
 | `--timeout SEG` | Per-scenario timeout in seconds (default: **7200** = 2 h) |
@@ -114,11 +109,8 @@ python3 scenarios/analysis/run_all_scenarios.py --corpus corpus_v1 --jobs 4 --ti
 # Dry-run: list only
 python3 scenarios/analysis/run_all_scenarios.py --corpus corpus_v1 --dry-run
 
-# Stress/control corpus (30)
-python3 scenarios/analysis/run_all_scenarios.py --corpus stress_controls
+# Do not use in current phase:
 ```
-
-With `--corpus corpus_v1`, `--benchmark all` merges the 30 stress scenarios from `stress_controls/`. Use `--corpus stress_controls` to run only stress cases.
 
 ## Selecting what to run
 
@@ -179,18 +171,7 @@ Combine family and TP:
 python3 scenarios/analysis/run_all_scenarios.py --corpus corpus_v1 --family 01_urban --tp TP01
 ```
 
-### Run stress/control scenarios
-
-```bash
-python3 scenarios/analysis/run_all_scenarios.py --corpus stress_controls --dry-run
-python3 scenarios/analysis/run_all_scenarios.py --corpus stress_controls
-```
-
-Or from `corpus_v1` with benchmark tier:
-
-```bash
-python3 scenarios/analysis/run_all_scenarios.py --corpus corpus_v1 --benchmark stress
-```
+### Stress tier (deferred)
 
 ### Run a custom selection file
 
@@ -338,8 +319,6 @@ For methodology and figures, see **[Diversity and Correlation Demonstration](07-
 | `indirects` | Indirect metric derivations |
 | `all` | Full chain (includes simulation-derived phases) |
 
-**Diversity / correlation regeneration** (`corpus_v1`, default **540** scenarios, `--no-stress`):
-
 ```bash
 PY=venv/bin/python
 for phase in features features_report normalize correlation feature_correlation ablation figures figures_paper tables_paper; do
@@ -357,8 +336,6 @@ venv/bin/python scenarios/analysis/run_analysis.py --corpus corpus_v1 --phase ou
 ```
 
 Prefer **specific phases** over `--phase all` when you only need diversity validation (avoids `output_metrics`, `outputs`, `indirects`).
-
-Additional options: `--reports-dir` (default repo `reports/`), `--include-stress` / `--no-stress`, `--threshold`, `--strict`, `--out-dir`, `--fdr-alpha`, `--include-full-heatmaps` (force N×N heatmaps when n>100), `--include-block-heatmap` (with `--phase figures_aggregated` or `run_figures_aggregated.py`).
 
 Paper figures (environmental corpus only by default):
 
@@ -523,29 +500,24 @@ Interactive menu (optional): `python3 scenarios/analysis/analysis_menu.py`.
    python3 scenarios/analysis/run_all_scenarios.py --corpus corpus_v1 --jobs 4 --timeout 7200
    ```
 
-4. **Stress controls** (30):
-   ```bash
-   python3 scenarios/analysis/run_all_scenarios.py --corpus stress_controls
-   ```
-
-5. **Full analysis** (after simulations):
+4. **Full analysis** (after simulations; 540 only):
    ```bash
    python3 scenarios/analysis/run_analysis.py --corpus corpus_v1 --phase all
    ```
 
-6. **Paper figures**:
+5. **Paper figures**:
    ```bash
    python3 scenarios/analysis/run_analysis.py --corpus corpus_v1 --phase figures_paper
    python3 scenarios/analysis/run_analysis.py --corpus corpus_v1 --phase tables_paper
    ```
 
-7. **Pre-freeze validation**:
+6. **Pre-freeze validation**:
    ```bash
    python3 scenarios/analysis/scripts/validation/validate_traffic_profiles.py --corpus corpus_v1
    python3 scenarios/analysis/scripts/validation/audit_settings.py --corpus-dir scenarios/corpus_v1
    ```
 
-8. **Family wiki documentation** (after sim + spatial):
+7. **Family wiki documentation** (after sim + spatial):
    ```bash
    python3 scenarios/analysis/run_all_scenarios.py --corpus corpus_v1 --family 02_campus \
      --extra-settings scenarios/analysis/overlays/routing_contact_reports_overrides.txt \
@@ -584,5 +556,4 @@ Interactive menu (optional): `python3 scenarios/analysis/analysis_menu.py`.
 
 - Record git commit and use `--reproducibility-log` on batch runs when publishing results.
 - Hold constant: same `.settings`, same TP, same analysis window policy, same protocol overlay stack when comparing routers.
-- Environmental benchmark: `corpus_v1` (540). Stress tier: `stress_controls` (30) — document separately in the paper.
 - See [Traffic Profiles](06-Traffic-Profiles) for message-window policy (especially TP07 burst).

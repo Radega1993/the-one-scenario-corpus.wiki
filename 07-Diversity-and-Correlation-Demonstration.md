@@ -2,8 +2,6 @@
 
 This page documents how the active benchmark corpus [`corpus_v1`](../corpus_v1/) was validated for **geometric diversity** in feature space. The goal is to show that the scenario set is suitable for DTN/OppNet protocol benchmarking—not that every scenario is statistically independent, but that the corpus avoids obvious duplicates and covers distinct mobility, density, map, and traffic regimes.
 
-**Scope:** **540** scenarios (6 environmental families × 12 Traffic Profiles). **`stress_controls`** (30 scenarios on `ControlCompactGrid`) is **excluded** from this analysis and documented separately in [Stress / control family](15-Stress-Controls-Family).
-
 ---
 
 ## Purpose
@@ -208,10 +206,8 @@ Feature–feature (Core-23):
 
 | Item | Value |
 |------|------:|
-| **Scenarios analyzed** | **540** (`corpus_v1`, no stress_controls) |
 | **Environmental families** | **6** (`01_urban` … `06_social`) |
 | **Traffic Profiles per base** | 12 (TP01–TP12) |
-| **stress_controls** | Excluded here (30 scenarios; separate tier) |
 | **Total pairs** | 145 530 |
 | **Pearson pairs \|r\| ≥ 0.7 (Extended-46)** | 3 346 (2.3%); 97.7% below 0.7 |
 | **Spearman pairs \|r\| ≥ 0.7 (Extended-46)** | 7 452 |
@@ -240,8 +236,6 @@ The `corpus_v1` set is **sufficiently diverse** for protocol benchmarking when j
 - complementary traffic overlays on shared bases.
 
 Use **Core-23** for the main diversity narrative; **Extended-46** for robustness; **Reduced-17** to show that compression changes redundancy statistics.
-
-**stress_controls** scenarios are analyzed separately—they are controls for protocol stress, not part of the main environmental diversity claim.
 
 ---
 
@@ -302,8 +296,6 @@ $PY scenarios/analysis/run_analysis.py --corpus corpus_v1 --phase figures_paper
 $PY scenarios/analysis/run_analysis.py --corpus corpus_v1 --phase tables_paper
 ```
 
-Default: **`--no-stress`** (540 environmental scenarios only). For combined benchmark including controls: `--include-stress` (570 scenarios).
-
 ---
 
 ## Paper-ready statement
@@ -317,4 +309,3 @@ Default: **`--no-stress`** (540 environmental scenarios only). For combined benc
 - [Scenario Families](05-Scenario-Families) — family design and maps
 - [Traffic Profiles](06-Traffic-Profiles) — TP01–TP12
 - [Usage](04-Usage) — running the analysis pipeline
-- [Stress / control family](15-Stress-Controls-Family) — separate tier

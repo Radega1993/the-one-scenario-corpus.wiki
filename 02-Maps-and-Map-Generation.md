@@ -10,8 +10,7 @@ It covers the active benchmark trees:
 |------|------|--------------------:|
 | Structural bases | `scenarios/base_scenarios/` | 45 |
 | Main environmental corpus | `scenarios/corpus_v1/` | 540 |
-| Protocol stress laboratory | `scenarios/stress_controls/` | 30 |
-| **Total (active)** | | **615** |
+| **Total (active)** | | **585** settings (45 + 540) |
 
 The corpus is a **synthetic benchmark**, not a collection of real-world mobility traces. Map choice is part of the experimental design: it must be documented and reproducible.
 
@@ -25,12 +24,10 @@ This benchmark is **synthetic**: mobility patterns, host counts, traffic generat
 
 | Design choice | Rationale |
 |---------------|-----------|
-| **OSM or synthetic maps** | Six environmental families use OpenStreetMap extracts; `07_stress_controls` uses a synthetic grid |
+| **OSM maps** | Six environmental families use OpenStreetMap extracts |
 | **One fixed map per environmental family** | Holds road/trail topology constant within a family so KPI differences reflect scenario levers, not map swaps |
 | **Within-family variation** | Mobility model parameters, density, traffic profiles (TP01–TP12), buffers, TTL, routing — **not** the map |
 | **Between-family variation** | Different environmental archetypes (urban, campus, vehicles, rural, disaster, social) |
-| **`ControlCompactGrid`** | Protocol stress/control laboratory only — **not** part of the paper’s environmental corpus |
-
 Canonical WKT lives in `scenarios/maps/wkt/{MapName}/` and is installed to `data/{MapName}/` for The ONE.
 
 ---
@@ -74,7 +71,7 @@ Active `.settings` files reference maps through:
 
 ### Map inventory (active benchmark)
 
-Counts are the number of **distinct `.settings` files** with the given `MapBasedMovement.mapFile1` under `base_scenarios/`, `corpus_v1/`, and `stress_controls/` (verified 2026-05).
+Counts are the number of **distinct `.settings` files** with the given `MapBasedMovement.mapFile1` under `base_scenarios/` and `corpus_v1/` (verified 2026-05).
 
 | Map / dataset name | File path in settings | Scenario families | Scenario count | Movement models affected | `worldSize` (m) | Notes |
 |--------------------|----------------------|-------------------|---------------:|--------------------------|-----------------|-------|
@@ -84,9 +81,8 @@ Counts are the number of **distinct `.settings` files** with the given `MapBased
 | NuuksioSparseTrails | `data/NuuksioSparseTrails/roads.wkt` | `04_rural` | 144 | ShortestPathMapBasedMovement, MapRouteMovement | 2848 × 2945 | **Paper-ready** — see [12-Rural-Family](12-Rural-Family.md) |
 | HelsinkiDisrupted | `data/HelsinkiDisrupted/roads.wkt` | `05_disaster` | 108 | ShortestPathMapBasedMovement, MapRouteMovement | 2067 × 2206 | **Paper-ready** — see [13-Disaster-Family](13-Disaster-Family.md) |
 | KallioCommunityCompact | `data/KallioCommunityCompact/roads.wkt` | `06_social` | 72 | ShortestPathMapBasedMovement, MapRouteMovement | 1458 × 1529 | **Paper-ready** — see [14-Social-Family](14-Social-Family.md) |
-| ControlCompactGrid | `data/ControlCompactGrid/roads.wkt` | `07_stress_controls` | 30 | ShortestPathMapBasedMovement | 2000 × 1700 | Synthetic grid; **stress lab only** |
 
-**Count breakdown:** 45 base scenarios + 540 `corpus_v1` TP variants + 30 `stress_controls` = **615**. Each environmental family has 7–12 base scenarios × 12 traffic profiles (TP01–TP12) in `corpus_v1/`.
+**Count breakdown:** 45 base scenarios + 540 `corpus_v1` TP variants. Each environmental family has 5–12 base scenarios × 12 traffic profiles (TP01–TP12) in `corpus_v1/`.
 
 ### Roads vs routeFile (auxiliary routes)
 
@@ -106,7 +102,6 @@ Counts are the number of **distinct `.settings` files** with the given `MapBased
 | HelsinkiDisrupted | `A_emergency_route.wkt`, `B_mule_route.wkt` | disaster |
 | KumpulaCampus | `A_campus_shuttle.wkt` | optional figure asset (no `routeFile` in corpus) |
 | KallioCommunityCompact | `A_community_route.wkt`, `B_community_route.wkt` | optional assets |
-| ControlCompactGrid | `A_control_route.wkt` | synthetic stress (no `routeFile` in corpus) |
 
 **Important:** **Solid** lines in map figures are **resolved paths on `roads.wkt`** (Dijkstra between stops). **Dotted** lines show stop order only. Neither layer is extra road geometry.
 
@@ -126,8 +121,6 @@ For a first-time environment setup, see [Installation](03-Installation).
 | ![ManhattanMidtownGrid road network](assets/maps/ManhattanMidtownGrid.png) | ![NuuksioSparseTrails road network](assets/maps/NuuksioSparseTrails.png) |
 | **HelsinkiDisrupted** (`05_disaster`) | **KallioCommunityCompact** (`06_social`) |
 | ![HelsinkiDisrupted road network](assets/maps/HelsinkiDisrupted.png) | ![KallioCommunityCompact road network](assets/maps/KallioCommunityCompact.png) |
-| **ControlCompactGrid** (`07_stress_controls`) | |
-| ![ControlCompactGrid synthetic grid](assets/maps/ControlCompactGrid.png) | |
 
 Source WKT: `scenarios/maps/wkt/{MapName}/`. Regenerate figures:
 
@@ -158,7 +151,6 @@ From `scenarios/analysis/data/map_inventory.csv` (generated by `validate_maps.py
 | NuuksioSparseTrails | OSM | 326 | 965 | 2450 × 2544 | 5.35 | 10 | 5 | 8 |
 | HelsinkiDisrupted | OSM | 8398 | 7338 | 1690 × 1853 | 45.54 | 40 | 25 | 15 |
 | KallioCommunityCompact | OSM | 7204 | 5522 | 1103 × 1128 | 59.30 | 70 | 20 | 30 |
-| ControlCompactGrid | synthetic | 24 | 143 | 1800 × 1500 | 11.56 | 50 | 30 | 20 |
 
 Coverage is road length divided by `worldSize` area; **low coverage is expected** on large rural or downtown windows and does not by itself imply invalid mobility.
 
@@ -186,7 +178,6 @@ Coverage is road length divided by `worldSize` area; **low coverage is expected*
 | `04_rural` | NuuksioSparseTrails | OSM sparse trail network | ShortestPathMapBasedMovement, ClusterMovement, MapRouteMovement | Sparse forest/trail topology designed to produce low contact opportunities and rural DTN conditions | **Paper-ready** |
 | `05_disaster` | HelsinkiDisrupted | OSM industrial/disrupted urban area | ShortestPathMapBasedMovement, ClusterMovement, MapRouteMovement | Constrained road topology suitable for emergency response, rescue, mule routes and disrupted mobility | **Paper-ready** |
 | `06_social` | KallioCommunityCompact | OSM compact residential neighbourhood | ShortestPathMapBasedMovement, ClusterMovement | Compact dense neighbourhood suitable for community clusters, repeated local contacts and social mixing | **Paper-ready** |
-| `07_stress_controls` | ControlCompactGrid | Synthetic grid | ShortestPathMapBasedMovement | Controlled artificial topology used to isolate protocol stress behaviour; not part of the environmental corpus | **Stress/control only** |
 
 Family detail pages: [09-Urban-Family](09-Urban-Family.md) · [10-Campus-Family](10-Campus-Family.md) · [11-Vehicles-Family](11-Vehicles-Family.md) · [12-Rural-Family](12-Rural-Family.md) · [13-Disaster-Family](13-Disaster-Family.md) · [14-Social-Family](14-Social-Family.md) · [15-Stress-Controls-Family](15-Stress-Controls-Family.md)
 
@@ -200,11 +191,9 @@ Family detail pages: [09-Urban-Family](09-Urban-Family.md) · [10-Campus-Family]
 | `04_rural` | NuuksioSparseTrails | OSM sparse trails | Sparse low-contact rural mobility |
 | `05_disaster` | HelsinkiDisrupted | OSM disrupted urban area | Emergency / disrupted mobility |
 | `06_social` | KallioCommunityCompact | OSM compact neighbourhood | Community clusters and repeated local contacts |
-| `07_stress_controls` | ControlCompactGrid | Synthetic grid | Protocol stress / control only |
 
 ### Stress vs traffic-stress (important distinction)
 
-- **`stress_controls/` (30 scenarios):** separate benchmark slice using `ControlCompactGrid`. Family `07_stress_controls` is **not** part of the 540-scenario environmental core in `corpus_v1/`.
 - **Traffic-profile stress inside `corpus_v1/`:** TP04, TP05, TP09, TP10, TP11 (and related load patterns) still run on the **family-assigned real maps**. They stress message generation and buffers, not map topology.
 
 ---
@@ -223,7 +212,6 @@ Assignment criteria by archetype:
 | Rural | Sparse edges, large world, long inter-contact gaps | NuuksioSparseTrails |
 | Disaster | Constrained/industrial fabric, plausible disruption narratives | HelsinkiDisrupted |
 | Social | Compact residential fabric; clustering overlays on map | KallioCommunityCompact |
-| Stress controls | Controlled topology, no geographic bias | ControlCompactGrid (synthetic) |
 
 **Social scenarios:** community structure is primarily encoded in `ClusterMovement` and group parameters; the map provides a plausible spatial canvas but does not define communities by itself.
 
@@ -308,7 +296,6 @@ Technical checklist before trusting new or modified maps:
 - `scenarios/base_scenarios/04_rural/R1_Rural_SparseSPMM.settings`
 - `scenarios/base_scenarios/05_disaster/D1_ShelterHotspots_EmergencyMobility.settings`
 - `scenarios/base_scenarios/06_social/S1_StrongCommunities_LimitedMixing.settings`
-- `scenarios/stress_controls/T1_ManySmallMsgs_HighRate__TP01_Baseline.settings`
 
 ---
 
@@ -378,10 +365,8 @@ python3 scenarios/analysis/scripts/validation/audit_settings.py \
 python3 scenarios/analysis/scripts/validation/audit_settings.py \
   --manifest scenarios/base_scenarios/manifest.csv
 python3 scenarios/analysis/scripts/validation/audit_settings.py \
-  --manifest scenarios/stress_controls/manifest.csv
 
 # Detect broken map paths
-grep -rh 'mapFile1' scenarios/base_scenarios scenarios/corpus_v1 scenarios/stress_controls \
   | sed 's/.*= //' | sort -u
 ls -d data/*/roads.wkt 2>/dev/null | sort
 
@@ -400,7 +385,6 @@ python3 scenarios/analysis/scripts/validation/analyze_spatial_occupancy.py \
 | Corpus | Scenarios | CLI / analysis default |
 |--------|----------:|------------------------|
 | `corpus_v1/` | 540 | `--corpus corpus_v1` (environmental benchmark) |
-| `stress_controls/` | 30 | Separate; `--include-stress` for 570 total |
 | Combined | 570 | Not the same as legacy `corpus_v2` (retired name) |
 
 ---
@@ -410,7 +394,6 @@ python3 scenarios/analysis/scripts/validation/analyze_spatial_occupancy.py \
 - **Geographic concentration:** five Helsinki OSM extracts plus one Manhattan bbox; not globally representative.
 - **OSM variability:** re-downloads can differ slightly unless `scenarios/maps/raw/` is cached and committed or archived.
 - **Coverage vs worldSize:** several maps use a wide bounding box relative to road length; occupancy heatmaps can look “empty” at a glance.
-- **Synthetic stress grid:** `ControlCompactGrid` is for protocol isolation, not ecological validation.
 - **Superseded documentation:** `scenarios/analysis/docs/MAPAS_Y_VARIEDAD.md` describes the old **HelsinkiMedium + per-scenario worldSize** diversity strategy; the active corpus uses **family-fixed OSM maps** instead.
 - **Analysis labels:** `map_context.py` may still infer legacy dataset names (`HelsinkiMedium`, `Manhattan`) for spatial plots even when settings reference `HelsinkiDowntown` / `ManhattanMidtownGrid`.
 

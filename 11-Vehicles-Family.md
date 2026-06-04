@@ -414,7 +414,6 @@ Full car ownership workday variant on the same grid.
 | `V5_CarOwnership_100_ManhattanMidtownGrid__TP05_CriticalTTL` | TP05 | 82 | 5 | 60, 120 | 10k, 100k | 0.0124 | 107.1 | 67.7 | 1.83 | 61.83 |
 | `V5_CarOwnership_100_ManhattanMidtownGrid__TP06_OneToMany` | TP06 | 82 | 7200 | 30, 60 | 10k, 100k | 0.5990 | 12521.3 | 75.4 | 2.64 | 64.55 |
 | `V5_CarOwnership_100_ManhattanMidtownGrid__TP07_BurstWindow` | TP07 | 82 | 7200 | 5, 15 | 50k, 150k | 0.3934 | 22864.0 | 78.9 | 0.00 | 63.49 |
-| `V5_CarOwnership_100_ManhattanMidtownGrid__TP08_HubTarget` | TP08 | 82 | 7200 | 30, 60 | 50k, 150k | 0.4299 | 15706.7 | 83.4 | 11.68 | 64.55 |
 | `V5_CarOwnership_100_ManhattanMidtownGrid__TP09_Bimodal` | TP09 | 82 | 7200 | 60, 120 | 10k, 50k | 0.2362 | 15916.3 | 106.0 | 14.35 | 61.83 |
 | `V5_CarOwnership_100_ManhattanMidtownGrid__TP10_Storm` | TP10 | 82 | 60 | 5, 10 | 100k, 500k | 0.0580 | 1357.1 | 63.7 | 4.57 | 63.19 |
 | `V5_CarOwnership_100_ManhattanMidtownGrid__TP11_ManyToOne` | TP11 | 82 | 7200 | 30, 60 | 10k, 100k | 0.7021 | 12851.6 | 37.4 | 0.00 | 64.55 |

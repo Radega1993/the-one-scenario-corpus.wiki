@@ -33,7 +33,6 @@ U1_CBD_Commuting_HelsinkiDowntown__TP10_Storm.settings
 ```
 
 - **45** bases × **12** TPs = **540** environmental settings in `corpus_v1/`.
-- `stress_controls/` uses selected bases with TP01 and TP10 only (30 files) — separate from the environmental corpus.
 
 ## Traffic profile design principles
 
@@ -41,7 +40,6 @@ U1_CBD_Commuting_HelsinkiDowntown__TP10_Storm.settings
 2. **Same TP block** is applied across families; only host count `N` and `Scenario.endTime` vary per base.
 3. **TP complements mobility** — interpret results per (base, TP) pair.
 4. **TP07** uses a time window (~20–28% of simulation time, ~8% generation fraction); KPI windows must account for bursts.
-5. **TP10** and `stress_controls/` are stress tiers, not environmental families.
 
 ## Summary table
 
@@ -115,7 +113,6 @@ For TP07 with `Scenario.endTime = 43200` s: generation window **8640–12096** s
 | Data collection | TP11 |
 | Community bridging | TP12 |
 
-
 ## TP01 Baseline
 
 ### Configuration intention
@@ -153,7 +150,6 @@ Use as default comparison point; pair with TP02–TP04 for load/size axes.
 ### Paper usage
 
 Include in environmental corpus comparisons where the research question matches this traffic pattern; cite TP label in scenario name (`__TP01_Baseline`).
-
 
 ## TP02 LowLoad
 
@@ -193,7 +189,6 @@ Best-case congestion reference; not ‘easy routing’ if graph is partitioned.
 
 Include in environmental corpus comparisons where the research question matches this traffic pattern; cite TP label in scenario name (`__TP02_LowLoad`).
 
-
 ## TP03 ManySmall
 
 ### Configuration intention
@@ -231,7 +226,6 @@ Stress control plane and buffer churn.
 ### Paper usage
 
 Include in environmental corpus comparisons where the research question matches this traffic pattern; cite TP label in scenario name (`__TP03_ManySmall`).
-
 
 ## TP04 FewLarge
 
@@ -271,7 +265,6 @@ Sensitivity to payload size and transfer time.
 
 Include in environmental corpus comparisons where the research question matches this traffic pattern; cite TP label in scenario name (`__TP04_FewLarge`).
 
-
 ## TP05 CriticalTTL
 
 ### Configuration intention
@@ -309,7 +302,6 @@ Low latency ≠ good routing; read delivery ratio and drops.
 ### Paper usage
 
 Include in environmental corpus comparisons where the research question matches this traffic pattern; cite TP label in scenario name (`__TP05_CriticalTTL`).
-
 
 ## TP06 OneToMany
 
@@ -349,7 +341,6 @@ Contrast with TP11 (inverse pattern).
 
 Include in environmental corpus comparisons where the research question matches this traffic pattern; cite TP label in scenario name (`__TP06_OneToMany`).
 
-
 ## TP07 BurstWindow
 
 ### Configuration intention
@@ -387,7 +378,6 @@ Use message analysis window policy; not uniform load over sim. Corpus validation
 ### Paper usage
 
 Include in environmental corpus comparisons where the research question matches this traffic pattern; cite TP label in scenario name (`__TP07_BurstWindow`).
-
 
 ## TP08 HubTarget
 
@@ -427,7 +417,6 @@ Hub congestion; h depends on N.
 
 Include in environmental corpus comparisons where the research question matches this traffic pattern; cite TP label in scenario name (`__TP08_HubTarget`).
 
-
 ## TP09 Bimodal
 
 ### Configuration intention
@@ -466,12 +455,9 @@ Heterogeneous traffic; compare to TP03+TP04 separately.
 
 Include in environmental corpus comparisons where the research question matches this traffic pattern; cite TP label in scenario name (`__TP09_Bimodal`).
 
-
 ## TP10 Storm
 
 ### Configuration intention
-
-Sustained overload; also used in stress_controls with TP01.
 
 ### Main parameters
 
@@ -504,7 +490,6 @@ Treat as stress; document separately from ambient families.
 ### Paper usage
 
 Include in environmental corpus comparisons where the research question matches this traffic pattern; cite TP label in scenario name (`__TP10_Storm`).
-
 
 ## TP11 ManyToOne
 
@@ -544,7 +529,6 @@ Inverse of TP06; sensing/reporting scenarios.
 
 Include in environmental corpus comparisons where the research question matches this traffic pattern; cite TP label in scenario name (`__TP11_ManyToOne`).
 
-
 ## TP12 GroupToGroup
 
 ### Configuration intention
@@ -582,7 +566,6 @@ Most informative on social/disaster multi-group bases.
 ### Paper usage
 
 Include in environmental corpus comparisons where the research question matches this traffic pattern; cite TP label in scenario name (`__TP12_GroupToGroup`).
-
 
 ## Known limitations
 
@@ -663,4 +646,3 @@ Observed global delivery-ratio means (validation pilot, n=60 per TP): see `tp_va
 ## Paper-ready summary
 
 *Traffic Profiles TP01–TP12 apply a fixed menu of message generation patterns on top of each mobility scenario, holding maps and movement models constant while varying load, payload size, TTL, and source–destination structure. This design separates spatial and mobility diversity from traffic diversity, enabling controlled comparison of routing protocols under nominally equivalent contact opportunities but distinct traffic stresses.*
-

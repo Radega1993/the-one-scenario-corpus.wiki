@@ -439,7 +439,6 @@ Shorter office activity window — commuters leave the CBD earlier in the simula
 | `U5_WorkdayShort_HelsinkiDowntown__TP07_BurstWindow` | TP07 | 81 | 7200 | 5, 15 | 50k, 150k | 0.3689 | 8723.7 | 78.5 | 0.00 | 70.29 |
 | `U5_WorkdayShort_HelsinkiDowntown__TP08_HubTarget` | TP08 | 81 | 7200 | 30, 60 | 50k, 150k | 0.2907 | 8676.9 | 52.5 | 0.00 | 67.87 |
 | `U5_WorkdayShort_HelsinkiDowntown__TP09_Bimodal` | TP09 | 81 | 7200 | 60, 120 | 10k, 50k | 0.1837 | 7667.2 | 622.9 | 104.47 | 68.78 |
-| `U5_WorkdayShort_HelsinkiDowntown__TP10_Storm` | TP10 | 81 | 60 | 5, 10 | 100k, 500k | 0.0508 | 1570.6 | 167.4 | 9.41 | 65.46 |
 | `U5_WorkdayShort_HelsinkiDowntown__TP11_ManyToOne` | TP11 | 81 | 7200 | 30, 60 | 10k, 100k | 0.4268 | 4733.0 | 34.8 | 0.00 | 67.87 |
 | `U5_WorkdayShort_HelsinkiDowntown__TP12_GroupToGroup` | TP12 | 81 | 7200 | 60, 120 | 50k, 150k | 0.4151 | 4358.3 | 72.7 | 0.65 | 67.72 |
 

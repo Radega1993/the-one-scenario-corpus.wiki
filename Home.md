@@ -12,7 +12,6 @@ The corpus separates:
 
 - base mobility scenarios (`base_scenarios/`);
 - traffic profiles (TP01–TP12);
-- protocol stress scenarios (`stress_controls/`, separate from the environmental paper corpus);
 - protocol overlays;
 - analysis scripts;
 - generated metrics, figures, and reports.
@@ -25,14 +24,13 @@ Counts verified from `.settings` files in the repository (2026-05):
 |------|------|------|---------------:|
 | Base | `scenarios/base_scenarios/` | Environmental mobility only (no Traffic Profile block) | **45** |
 | Main corpus | `scenarios/corpus_v1/` | Base × 12 traffic profiles (TP01–TP12), families `01_urban`–`06_social` | **540** |
-| Stress / control | `scenarios/stress_controls/` | Protocol stress on `ControlCompactGrid` — **not** environmental corpus | **30** |
-| **Total (active)** | | | **615** |
+| **Active benchmark** | | | **540** |
 
-The environmental benchmark for the paper is **585** settings (`base_scenarios` + `corpus_v1`). Stress scenarios are documented separately and must not be counted as a seventh environmental family.
+Paper mobility bases: **45** in `base_scenarios/` + **540** with traffic profiles in `corpus_v1/`.
 
-**Legacy note:** an older naming `corpus_v2` and a 720-scenario count are **retired**; the active layout is `corpus_v1` + `stress_controls` as above.
+**Legacy note:** older naming `corpus_v2` or 720-scenario counts are **retired**.
 
-## Environmental families (six) + stress/control (one)
+## Environmental families (six)
 
 | Family | Map | Wiki |
 |--------|-----|------|
@@ -42,7 +40,6 @@ The environmental benchmark for the paper is **585** settings (`base_scenarios` 
 | `04_rural` | NuuksioSparseTrails | [12-Rural-Family](12-Rural-Family) |
 | `05_disaster` | HelsinkiDisrupted | [13-Disaster-Family](13-Disaster-Family) |
 | `06_social` | KallioCommunityCompact | [14-Social-Family](14-Social-Family) |
-| `07_stress_controls` | ControlCompactGrid | [15-Stress-Controls-Family](15-Stress-Controls-Family) |
 
 Each environmental family uses **one fixed map** so within-family differences reflect mobility, density, traffic profiles, and routing — not topology confounds.
 
@@ -72,7 +69,7 @@ Mobility, traffic, protocol, and outcome are separate layers by design.
 
 ## Wiki navigation
 
-Pages are numbered **02–15** (no duplicate prefixes). Suggested reading order:
+Pages are numbered **02–14** (no duplicate prefixes). Suggested reading order:
 
 ### Getting started (02–05)
 
@@ -102,11 +99,10 @@ Pages are numbered **02–15** (no duplicate prefixes). Suggested reading order:
 | 13 | [Disaster](13-Disaster-Family) | HelsinkiDisrupted, D1–D9 |
 | 14 | [Social](14-Social-Family) | KallioCommunityCompact, S1–S6 |
 
-### Stress tier and references
+### References
 
 | # | Page | Description |
 |---|------|-------------|
-| 15 | [Stress / control](15-Stress-Controls-Family) | ControlCompactGrid (not environmental corpus) |
 | — | [References](References) | Bibliography |
 
 Reproducibility workflow: [Usage — Reproducibility notes](04-Usage#reproducibility-notes).
@@ -117,7 +113,6 @@ Reproducibility workflow: [Usage — Reproducibility notes](04-Usage#reproducibi
 |------|---------|
 | `scenarios/base_scenarios/` | Base mobility scenarios without Traffic Profiles |
 | `scenarios/corpus_v1/` | Main benchmark corpus with Traffic Profiles |
-| `scenarios/stress_controls/` | Protocol stress / control (synthetic grid map) |
 | `scenarios/maps/` | WKT sources and map pipeline |
 | `scenarios/analysis/` | Feature extraction, validation, figures, reports |
 | `scenarios/.wiki-clone/` | This documentation wiki |

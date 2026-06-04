@@ -38,7 +38,6 @@ the-one/
 └── scenarios/
     ├── base_scenarios/    # 45 base .settings (no TP)
     ├── corpus_v1/         # 540 environmental .settings (with TP)
-    ├── stress_controls/   # 30 stress .settings (separate)
     ├── maps/wkt/          # Version-controlled canonical WKT
     ├── setup/             # Map pipeline and finalize scripts
     ├── analysis/          # run_all_scenarios.py, reports, figures
@@ -117,7 +116,6 @@ bash scenarios/setup/bootstrap_maps.sh --install
 |--------|---------------------------------------------|
 | `scenarios/base_scenarios/` | 45 |
 | `scenarios/corpus_v1/` | 540 |
-| `scenarios/stress_controls/` | 30 |
 
 ## Reports folders
 
@@ -137,7 +135,6 @@ From repository root:
 ```bash
 find scenarios/base_scenarios -name "*.settings" | wc -l
 find scenarios/corpus_v1 -name "*.settings" | wc -l
-find scenarios/stress_controls -name "*.settings" | wc -l
 ls scenarios/.wiki-clone/assets/maps/*.png
 grep -rh 'mapFile1' scenarios/base_scenarios scenarios/corpus_v1 \
   | sed 's/.*= //' | sort -u
@@ -179,7 +176,6 @@ python3 scenarios/analysis/run_all_scenarios.py --corpus corpus_v1 --dry-run
 python3 scenarios/analysis/run_all_scenarios.py --corpus corpus_v1 --family 01_urban --dry-run
 
 # Stress set only (separate corpus directory)
-python3 scenarios/analysis/run_all_scenarios.py --corpus stress_controls --dry-run
 
 # Single settings file
 python3 scenarios/analysis/run_all_scenarios.py --corpus corpus_v1 \
@@ -199,8 +195,6 @@ Default timeout per scenario: 7200 s (2 h); see `--timeout` in `--help`.
 | Analysis script import errors | Activate venv; `pip install -r requirements.txt` from repo root. |
 | Wrong report directory | `Report.reportDir` in `.settings` vs analysis expecting `scenarios/analysis/reports/`. |
 | Very long runs | Use `--dry-run`, `--family`, `--tp`, or `--settings` to subset; stress scenarios are intentionally heavy. |
-
-**Legacy note:** older docs or examples may reference `HelsinkiMedium` or `corpus_v2`. The active corpus uses `HelsinkiDowntown`, `ManhattanMidtownGrid`, etc., and **`corpus_v1`** + **`stress_controls`**.
 
 ## Reproducibility checklist
 
