@@ -17,7 +17,7 @@ The campus family models **pedestrian-scale movement** on a compact university p
 | Main movement models | ShortestPathMapBasedMovement |
 | Corpus role | Environmental corpus |
 
-![Kumpula campus map](assets/maps/KumpulaCampus.png)
+![KumpulaCampus map](assets/maps/KumpulaCampus.png)
 
 **Visual legend:** Blue lines = road/trail graph. Solid coloured routes = resolved graph paths. Dotted lines = stop-order references. Points = POIs.
 
@@ -32,14 +32,14 @@ The campus family models **pedestrian-scale movement** on a compact university p
 
 ## Base scenarios
 
-| Scenario ID | Scenario name | Purpose |
-|-------------|---------------|---------|
-| C1 | Campus_ClassChange | Class-to-class movement |
-| C2 | ExamDay_LongStays | Exam day, long stays |
-| C3 | Hackathon_24h | 24 h event |
-| C4 | CampusEvent_IngressEgress | Mass ingress/egress |
-| C5 | Library_Quiet | Library, low speed |
-| C6 | EmergencyDrill_Evacuation | Fast evacuation |
+| Base ID | Purpose | Hosts (TP01) | Main lever | Detail |
+|---------|---------|---------------:|------------|--------|
+| `C1_Campus_ClassChange` | Class-to-class waves | 60 | SPMM class-change timing | [C1](#c1-campus-class-change) |
+| `C2_ExamDay_LongStays` | Exam day, long stays | 48 | Long `waitTime`, low speed | [C2](#c2-exam-day-long-stays) |
+| `C3_Hackathon_24h` | 24 h event | 40 | Extended simulation horizon | [C3](#c3-hackathon-24h) |
+| `C4_CampusEvent_IngressEgress` | Ingress/egress peaks | 80 | Dual event time windows | [C4](#c4-campus-event-ingress-egress) |
+| `C5_Library_Quiet` | Library quiet zone | 42 | Low mobility | [C5](#c5-library-quiet) |
+| `C6_EmergencyDrill_Evacuation` | Evacuation drill | 80 | Fast evacuation speeds | [C6](#c6-emergency-drill-evacuation) |
 
 ## Movement models
 
@@ -51,12 +51,508 @@ The campus family models **pedestrian-scale movement** on a compact university p
 |------|------|
 | `roads.wkt` | Campus graph |
 | `A_campus_shuttle.wkt` | Optional figure asset only (no `routeFile` in corpus) |
-| POI layers | Where referenced in bases |
+
+Canonical: `scenarios/maps/wkt/KumpulaCampus/`. Runtime: `data/KumpulaCampus/`.
 
 ## Traffic profile expansion
 
 - **Base:** `scenarios/base_scenarios/02_campus/` — 6 scenarios.
-- **Corpus:** `scenarios/corpus_v1/02_campus/` — × 12 TP → **72** files.
+- **Corpus:** `scenarios/corpus_v1/02_campus/` — × 12 TP → **72** settings.
+
+Routing and spatial metrics use overlays (`routing_contact_reports_overrides.txt`, `spatial_occupancy_reports_overrides.txt`) and CSVs under `scenarios/analysis/data/`.
+
+## Scenario documentation
+
+Each base has **12 traffic-profile variants**. Tables: manifest traffic params, **delivery / latency / overhead / drop** (`output_metrics.csv`), **`coverage_road_cells_pct`** (`spatial_occupancy_metrics.csv`). Heatmaps: analysis pipeline (`--zoom-mode roads`).
+
+## C1 — Campus Class Change {#c1-campus-class-change}
+
+Traffic waves every ~50 minutes mimicking class-change intervals on the campus graph.
+
+**Main lever:** SPMM, periodic mobility / class-change timing
+
+| Parameter | Value |
+|-----------|-------|
+| Hosts (TP01) | 60 |
+| Movement | ShortestPathMapBasedMovement |
+
+### Traffic profiles and simulation results
+
+| Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
+|----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
+| `C1_Campus_ClassChange__TP01_Baseline` | TP01 | 60 | 7200 | 60, 120 | 50k, 150k | 0.9789 | 1270.7 | 57.4 | 0.00 | 94.23 |
+| `C1_Campus_ClassChange__TP02_LowLoad` | TP02 | 60 | 21600 | 300, 600 | 10k, 100k | 0.9684 | 1254.1 | 58.3 | 0.00 | 94.04 |
+| `C1_Campus_ClassChange__TP03_ManySmall` | TP03 | 60 | 7200 | 10, 30 | 1k, 10k | 0.9706 | 1284.6 | 57.8 | 0.00 | 95.08 |
+| `C1_Campus_ClassChange__TP04_FewLarge` | TP04 | 60 | 14400 | 180, 300 | 500k, 2M | 0.6868 | 2039.4 | 595.1 | 396.19 | 94.04 |
+| `C1_Campus_ClassChange__TP05_CriticalTTL` | TP05 | 60 | 5 | 60, 120 | 10k, 100k | 0.0463 | 168.6 | 37.1 | 2.71 | 94.23 |
+| `C1_Campus_ClassChange__TP06_OneToMany` | TP06 | 60 | 7200 | 30, 60 | 10k, 100k | 0.9608 | 1256.8 | 64.0 | 7.60 | 94.04 |
+| `C1_Campus_ClassChange__TP07_BurstWindow` | TP07 | 60 | 7200 | 5, 15 | 50k, 150k | 1.0000 | 1366.8 | 58.0 | 0.00 | 92.72 |
+| `C1_Campus_ClassChange__TP08_HubTarget` | TP08 | 60 | 7200 | 30, 60 | 50k, 150k | 0.8629 | 1714.1 | 439.9 | 350.32 | 94.04 |
+| `C1_Campus_ClassChange__TP09_Bimodal` | TP09 | 60 | 7200 | 60, 120 | 10k, 50k | 0.6924 | 1971.8 | 488.6 | 324.15 | 94.13 |
+| `C1_Campus_ClassChange__TP10_Storm` | TP10 | 60 | 60 | 5, 10 | 100k, 500k | 0.8060 | 1828.1 | 64.3 | 51.62 | 94.51 |
+| `C1_Campus_ClassChange__TP11_ManyToOne` | TP11 | 60 | 7200 | 30, 60 | 10k, 100k | 0.9464 | 1334.7 | 88.1 | 30.12 | 94.04 |
+| `C1_Campus_ClassChange__TP12_GroupToGroup` | TP12 | 60 | 7200 | 60, 120 | 50k, 150k | 0.9632 | 1314.3 | 58.2 | 0.00 | 94.04 |
+
+### Spatial heatmaps
+
+**TP01 — Baseline**
+
+![C1_Campus_ClassChange__TP01_Baseline](assets/campus/heatmaps/C1_Campus_ClassChange/C1_Campus_ClassChange__TP01_Baseline.png)
+
+**TP02 — LowLoad**
+
+![C1_Campus_ClassChange__TP02_LowLoad](assets/campus/heatmaps/C1_Campus_ClassChange/C1_Campus_ClassChange__TP02_LowLoad.png)
+
+**TP03 — ManySmall**
+
+![C1_Campus_ClassChange__TP03_ManySmall](assets/campus/heatmaps/C1_Campus_ClassChange/C1_Campus_ClassChange__TP03_ManySmall.png)
+
+**TP04 — FewLarge**
+
+![C1_Campus_ClassChange__TP04_FewLarge](assets/campus/heatmaps/C1_Campus_ClassChange/C1_Campus_ClassChange__TP04_FewLarge.png)
+
+**TP05 — CriticalTTL**
+
+![C1_Campus_ClassChange__TP05_CriticalTTL](assets/campus/heatmaps/C1_Campus_ClassChange/C1_Campus_ClassChange__TP05_CriticalTTL.png)
+
+**TP06 — OneToMany**
+
+![C1_Campus_ClassChange__TP06_OneToMany](assets/campus/heatmaps/C1_Campus_ClassChange/C1_Campus_ClassChange__TP06_OneToMany.png)
+
+**TP07 — BurstWindow**
+
+![C1_Campus_ClassChange__TP07_BurstWindow](assets/campus/heatmaps/C1_Campus_ClassChange/C1_Campus_ClassChange__TP07_BurstWindow.png)
+
+**TP08 — HubTarget**
+
+![C1_Campus_ClassChange__TP08_HubTarget](assets/campus/heatmaps/C1_Campus_ClassChange/C1_Campus_ClassChange__TP08_HubTarget.png)
+
+**TP09 — Bimodal**
+
+![C1_Campus_ClassChange__TP09_Bimodal](assets/campus/heatmaps/C1_Campus_ClassChange/C1_Campus_ClassChange__TP09_Bimodal.png)
+
+**TP10 — Storm**
+
+![C1_Campus_ClassChange__TP10_Storm](assets/campus/heatmaps/C1_Campus_ClassChange/C1_Campus_ClassChange__TP10_Storm.png)
+
+**TP11 — ManyToOne**
+
+![C1_Campus_ClassChange__TP11_ManyToOne](assets/campus/heatmaps/C1_Campus_ClassChange/C1_Campus_ClassChange__TP11_ManyToOne.png)
+
+**TP12 — GroupToGroup**
+
+![C1_Campus_ClassChange__TP12_GroupToGroup](assets/campus/heatmaps/C1_Campus_ClassChange/C1_Campus_ClassChange__TP12_GroupToGroup.png)
+
+### Interpretation
+
+Heatmaps show corridor use between lecture buildings; coverage is moderate and stable across TPs except under storm/critical-TTL loads.
+
+## C2 — Exam Day Long Stays {#c2-exam-day-long-stays}
+
+Few sessions, long stays — low mobility and long wait times (exam rooms).
+
+**Main lever:** Low speed, very long `waitTime`
+
+| Parameter | Value |
+|-----------|-------|
+| Hosts (TP01) | 48 |
+| Mobility pattern | Long stays, slow movement |
+
+### Traffic profiles and simulation results
+
+| Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
+|----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
+| `C2_ExamDay_LongStays__TP01_Baseline` | TP01 | 48 | 7200 | 60, 120 | 50k, 150k | 0.8568 | 5501.5 | 46.4 | 0.00 | 85.43 |
+| `C2_ExamDay_LongStays__TP02_LowLoad` | TP02 | 48 | 21600 | 300, 600 | 10k, 100k | 0.8737 | 5380.3 | 45.6 | 0.00 | 85.43 |
+| `C2_ExamDay_LongStays__TP03_ManySmall` | TP03 | 48 | 7200 | 10, 30 | 1k, 10k | 0.8596 | 5600.6 | 46.2 | 0.00 | 85.43 |
+| `C2_ExamDay_LongStays__TP04_FewLarge` | TP04 | 48 | 14400 | 180, 300 | 500k, 2M | 0.5138 | 6734.1 | 253.0 | 120.57 | 85.43 |
+| `C2_ExamDay_LongStays__TP05_CriticalTTL` | TP05 | 48 | 5 | 60, 120 | 10k, 100k | 0.0083 | 138.8 | 40.5 | 1.33 | 85.43 |
+| `C2_ExamDay_LongStays__TP06_OneToMany` | TP06 | 48 | 7200 | 30, 60 | 10k, 100k | 0.8845 | 5459.4 | 66.6 | 18.87 | 85.43 |
+| `C2_ExamDay_LongStays__TP07_BurstWindow` | TP07 | 48 | 7200 | 5, 15 | 50k, 150k | 1.0000 | 5852.4 | 46.0 | 0.00 | 85.43 |
+| `C2_ExamDay_LongStays__TP08_HubTarget` | TP08 | 48 | 7200 | 30, 60 | 50k, 150k | 0.6619 | 5926.5 | 248.4 | 142.04 | 85.43 |
+| `C2_ExamDay_LongStays__TP09_Bimodal` | TP09 | 48 | 7200 | 60, 120 | 10k, 50k | 0.5924 | 6900.1 | 245.6 | 130.00 | 85.43 |
+| `C2_ExamDay_LongStays__TP10_Storm` | TP10 | 48 | 60 | 5, 10 | 100k, 500k | 0.2141 | 2229.4 | 43.8 | 9.90 | 85.43 |
+| `C2_ExamDay_LongStays__TP11_ManyToOne` | TP11 | 48 | 7200 | 30, 60 | 10k, 100k | 0.8660 | 5386.9 | 55.3 | 8.57 | 85.43 |
+| `C2_ExamDay_LongStays__TP12_GroupToGroup` | TP12 | 48 | 7200 | 60, 120 | 50k, 150k | 0.8773 | 5696.2 | 45.9 | 0.00 | 85.43 |
+
+### Spatial heatmaps
+
+**TP01 — Baseline**
+
+![C2_ExamDay_LongStays__TP01_Baseline](assets/campus/heatmaps/C2_ExamDay_LongStays/C2_ExamDay_LongStays__TP01_Baseline.png)
+
+**TP02 — LowLoad**
+
+![C2_ExamDay_LongStays__TP02_LowLoad](assets/campus/heatmaps/C2_ExamDay_LongStays/C2_ExamDay_LongStays__TP02_LowLoad.png)
+
+**TP03 — ManySmall**
+
+![C2_ExamDay_LongStays__TP03_ManySmall](assets/campus/heatmaps/C2_ExamDay_LongStays/C2_ExamDay_LongStays__TP03_ManySmall.png)
+
+**TP04 — FewLarge**
+
+![C2_ExamDay_LongStays__TP04_FewLarge](assets/campus/heatmaps/C2_ExamDay_LongStays/C2_ExamDay_LongStays__TP04_FewLarge.png)
+
+**TP05 — CriticalTTL**
+
+![C2_ExamDay_LongStays__TP05_CriticalTTL](assets/campus/heatmaps/C2_ExamDay_LongStays/C2_ExamDay_LongStays__TP05_CriticalTTL.png)
+
+**TP06 — OneToMany**
+
+![C2_ExamDay_LongStays__TP06_OneToMany](assets/campus/heatmaps/C2_ExamDay_LongStays/C2_ExamDay_LongStays__TP06_OneToMany.png)
+
+**TP07 — BurstWindow**
+
+![C2_ExamDay_LongStays__TP07_BurstWindow](assets/campus/heatmaps/C2_ExamDay_LongStays/C2_ExamDay_LongStays__TP07_BurstWindow.png)
+
+**TP08 — HubTarget**
+
+![C2_ExamDay_LongStays__TP08_HubTarget](assets/campus/heatmaps/C2_ExamDay_LongStays/C2_ExamDay_LongStays__TP08_HubTarget.png)
+
+**TP09 — Bimodal**
+
+![C2_ExamDay_LongStays__TP09_Bimodal](assets/campus/heatmaps/C2_ExamDay_LongStays/C2_ExamDay_LongStays__TP09_Bimodal.png)
+
+**TP10 — Storm**
+
+![C2_ExamDay_LongStays__TP10_Storm](assets/campus/heatmaps/C2_ExamDay_LongStays/C2_ExamDay_LongStays__TP10_Storm.png)
+
+**TP11 — ManyToOne**
+
+![C2_ExamDay_LongStays__TP11_ManyToOne](assets/campus/heatmaps/C2_ExamDay_LongStays/C2_ExamDay_LongStays__TP11_ManyToOne.png)
+
+**TP12 — GroupToGroup**
+
+![C2_ExamDay_LongStays__TP12_GroupToGroup](assets/campus/heatmaps/C2_ExamDay_LongStays/C2_ExamDay_LongStays__TP12_GroupToGroup.png)
+
+### Interpretation
+
+Spatial occupancy concentrates in fewer cells than C1; routing latency rises when nodes remain co-located for long intervals.
+
+## C3 — Hackathon 24h {#c3-hackathon-24h}
+
+Sustained 24 h event density on the campus map.
+
+**Main lever:** Extended `Scenario.endTime`, event-oriented host count
+
+| Parameter | Value |
+|-----------|-------|
+| Hosts (TP01) | 40 |
+
+### Traffic profiles and simulation results
+
+| Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
+|----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
+| `C3_Hackathon_24h__TP01_Baseline` | TP01 | 40 | 7200 | 60, 120 | 50k, 150k | 0.6929 | 11635.7 | 230.9 | 141.63 | 88.27 |
+| `C3_Hackathon_24h__TP02_LowLoad` | TP02 | 40 | 21600 | 300, 600 | 10k, 100k | 0.8705 | 10141.6 | 37.3 | 0.00 | 88.27 |
+| `C3_Hackathon_24h__TP03_ManySmall` | TP03 | 40 | 7200 | 10, 30 | 1k, 10k | 0.8496 | 11633.3 | 37.7 | 0.00 | 88.27 |
+| `C3_Hackathon_24h__TP04_FewLarge` | TP04 | 40 | 14400 | 180, 300 | 500k, 2M | 0.3870 | 12226.1 | 162.2 | 59.64 | 88.27 |
+| `C3_Hackathon_24h__TP05_CriticalTTL` | TP05 | 40 | 5 | 60, 120 | 10k, 100k | 0.0031 | 34.5 | 48.3 | 1.15 | 88.27 |
+| `C3_Hackathon_24h__TP06_OneToMany` | TP06 | 40 | 7200 | 30, 60 | 10k, 100k | 0.7993 | 12574.3 | 155.0 | 107.98 | 88.27 |
+| `C3_Hackathon_24h__TP07_BurstWindow` | TP07 | 40 | 7200 | 5, 15 | 50k, 150k | 0.9710 | 12006.6 | 344.8 | 309.96 | 88.27 |
+| `C3_Hackathon_24h__TP08_HubTarget` | TP08 | 40 | 7200 | 30, 60 | 50k, 150k | 0.5409 | 12852.5 | 197.7 | 98.63 | 88.27 |
+| `C3_Hackathon_24h__TP09_Bimodal` | TP09 | 40 | 7200 | 60, 120 | 10k, 50k | 0.5108 | 13376.7 | 184.7 | 84.73 | 88.27 |
+| `C3_Hackathon_24h__TP10_Storm` | TP10 | 40 | 60 | 5, 10 | 100k, 500k | 0.0690 | 2039.3 | 37.0 | 3.48 | 88.27 |
+| `C3_Hackathon_24h__TP11_ManyToOne` | TP11 | 40 | 7200 | 30, 60 | 10k, 100k | 0.6330 | 12730.3 | 173.5 | 94.36 | 88.27 |
+| `C3_Hackathon_24h__TP12_GroupToGroup` | TP12 | 40 | 7200 | 60, 120 | 50k, 150k | 0.6534 | 12213.3 | 239.4 | 139.07 | 88.27 |
+
+### Spatial heatmaps
+
+**TP01 — Baseline**
+
+![C3_Hackathon_24h__TP01_Baseline](assets/campus/heatmaps/C3_Hackathon_24h/C3_Hackathon_24h__TP01_Baseline.png)
+
+**TP02 — LowLoad**
+
+![C3_Hackathon_24h__TP02_LowLoad](assets/campus/heatmaps/C3_Hackathon_24h/C3_Hackathon_24h__TP02_LowLoad.png)
+
+**TP03 — ManySmall**
+
+![C3_Hackathon_24h__TP03_ManySmall](assets/campus/heatmaps/C3_Hackathon_24h/C3_Hackathon_24h__TP03_ManySmall.png)
+
+**TP04 — FewLarge**
+
+![C3_Hackathon_24h__TP04_FewLarge](assets/campus/heatmaps/C3_Hackathon_24h/C3_Hackathon_24h__TP04_FewLarge.png)
+
+**TP05 — CriticalTTL**
+
+![C3_Hackathon_24h__TP05_CriticalTTL](assets/campus/heatmaps/C3_Hackathon_24h/C3_Hackathon_24h__TP05_CriticalTTL.png)
+
+**TP06 — OneToMany**
+
+![C3_Hackathon_24h__TP06_OneToMany](assets/campus/heatmaps/C3_Hackathon_24h/C3_Hackathon_24h__TP06_OneToMany.png)
+
+**TP07 — BurstWindow**
+
+![C3_Hackathon_24h__TP07_BurstWindow](assets/campus/heatmaps/C3_Hackathon_24h/C3_Hackathon_24h__TP07_BurstWindow.png)
+
+**TP08 — HubTarget**
+
+![C3_Hackathon_24h__TP08_HubTarget](assets/campus/heatmaps/C3_Hackathon_24h/C3_Hackathon_24h__TP08_HubTarget.png)
+
+**TP09 — Bimodal**
+
+![C3_Hackathon_24h__TP09_Bimodal](assets/campus/heatmaps/C3_Hackathon_24h/C3_Hackathon_24h__TP09_Bimodal.png)
+
+**TP10 — Storm**
+
+![C3_Hackathon_24h__TP10_Storm](assets/campus/heatmaps/C3_Hackathon_24h/C3_Hackathon_24h__TP10_Storm.png)
+
+**TP11 — ManyToOne**
+
+![C3_Hackathon_24h__TP11_ManyToOne](assets/campus/heatmaps/C3_Hackathon_24h/C3_Hackathon_24h__TP11_ManyToOne.png)
+
+**TP12 — GroupToGroup**
+
+![C3_Hackathon_24h__TP12_GroupToGroup](assets/campus/heatmaps/C3_Hackathon_24h/C3_Hackathon_24h__TP12_GroupToGroup.png)
+
+### Interpretation
+
+Prolonged activity fills core path cells; road coverage is among the highest in the family for baseline TP.
+
+## C4 — Campus Event Ingress/Egress {#c4-campus-event-ingress-egress}
+
+Two strong traffic peaks (arrival and departure) via timed event generators.
+
+**Main lever:** `Events1` / `Events2` time windows for ingress + egress
+
+| Parameter | Value |
+|-----------|-------|
+| Hosts (TP01) | 80 |
+
+### Traffic profiles and simulation results
+
+| Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
+|----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
+| `C4_CampusEvent_IngressEgress__TP01_Baseline` | TP01 | 80 | 7200 | 60, 120 | 50k, 150k | — | — | — | — | — |
+| `C4_CampusEvent_IngressEgress__TP02_LowLoad` | TP02 | 80 | 21600 | 300, 600 | 10k, 100k | — | — | — | — | — |
+| `C4_CampusEvent_IngressEgress__TP03_ManySmall` | TP03 | 80 | 7200 | 10, 30 | 1k, 10k | — | — | — | — | — |
+| `C4_CampusEvent_IngressEgress__TP04_FewLarge` | TP04 | 80 | 14400 | 180, 300 | 500k, 2M | — | — | — | — | — |
+| `C4_CampusEvent_IngressEgress__TP05_CriticalTTL` | TP05 | 80 | 5 | 60, 120 | 10k, 100k | — | — | — | — | — |
+| `C4_CampusEvent_IngressEgress__TP06_OneToMany` | TP06 | 80 | 7200 | 30, 60 | 10k, 100k | — | — | — | — | — |
+| `C4_CampusEvent_IngressEgress__TP07_BurstWindow` | TP07 | 80 | 7200 | 5, 15 | 50k, 150k | — | — | — | — | — |
+| `C4_CampusEvent_IngressEgress__TP08_HubTarget` | TP08 | 80 | 7200 | 30, 60 | 50k, 150k | — | — | — | — | — |
+| `C4_CampusEvent_IngressEgress__TP09_Bimodal` | TP09 | 80 | 7200 | 60, 120 | 10k, 50k | — | — | — | — | — |
+| `C4_CampusEvent_IngressEgress__TP10_Storm` | TP10 | 80 | 60 | 5, 10 | 100k, 500k | — | — | — | — | — |
+| `C4_CampusEvent_IngressEgress__TP11_ManyToOne` | TP11 | 80 | 7200 | 30, 60 | 10k, 100k | — | — | — | — | — |
+| `C4_CampusEvent_IngressEgress__TP12_GroupToGroup` | TP12 | 80 | 7200 | 60, 120 | 50k, 150k | — | — | — | — | — |
+
+### Spatial heatmaps
+
+**TP01 — Baseline**
+
+![C4_CampusEvent_IngressEgress__TP01_Baseline](assets/campus/heatmaps/C4_CampusEvent_IngressEgress/C4_CampusEvent_IngressEgress__TP01_Baseline.png)
+
+**TP02 — LowLoad**
+
+![C4_CampusEvent_IngressEgress__TP02_LowLoad](assets/campus/heatmaps/C4_CampusEvent_IngressEgress/C4_CampusEvent_IngressEgress__TP02_LowLoad.png)
+
+**TP03 — ManySmall**
+
+![C4_CampusEvent_IngressEgress__TP03_ManySmall](assets/campus/heatmaps/C4_CampusEvent_IngressEgress/C4_CampusEvent_IngressEgress__TP03_ManySmall.png)
+
+**TP04 — FewLarge**
+
+![C4_CampusEvent_IngressEgress__TP04_FewLarge](assets/campus/heatmaps/C4_CampusEvent_IngressEgress/C4_CampusEvent_IngressEgress__TP04_FewLarge.png)
+
+**TP05 — CriticalTTL**
+
+![C4_CampusEvent_IngressEgress__TP05_CriticalTTL](assets/campus/heatmaps/C4_CampusEvent_IngressEgress/C4_CampusEvent_IngressEgress__TP05_CriticalTTL.png)
+
+**TP06 — OneToMany**
+
+![C4_CampusEvent_IngressEgress__TP06_OneToMany](assets/campus/heatmaps/C4_CampusEvent_IngressEgress/C4_CampusEvent_IngressEgress__TP06_OneToMany.png)
+
+**TP07 — BurstWindow**
+
+![C4_CampusEvent_IngressEgress__TP07_BurstWindow](assets/campus/heatmaps/C4_CampusEvent_IngressEgress/C4_CampusEvent_IngressEgress__TP07_BurstWindow.png)
+
+**TP08 — HubTarget**
+
+![C4_CampusEvent_IngressEgress__TP08_HubTarget](assets/campus/heatmaps/C4_CampusEvent_IngressEgress/C4_CampusEvent_IngressEgress__TP08_HubTarget.png)
+
+**TP09 — Bimodal**
+
+![C4_CampusEvent_IngressEgress__TP09_Bimodal](assets/campus/heatmaps/C4_CampusEvent_IngressEgress/C4_CampusEvent_IngressEgress__TP09_Bimodal.png)
+
+**TP10 — Storm**
+
+![C4_CampusEvent_IngressEgress__TP10_Storm](assets/campus/heatmaps/C4_CampusEvent_IngressEgress/C4_CampusEvent_IngressEgress__TP10_Storm.png)
+
+**TP11 — ManyToOne**
+
+![C4_CampusEvent_IngressEgress__TP11_ManyToOne](assets/campus/heatmaps/C4_CampusEvent_IngressEgress/C4_CampusEvent_IngressEgress__TP11_ManyToOne.png)
+
+**TP12 — GroupToGroup**
+
+![C4_CampusEvent_IngressEgress__TP12_GroupToGroup](assets/campus/heatmaps/C4_CampusEvent_IngressEgress/C4_CampusEvent_IngressEgress__TP12_GroupToGroup.png)
+
+### Interpretation
+
+Heatmaps show burst occupancy along main connectors during event windows; delivery ratio swings with TP07/TP10 burst profiles.
+
+## C5 — Library Quiet {#c5-library-quiet}
+
+Very low mobility and long stays — quiet study areas with rare but long contacts.
+
+**Main lever:** Low speed, high `waitTime`
+
+| Parameter | Value |
+|-----------|-------|
+| Hosts (TP01) | 42 |
+
+### Traffic profiles and simulation results
+
+| Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
+|----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
+| `C5_Library_Quiet__TP01_Baseline` | TP01 | 42 | 7200 | 60, 120 | 50k, 150k | 0.6037 | 13079.4 | 38.6 | 0.00 | 75.88 |
+| `C5_Library_Quiet__TP02_LowLoad` | TP02 | 42 | 21600 | 300, 600 | 10k, 100k | 0.6000 | 13331.3 | 38.7 | 0.00 | 75.88 |
+| `C5_Library_Quiet__TP03_ManySmall` | TP03 | 42 | 7200 | 10, 30 | 1k, 10k | 0.5733 | 13266.4 | 39.9 | 0.00 | 75.88 |
+| `C5_Library_Quiet__TP04_FewLarge` | TP04 | 42 | 14400 | 180, 300 | 500k, 2M | 0.4254 | 12847.8 | 89.8 | 29.41 | 75.88 |
+| `C5_Library_Quiet__TP05_CriticalTTL` | TP05 | 42 | 5 | 60, 120 | 10k, 100k | 0.0021 | 25.2 | 54.0 | 1.10 | 75.88 |
+| `C5_Library_Quiet__TP06_OneToMany` | TP06 | 42 | 7200 | 30, 60 | 10k, 100k | 0.6412 | 11521.1 | 40.1 | 0.01 | 75.88 |
+| `C5_Library_Quiet__TP07_BurstWindow` | TP07 | 42 | 7200 | 5, 15 | 50k, 150k | 0.9707 | 14136.5 | 39.3 | 0.00 | 75.88 |
+| `C5_Library_Quiet__TP08_HubTarget` | TP08 | 42 | 7200 | 30, 60 | 50k, 150k | 0.5629 | 13169.0 | 52.7 | 9.34 | 75.88 |
+| `C5_Library_Quiet__TP09_Bimodal` | TP09 | 42 | 7200 | 60, 120 | 10k, 50k | 0.4162 | 13324.2 | 75.2 | 22.78 | 75.88 |
+| `C5_Library_Quiet__TP10_Storm` | TP10 | 42 | 60 | 5, 10 | 100k, 500k | 0.0427 | 1958.2 | 39.0 | 2.57 | 75.88 |
+| `C5_Library_Quiet__TP11_ManyToOne` | TP11 | 42 | 7200 | 30, 60 | 10k, 100k | 0.7258 | 11381.0 | 31.5 | 0.00 | 75.88 |
+| `C5_Library_Quiet__TP12_GroupToGroup` | TP12 | 42 | 7200 | 60, 120 | 50k, 150k | 0.5787 | 12938.8 | 39.4 | 0.00 | 75.88 |
+
+### Spatial heatmaps
+
+**TP01 — Baseline**
+
+![C5_Library_Quiet__TP01_Baseline](assets/campus/heatmaps/C5_Library_Quiet/C5_Library_Quiet__TP01_Baseline.png)
+
+**TP02 — LowLoad**
+
+![C5_Library_Quiet__TP02_LowLoad](assets/campus/heatmaps/C5_Library_Quiet/C5_Library_Quiet__TP02_LowLoad.png)
+
+**TP03 — ManySmall**
+
+![C5_Library_Quiet__TP03_ManySmall](assets/campus/heatmaps/C5_Library_Quiet/C5_Library_Quiet__TP03_ManySmall.png)
+
+**TP04 — FewLarge**
+
+![C5_Library_Quiet__TP04_FewLarge](assets/campus/heatmaps/C5_Library_Quiet/C5_Library_Quiet__TP04_FewLarge.png)
+
+**TP05 — CriticalTTL**
+
+![C5_Library_Quiet__TP05_CriticalTTL](assets/campus/heatmaps/C5_Library_Quiet/C5_Library_Quiet__TP05_CriticalTTL.png)
+
+**TP06 — OneToMany**
+
+![C5_Library_Quiet__TP06_OneToMany](assets/campus/heatmaps/C5_Library_Quiet/C5_Library_Quiet__TP06_OneToMany.png)
+
+**TP07 — BurstWindow**
+
+![C5_Library_Quiet__TP07_BurstWindow](assets/campus/heatmaps/C5_Library_Quiet/C5_Library_Quiet__TP07_BurstWindow.png)
+
+**TP08 — HubTarget**
+
+![C5_Library_Quiet__TP08_HubTarget](assets/campus/heatmaps/C5_Library_Quiet/C5_Library_Quiet__TP08_HubTarget.png)
+
+**TP09 — Bimodal**
+
+![C5_Library_Quiet__TP09_Bimodal](assets/campus/heatmaps/C5_Library_Quiet/C5_Library_Quiet__TP09_Bimodal.png)
+
+**TP10 — Storm**
+
+![C5_Library_Quiet__TP10_Storm](assets/campus/heatmaps/C5_Library_Quiet/C5_Library_Quiet__TP10_Storm.png)
+
+**TP11 — ManyToOne**
+
+![C5_Library_Quiet__TP11_ManyToOne](assets/campus/heatmaps/C5_Library_Quiet/C5_Library_Quiet__TP11_ManyToOne.png)
+
+**TP12 — GroupToGroup**
+
+![C5_Library_Quiet__TP12_GroupToGroup](assets/campus/heatmaps/C5_Library_Quiet/C5_Library_Quiet__TP12_GroupToGroup.png)
+
+### Interpretation
+
+Low `coverage_road_cells_pct` reflects limited roaming; when contacts occur they can yield relatively high delivery under baseline traffic.
+
+## C6 — Emergency Drill Evacuation {#c6-emergency-drill-evacuation}
+
+Fast directional evacuation movement (2–4 m/s, minimal wait).
+
+**Main lever:** High SPMM speed, evacuation-oriented init
+
+| Parameter | Value |
+|-----------|-------|
+| Hosts (TP01) | 80 |
+| Speed | 2–4 m/s |
+
+### Traffic profiles and simulation results
+
+| Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
+|----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
+| `C6_EmergencyDrill_Evacuation__TP01_Baseline` | TP01 | 80 | 7200 | 60, 120 | 50k, 150k | 0.9383 | 351.2 | 78.8 | 0.00 | 83.16 |
+| `C6_EmergencyDrill_Evacuation__TP02_LowLoad` | TP02 | 80 | 21600 | 300, 600 | 10k, 100k | 0.9412 | 397.7 | 76.0 | 0.00 | 81.17 |
+| `C6_EmergencyDrill_Evacuation__TP03_ManySmall` | TP03 | 80 | 7200 | 10, 30 | 1k, 10k | 0.9432 | 399.4 | 78.1 | 0.00 | 81.84 |
+| `C6_EmergencyDrill_Evacuation__TP04_FewLarge` | TP04 | 80 | 14400 | 180, 300 | 500k, 2M | 1.0000 | 334.8 | 75.5 | 0.00 | 81.65 |
+| `C6_EmergencyDrill_Evacuation__TP05_CriticalTTL` | TP05 | 80 | 5 | 60, 120 | 10k, 100k | 0.2840 | 174.1 | 64.9 | 19.04 | 83.16 |
+| `C6_EmergencyDrill_Evacuation__TP06_OneToMany` | TP06 | 80 | 7200 | 30, 60 | 10k, 100k | 0.9627 | 378.9 | 77.3 | 0.00 | 79.94 |
+| `C6_EmergencyDrill_Evacuation__TP07_BurstWindow` | TP07 | 80 | 7200 | 5, 15 | 50k, 150k | 1.0000 | 418.8 | 78.0 | 0.00 | 80.32 |
+| `C6_EmergencyDrill_Evacuation__TP08_HubTarget` | TP08 | 80 | 7200 | 30, 60 | 50k, 150k | 0.9441 | 342.2 | 78.2 | 0.00 | 79.94 |
+| `C6_EmergencyDrill_Evacuation__TP09_Bimodal` | TP09 | 80 | 7200 | 60, 120 | 10k, 50k | 0.9583 | 382.2 | 77.2 | 0.00 | 82.31 |
+| `C6_EmergencyDrill_Evacuation__TP10_Storm` | TP10 | 80 | 60 | 5, 10 | 100k, 500k | 0.8244 | 965.0 | 62.2 | 43.20 | 81.08 |
+| `C6_EmergencyDrill_Evacuation__TP11_ManyToOne` | TP11 | 80 | 7200 | 30, 60 | 10k, 100k | 0.9379 | 372.8 | 78.9 | 0.00 | 79.94 |
+| `C6_EmergencyDrill_Evacuation__TP12_GroupToGroup` | TP12 | 80 | 7200 | 60, 120 | 50k, 150k | 0.9875 | 351.6 | 76.2 | 0.00 | 82.31 |
+
+### Spatial heatmaps
+
+**TP01 — Baseline**
+
+![C6_EmergencyDrill_Evacuation__TP01_Baseline](assets/campus/heatmaps/C6_EmergencyDrill_Evacuation/C6_EmergencyDrill_Evacuation__TP01_Baseline.png)
+
+**TP02 — LowLoad**
+
+![C6_EmergencyDrill_Evacuation__TP02_LowLoad](assets/campus/heatmaps/C6_EmergencyDrill_Evacuation/C6_EmergencyDrill_Evacuation__TP02_LowLoad.png)
+
+**TP03 — ManySmall**
+
+![C6_EmergencyDrill_Evacuation__TP03_ManySmall](assets/campus/heatmaps/C6_EmergencyDrill_Evacuation/C6_EmergencyDrill_Evacuation__TP03_ManySmall.png)
+
+**TP04 — FewLarge**
+
+![C6_EmergencyDrill_Evacuation__TP04_FewLarge](assets/campus/heatmaps/C6_EmergencyDrill_Evacuation/C6_EmergencyDrill_Evacuation__TP04_FewLarge.png)
+
+**TP05 — CriticalTTL**
+
+![C6_EmergencyDrill_Evacuation__TP05_CriticalTTL](assets/campus/heatmaps/C6_EmergencyDrill_Evacuation/C6_EmergencyDrill_Evacuation__TP05_CriticalTTL.png)
+
+**TP06 — OneToMany**
+
+![C6_EmergencyDrill_Evacuation__TP06_OneToMany](assets/campus/heatmaps/C6_EmergencyDrill_Evacuation/C6_EmergencyDrill_Evacuation__TP06_OneToMany.png)
+
+**TP07 — BurstWindow**
+
+![C6_EmergencyDrill_Evacuation__TP07_BurstWindow](assets/campus/heatmaps/C6_EmergencyDrill_Evacuation/C6_EmergencyDrill_Evacuation__TP07_BurstWindow.png)
+
+**TP08 — HubTarget**
+
+![C6_EmergencyDrill_Evacuation__TP08_HubTarget](assets/campus/heatmaps/C6_EmergencyDrill_Evacuation/C6_EmergencyDrill_Evacuation__TP08_HubTarget.png)
+
+**TP09 — Bimodal**
+
+![C6_EmergencyDrill_Evacuation__TP09_Bimodal](assets/campus/heatmaps/C6_EmergencyDrill_Evacuation/C6_EmergencyDrill_Evacuation__TP09_Bimodal.png)
+
+**TP10 — Storm**
+
+![C6_EmergencyDrill_Evacuation__TP10_Storm](assets/campus/heatmaps/C6_EmergencyDrill_Evacuation/C6_EmergencyDrill_Evacuation__TP10_Storm.png)
+
+**TP11 — ManyToOne**
+
+![C6_EmergencyDrill_Evacuation__TP11_ManyToOne](assets/campus/heatmaps/C6_EmergencyDrill_Evacuation/C6_EmergencyDrill_Evacuation__TP11_ManyToOne.png)
+
+**TP12 — GroupToGroup**
+
+![C6_EmergencyDrill_Evacuation__TP12_GroupToGroup](assets/campus/heatmaps/C6_EmergencyDrill_Evacuation/C6_EmergencyDrill_Evacuation__TP12_GroupToGroup.png)
+
+### Interpretation
+
+Heatmaps trace rapid sweep along evacuation paths; contacts are fleeting but spatial coverage along corridors increases versus C5.
 
 ## Validation status
 
@@ -64,7 +560,9 @@ The campus family models **pedestrian-scale movement** on a compact university p
 scenarios/analysis/.venv/bin/python scenarios/setup/finalize_kumpula_campus.py --apply --install
 ```
 
-Report: `scenarios/analysis/reports/maps/KumpulaCampus_final_decision.md`
+Report: `scenarios/analysis/reports/maps/KumpulaCampus_final_decision.md`  
+  
+QA figure (wiki): [validation](assets/campus/KumpulaCampus_validation.png)
 
 ## Notes for the paper
 
@@ -72,4 +570,38 @@ The campus family isolates **pedestrian shortest-path mobility** on a single com
 
 ## Corpus size
 
-6 base × 12 TP = **78** settings.
+6 base × 12 TP = **72** corpus settings in `corpus_v1/02_campus/` (plus 6 base files in `base_scenarios/02_campus/`).
+
+## Data sources and reproduction
+
+| Artifact | Path |
+|----------|------|
+| Manifest | `scenarios/corpus_v1/manifest.csv` |
+| Routing KPIs | `scenarios/analysis/data/output_metrics.csv` |
+| Spatial occupancy | `scenarios/analysis/data/spatial_occupancy_metrics.csv` |
+| Per-run reports | `reports/{scenario}_*.csv` |
+
+**Simulate one scenario:**
+
+```bash
+python3 scenarios/analysis/run_all_scenarios.py \
+  --corpus corpus_v1 \
+  --settings scenarios/corpus_v1/02_campus/C1_Campus_ClassChange__TP01_Baseline.settings \
+  --extra-settings scenarios/analysis/overlays/routing_contact_reports_overrides.txt \
+  --extra-settings scenarios/analysis/overlays/spatial_occupancy_reports_overrides.txt \
+  --jobs 1 --timeout 21600
+```
+
+**Regenerate spatial analysis:**
+
+```bash
+venv/bin/python scenarios/analysis/scripts/validation/analyze_spatial_occupancy.py \
+  --reports-dir reports \
+  --manifest scenarios/corpus_v1/manifest.csv \
+  --families 02_campus \
+  --zoom-mode roads
+```
+
+**Regenerate this wiki page:** `venv/bin/python scenarios/analysis/scripts/wiki_generate_family_pages.py --family 02_campus`
+
+See also: [Traffic Profiles](06-Traffic-Profiles.md) · [Spatial Occupancy](13-Spatial-Occupancy.md) · [Scenario Families](05-Scenario-Families.md)
