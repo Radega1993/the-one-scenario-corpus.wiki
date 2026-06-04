@@ -36,13 +36,13 @@ The environmental benchmark for the paper is **585** settings (`base_scenarios` 
 
 | Family | Map | Wiki |
 |--------|-----|------|
-| `01_urban` | HelsinkiDowntown | [06-Urban-Family](06-Urban-Family) |
-| `02_campus` | KumpulaCampus | [07-Campus-Family](07-Campus-Family) |
-| `03_vehicles` | ManhattanMidtownGrid | [08-Vehicles-Family](08-Vehicles-Family) |
-| `04_rural` | NuuksioSparseTrails | [09-Rural-Family](09-Rural-Family) |
-| `05_disaster` | HelsinkiDisrupted | [10-Disaster-Family](10-Disaster-Family) |
-| `06_social` | KallioCommunityCompact | [11-Social-Family](11-Social-Family) |
-| `07_stress_controls` | ControlCompactGrid | [12-Stress-Controls-Family](12-Stress-Controls-Family) |
+| `01_urban` | HelsinkiDowntown | [09-Urban-Family](09-Urban-Family) |
+| `02_campus` | KumpulaCampus | [10-Campus-Family](10-Campus-Family) |
+| `03_vehicles` | ManhattanMidtownGrid | [11-Vehicles-Family](11-Vehicles-Family) |
+| `04_rural` | NuuksioSparseTrails | [12-Rural-Family](12-Rural-Family) |
+| `05_disaster` | HelsinkiDisrupted | [13-Disaster-Family](13-Disaster-Family) |
+| `06_social` | KallioCommunityCompact | [14-Social-Family](14-Social-Family) |
+| `07_stress_controls` | ControlCompactGrid | [15-Stress-Controls-Family](15-Stress-Controls-Family) |
 
 Each environmental family uses **one fixed map** so within-family differences reflect mobility, density, traffic profiles, and routing — not topology confounds.
 
@@ -72,24 +72,44 @@ Mobility, traffic, protocol, and outcome are separate layers by design.
 
 ## Wiki navigation
 
-| Section | Description |
-|---------|-------------|
-| [Installation](03-Installation) | Java, Python, maps, smoke test, batch runs |
-| [Maps](02-Maps-and-Map-Generation) | Maps per family, WKT policy, figures |
-| [Scenario Families](05-Scenario-Families) | Family index, maps, objectives |
-| [Urban family](06-Urban-Family) | HelsinkiDowntown, U1–U7 |
-| [Campus family](07-Campus-Family) | KumpulaCampus, C1–C6 |
-| [Vehicles family](08-Vehicles-Family) | ManhattanMidtownGrid, V1–V5 |
-| [Rural family](09-Rural-Family) | NuuksioSparseTrails, R1–R12 |
-| [Disaster family](10-Disaster-Family) | HelsinkiDisrupted, D1–D9 |
-| [Social family](11-Social-Family) | KallioCommunityCompact, S1–S6 |
-| [Stress / control family](12-Stress-Controls-Family) | ControlCompactGrid, T1–T15 (not environmental corpus) |
-| [Traffic Profiles](06-Traffic-Profiles) | TP01–TP12 definitions and methodology |
-| [Diversity and Correlation](07-Diversity-and-Correlation-Demonstration) | Feature-space diversity validation (`corpus_v1`, n=540) |
-| [Spatial occupancy](13-Spatial-Occupancy) | Multi-denominator coverage, heatmaps, `coverage_road_cells_pct` |
-| [Usage](04-Usage) | Run simulations, analysis, and validation |
-| [Reproducibility](Reproducibility) | Full regeneration workflow (forward reference) |
-| [References](References) | Bibliography |
+Pages are numbered **02–15** (no duplicate prefixes). Suggested reading order:
+
+### Getting started (02–05)
+
+| # | Page | Description |
+|---|------|-------------|
+| 02 | [Maps](02-Maps-and-Map-Generation) | Maps per family, WKT policy, figures |
+| 03 | [Installation](03-Installation) | Java, Python, maps, smoke test |
+| 04 | [Usage](04-Usage) | Simulations, analysis, validation, wiki regeneration |
+| 05 | [Scenario Families](05-Scenario-Families) | Family index and corpus counts |
+
+### Corpus and analysis methodology (06–08)
+
+| # | Page | Description |
+|---|------|-------------|
+| 06 | [Traffic Profiles](06-Traffic-Profiles) | TP01–TP12 definitions |
+| 07 | [Diversity and Correlation](07-Diversity-and-Correlation-Demonstration) | Feature-space validation (n=540) |
+| 08 | [Spatial occupancy](08-Spatial-Occupancy) | `coverage_road_cells_pct`, heatmaps |
+
+### Environmental family detail (09–14)
+
+| # | Page | Description |
+|---|------|-------------|
+| 09 | [Urban](09-Urban-Family) | HelsinkiDowntown, U1–U7 |
+| 10 | [Campus](10-Campus-Family) | KumpulaCampus, C1–C6 |
+| 11 | [Vehicles](11-Vehicles-Family) | ManhattanMidtownGrid, V1–V5 |
+| 12 | [Rural](12-Rural-Family) | NuuksioSparseTrails, R1–R12 |
+| 13 | [Disaster](13-Disaster-Family) | HelsinkiDisrupted, D1–D9 |
+| 14 | [Social](14-Social-Family) | KallioCommunityCompact, S1–S6 |
+
+### Stress tier and references
+
+| # | Page | Description |
+|---|------|-------------|
+| 15 | [Stress / control](15-Stress-Controls-Family) | ControlCompactGrid (not environmental corpus) |
+| — | [References](References) | Bibliography |
+
+Reproducibility workflow: [Usage — Reproducibility notes](04-Usage#reproducibility-notes).
 
 ## Repository structure
 

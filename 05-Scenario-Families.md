@@ -8,13 +8,13 @@ See also: [Maps](02-Maps-and-Map-Generation) · [Installation](03-Installation) 
 
 | Family | Page | Map | Main purpose | Corpus role |
 |--------|------|-----|--------------|-------------|
-| `01_urban` | [06-Urban-Family](06-Urban-Family.md) | HelsinkiDowntown | Urban commuter and city-centre mobility | Environmental corpus |
-| `02_campus` | [07-Campus-Family](07-Campus-Family.md) | KumpulaCampus | Campus mobility and local repeated encounters | Environmental corpus |
-| `03_vehicles` | [08-Vehicles-Family](08-Vehicles-Family.md) | ManhattanMidtownGrid | Vehicle, taxi, bus and route-based mobility | Environmental corpus |
-| `04_rural` | [09-Rural-Family](09-Rural-Family.md) | NuuksioSparseTrails | Sparse rural / trail mobility | Environmental corpus |
-| `05_disaster` | [10-Disaster-Family](10-Disaster-Family.md) | HelsinkiDisrupted | Disrupted emergency / rescue mobility | Environmental corpus |
-| `06_social` | [11-Social-Family](11-Social-Family.md) | KallioCommunityCompact | Social / community clustered mobility | Environmental corpus |
-| `07_stress_controls` | [12-Stress-Controls-Family](12-Stress-Controls-Family.md) | ControlCompactGrid | Protocol stress and control cases | **Stress / control only** |
+| `01_urban` | [09-Urban-Family](09-Urban-Family.md) | HelsinkiDowntown | Urban commuter and city-centre mobility | Environmental corpus |
+| `02_campus` | [10-Campus-Family](10-Campus-Family.md) | KumpulaCampus | Campus mobility and local repeated encounters | Environmental corpus |
+| `03_vehicles` | [11-Vehicles-Family](11-Vehicles-Family.md) | ManhattanMidtownGrid | Vehicle, taxi, bus and route-based mobility | Environmental corpus |
+| `04_rural` | [12-Rural-Family](12-Rural-Family.md) | NuuksioSparseTrails | Sparse rural / trail mobility | Environmental corpus |
+| `05_disaster` | [13-Disaster-Family](13-Disaster-Family.md) | HelsinkiDisrupted | Disrupted emergency / rescue mobility | Environmental corpus |
+| `06_social` | [14-Social-Family](14-Social-Family.md) | KallioCommunityCompact | Social / community clustered mobility | Environmental corpus |
+| `07_stress_controls` | [15-Stress-Controls-Family](15-Stress-Controls-Family.md) | ControlCompactGrid | Protocol stress and control cases | **Stress / control only** |
 
 ### Scenario counts (verified)
 

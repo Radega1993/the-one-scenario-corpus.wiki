@@ -2,7 +2,7 @@
 
 This page documents how the active benchmark corpus [`corpus_v1`](../corpus_v1/) was validated for **geometric diversity** in feature space. The goal is to show that the scenario set is suitable for DTN/OppNet protocol benchmarking—not that every scenario is statistically independent, but that the corpus avoids obvious duplicates and covers distinct mobility, density, map, and traffic regimes.
 
-**Scope:** **540** scenarios (6 environmental families × 12 Traffic Profiles). **`stress_controls`** (30 scenarios on `ControlCompactGrid`) is **excluded** from this analysis and documented separately in [Stress / control family](12-Stress-Controls-Family).
+**Scope:** **540** scenarios (6 environmental families × 12 Traffic Profiles). **`stress_controls`** (30 scenarios on `ControlCompactGrid`) is **excluded** from this analysis and documented separately in [Stress / control family](15-Stress-Controls-Family).
 
 ---
 
@@ -317,4 +317,4 @@ Default: **`--no-stress`** (540 environmental scenarios only). For combined benc
 - [Scenario Families](05-Scenario-Families) — family design and maps
 - [Traffic Profiles](06-Traffic-Profiles) — TP01–TP12
 - [Usage](04-Usage) — running the analysis pipeline
-- [Stress / control family](12-Stress-Controls-Family) — separate tier
+- [Stress / control family](15-Stress-Controls-Family) — separate tier

@@ -15,6 +15,10 @@ This page documents how to run:
 
 It is a practical guide. For installation and map setup, see [Installation](03-Installation) and [Maps](02-Maps-and-Map-Generation).
 
+**Python:** Prefer `venv/bin/python` for analysis scripts when system Python lacks `pandas`, `scipy`, or `matplotlib`. `python3` is fine for `run_all_scenarios.py` if the environment is already set up.
+
+**Batch mode:** `run_all_scenarios.py` runs The ONE in **batch** mode by default (`one.sh -b 1`, no GUI). Use `--gui` only for visual debugging (single job, timeout ignored).
+
 ## Before you start
 
 Read first:
@@ -86,7 +90,7 @@ python3 scenarios/analysis/run_all_scenarios.py --help
 | `--timeout SEG` | Per-scenario timeout in seconds (default: **7200** = 2 h) |
 | `--extra-settings PATH` | Additional settings applied **last**; repeatable (protocol/report overlays) |
 | `--family ID` | Filter by family folder (e.g. `01_urban`); repeatable (OR) |
-| `--tp TP` | Filter by traffic profile (e.g. `TP07` or `7`); repeatable (OR) |
+| `--tp` / `--traffic-profile TP` | Filter by traffic profile (e.g. `TP07` or `7`); repeatable (OR) |
 | `--scenario-base BASE` | Filter by base name before `__TP`; repeatable (OR) |
 | `--name-regex REGEX` | Filter paths with `re.search` |
 | `--settings PATH` | Explicit `.settings` file(s); repeatable |
@@ -217,6 +221,44 @@ python3 scenarios/analysis/run_all_scenarios.py --corpus corpus_v1 \
   --name-regex 'U1_CBD.*__TP03' --dry-run
 ```
 
+Filter by scenario base (all 12 TPs for one base):
+
+```bash
+python3 scenarios/analysis/run_all_scenarios.py --corpus corpus_v1 \
+  --scenario-base R2_VillagesTrails_InterVillage --dry-run
+```
+
+Run several explicit settings files (repeatable `--settings`):
+
+```bash
+python3 scenarios/analysis/run_all_scenarios.py --corpus corpus_v1 \
+  --settings scenarios/corpus_v1/04_rural/R2_VillagesTrails_InterVillage__TP05_CriticalTTL.settings \
+  --settings scenarios/corpus_v1/04_rural/R2_VillagesTrails_InterVillage__TP08_HubTarget.settings \
+  --extra-settings scenarios/analysis/overlays/routing_contact_reports_overrides.txt \
+  --extra-settings scenarios/analysis/overlays/spatial_occupancy_reports_overrides.txt \
+  --jobs 2 --timeout 21600
+```
+
+## Simulation preset for analysis and wiki
+
+Standard stack for routing KPIs, spatial grids, and family wiki pages (both report overlays, order matters):
+
+```bash
+python3 scenarios/analysis/run_all_scenarios.py \
+  --corpus corpus_v1 \
+  --settings scenarios/corpus_v1/01_urban/U1_CBD_Commuting_HelsinkiDowntown__TP01_Baseline.settings \
+  --extra-settings scenarios/analysis/overlays/routing_contact_reports_overrides.txt \
+  --extra-settings scenarios/analysis/overlays/spatial_occupancy_reports_overrides.txt \
+  --jobs 1 --timeout 21600
+```
+
+Variants:
+
+- Whole family: `--family 01_urban`
+- Subset: `--name-regex 'S1_StrongCommunities.*__TP'`
+- One base × 12 TPs: `--scenario-base S1_StrongCommunities_LimitedMixing`
+- Long runs: raise `--timeout` (e.g. `104000` for heavy scenarios)
+
 ## Routing protocol overlays
 
 Protocol overlays live under `scenarios/analysis/protocol_overlays/`:
@@ -316,7 +358,7 @@ venv/bin/python scenarios/analysis/run_analysis.py --corpus corpus_v1 --phase ou
 
 Prefer **specific phases** over `--phase all` when you only need diversity validation (avoids `output_metrics`, `outputs`, `indirects`).
 
-Options: `--reports-dir` (default repo `reports/`), `--include-stress` / `--no-stress`, `--threshold`, `--strict`, `--out-dir`.
+Additional options: `--reports-dir` (default repo `reports/`), `--include-stress` / `--no-stress`, `--threshold`, `--strict`, `--out-dir`, `--fdr-alpha`, `--include-full-heatmaps` (force N×N heatmaps when n>100), `--include-block-heatmap` (with `--phase figures_aggregated` or `run_figures_aggregated.py`).
 
 Paper figures (environmental corpus only by default):
 
@@ -345,38 +387,84 @@ Output directory: `scenarios/analysis/figures/aggregated/`.
 
 Script: `scenarios/analysis/scripts/validation/analyze_spatial_occupancy.py`
 
-Requires spatial grid CSVs in `reports/` (enable `spatial_occupancy_reports_overrides.txt` during simulation when needed).
+Requires spatial grid CSVs in `reports/` (use `spatial_occupancy_reports_overrides.txt` during simulation — see [Simulation preset for analysis and wiki](#simulation-preset-for-analysis-and-wiki)).
 
 ```bash
-python3 scenarios/analysis/scripts/validation/analyze_spatial_occupancy.py --help
+venv/bin/python scenarios/analysis/scripts/validation/analyze_spatial_occupancy.py --help
 ```
 
-Example (full corpus, paper-default zoom on road cells):
+| Flag | Default | Purpose |
+|------|---------|---------|
+| `--reports-dir` | `reports` | Simulator output directory |
+| `--corpus` | `corpus_v1` | Corpus under `scenarios/` |
+| `--manifest` | `scenarios/<corpus>/manifest.csv` | Explicit manifest path |
+| `--families` | — | Comma-separated family ids (e.g. `02_campus,06_social`) |
+| `--name-regex` | — | Subset by `scenario_name`; merges into existing CSVs |
+| `--zoom-mode` | `roads` | Right panel: `visited`, `map_bbox`, or `roads` |
+| `--primary-metric` | `coverage_road_cells_pct` | Primary metric for titles |
+| `--heatmap-layout` | `dual` | `dual`, `full`, or `zoom` |
+| `--skip-heatmaps` | off | Update metrics CSV only (no PNG) |
+| `--heatmap-linear` | off | Linear colour scale (default log) |
+| `--heatmap-no-roads` / `--heatmap-no-underlay` | off | Disable WKT roads or GUI underlay |
+| `--output-data` / `--output-figures` | `analysis/data`, `analysis/figures` | Output directories |
+
+**Full corpus** (recommended manifest + road zoom):
 
 ```bash
-python3 scenarios/analysis/scripts/validation/analyze_spatial_occupancy.py \
-  --corpus corpus_v1 \
+venv/bin/python scenarios/analysis/scripts/validation/analyze_spatial_occupancy.py \
   --reports-dir reports \
+  --manifest scenarios/corpus_v1/manifest.csv \
   --zoom-mode roads
 ```
 
-Single scenario (merges into existing metrics CSV):
+**One family:**
 
 ```bash
-python3 scenarios/analysis/scripts/validation/analyze_spatial_occupancy.py \
-  --reports-dir reports --corpus corpus_v1 \
+venv/bin/python scenarios/analysis/scripts/validation/analyze_spatial_occupancy.py \
+  --reports-dir reports \
+  --manifest scenarios/corpus_v1/manifest.csv \
+  --families 06_social \
+  --zoom-mode roads
+```
+
+**Single scenario** (merges into existing metrics CSV):
+
+```bash
+venv/bin/python scenarios/analysis/scripts/validation/analyze_spatial_occupancy.py \
+  --reports-dir reports \
+  --manifest scenarios/corpus_v1/manifest.csv \
   --name-regex 'C1_Campus_ClassChange__TP08_HubTarget' \
   --zoom-mode roads
 ```
 
+**Metrics only** (faster):
+
+```bash
+venv/bin/python scenarios/analysis/scripts/validation/analyze_spatial_occupancy.py \
+  --reports-dir reports --manifest scenarios/corpus_v1/manifest.csv \
+  --families 01_urban --skip-heatmaps
+```
+
 Typical outputs:
 
-- `scenarios/analysis/data/spatial_occupancy_metrics.csv` — includes **`coverage_road_cells_pct`** (primary), `coverage_world_pct`, map bbox, buffers 10/15/25 m
-- `scenarios/analysis/data/spatial_coverage_timeseries.csv` — enriched per-bin metrics when `NodePositionReport` exists
+- `scenarios/analysis/data/spatial_occupancy_metrics.csv` — **`coverage_road_cells_pct`** (primary), `coverage_world_pct`, map bbox, buffers 10/15/25 m
+- `scenarios/analysis/data/spatial_coverage_timeseries.csv` — enriched per-bin metrics when `NodePositionReport` exists and is non-empty
 - Heatmaps under `scenarios/analysis/figures/spatial_heatmaps/`
-- Reports under `scenarios/analysis/reports/spatial/` (methodology, denominator validation)
+- Reports under `scenarios/analysis/reports/spatial/`
 
-Wiki: [13-Spatial-Occupancy](13-Spatial-Occupancy). Spatial occupancy measures where nodes spend time on the map; it is **not** the same as contact connectivity.
+Wiki: [08-Spatial-Occupancy](08-Spatial-Occupancy). Spatial occupancy measures where nodes spend time on the map; it is **not** the same as contact connectivity.
+
+## Wiki family pages
+
+After simulations and spatial analysis, regenerate family documentation under `scenarios/.wiki-clone/`:
+
+```bash
+venv/bin/python scenarios/analysis/scripts/wiki_generate_family_pages.py --family 02_campus
+```
+
+Omit `--family` to process all environmental families (`02_campus` … `06_social`; pass `--family 01_urban` for urban). The script copies heatmaps to `assets/{family}/heatmaps/` and rebuilds tables from `manifest.csv`, `output_metrics.csv`, and `spatial_occupancy_metrics.csv`.
+
+**Typical chain:** sim (dual overlays) → `analyze_spatial_occupancy` → `wiki_generate_family_pages` → optional `run_analysis --phase output_metrics` to refresh routing KPIs in tables.
 
 ## Traffic profile validation
 
@@ -457,6 +545,17 @@ Interactive menu (optional): `python3 scenarios/analysis/analysis_menu.py`.
    python3 scenarios/analysis/scripts/validation/audit_settings.py --corpus-dir scenarios/corpus_v1
    ```
 
+8. **Family wiki documentation** (after sim + spatial):
+   ```bash
+   python3 scenarios/analysis/run_all_scenarios.py --corpus corpus_v1 --family 02_campus \
+     --extra-settings scenarios/analysis/overlays/routing_contact_reports_overrides.txt \
+     --extra-settings scenarios/analysis/overlays/spatial_occupancy_reports_overrides.txt \
+     --jobs 2 --timeout 21600
+   venv/bin/python scenarios/analysis/scripts/validation/analyze_spatial_occupancy.py \
+     --reports-dir reports --manifest scenarios/corpus_v1/manifest.csv --families 02_campus --zoom-mode roads
+   venv/bin/python scenarios/analysis/scripts/wiki_generate_family_pages.py --family 02_campus
+   ```
+
 ## Output folders
 
 | Path | Role |
@@ -479,8 +578,9 @@ Interactive menu (optional): `python3 scenarios/analysis/analysis_menu.py`.
 | **Overlay order** | Protocol overlay must come via `--extra-settings` **after** the scenario file; order matters when repeating flags. |
 | **Java heap** | Large scenarios: increase JVM memory in `one.sh` / compile settings if you see `OutOfMemoryError`. |
 | **Empty reports after timeout** | Runner kills the process; re-run that scenario or increase `--timeout`. |
+| **Empty `NodePositionReport.csv`** | Often a killed or incomplete run (0-byte file). Delete stale CSV or re-simulate; spatial analysis skips empty files but multi-metric timeseries replay may be incomplete. |
 
-## Reproducibility notes
+## Reproducibility notes {#reproducibility-notes}
 
 - Record git commit and use `--reproducibility-log` on batch runs when publishing results.
 - Hold constant: same `.settings`, same TP, same analysis window policy, same protocol overlay stack when comparing routers.

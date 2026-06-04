@@ -716,4 +716,4 @@ venv/bin/python scenarios/analysis/scripts/validation/analyze_spatial_occupancy.
 
 **Regenerate wiki tables** (filter `family == 01_urban` in manifest, merge `output_metrics.csv` and `spatial_occupancy_metrics.csv` by `scenario_name`).
 
-See also: [Traffic Profiles](06-Traffic-Profiles.md) · [Spatial Occupancy](13-Spatial-Occupancy.md) · [Scenario Families](05-Scenario-Families.md)
+See also: [Traffic Profiles](06-Traffic-Profiles.md) · [Spatial Occupancy](08-Spatial-Occupancy.md) · [Scenario Families](05-Scenario-Families.md)

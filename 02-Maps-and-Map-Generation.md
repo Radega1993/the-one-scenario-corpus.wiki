@@ -15,7 +15,7 @@ It covers the active benchmark trees:
 
 The corpus is a **synthetic benchmark**, not a collection of real-world mobility traces. Map choice is part of the experimental design: it must be documented and reproducible.
 
-**Related wiki pages:** [Home](Home) · [Installation](Installation) · [Usage](Usage) · [Scenario Families](05-Scenario-Families) · [Diversity Validation](Diversity-Validation) · [Reproducibility](Reproducibility)
+**Related wiki pages:** [Home](Home) · [Installation](03-Installation) · [Usage](04-Usage) · [Scenario Families](05-Scenario-Families) · [Diversity and Correlation](07-Diversity-and-Correlation-Demonstration) · [Spatial occupancy](08-Spatial-Occupancy)
 
 ---
 
@@ -78,12 +78,12 @@ Counts are the number of **distinct `.settings` files** with the given `MapBased
 
 | Map / dataset name | File path in settings | Scenario families | Scenario count | Movement models affected | `worldSize` (m) | Notes |
 |--------------------|----------------------|-------------------|---------------:|--------------------------|-----------------|-------|
-| HelsinkiDowntown | `data/HelsinkiDowntown/roads.wkt` | `01_urban` | 91 | WorkingDayMovement, BusMovement | 2093 × 1838 | **Paper-ready** — see [06-Urban-Family](06-Urban-Family.md) |
-| KumpulaCampus | `data/KumpulaCampus/roads.wkt` | `02_campus` | 78 | ShortestPathMapBasedMovement | 1524 × 1416 | **Paper-ready** — see [07-Campus-Family](07-Campus-Family.md) |
-| ManhattanMidtownGrid | `data/ManhattanMidtownGrid/roads.wkt` | `03_vehicles` | 65 | WorkingDayMovement, BusMovement, MapRouteMovement | 2500 × 2366 | **Paper-ready** — see [08-Vehicles-Family](08-Vehicles-Family.md) |
-| NuuksioSparseTrails | `data/NuuksioSparseTrails/roads.wkt` | `04_rural` | 156 | ShortestPathMapBasedMovement, ClusterMovement, MapRouteMovement | 2848 × 2945 | **Paper-ready** — see [09-Rural-Family](09-Rural-Family.md) |
-| HelsinkiDisrupted | `data/HelsinkiDisrupted/roads.wkt` | `05_disaster` | 117 | ShortestPathMapBasedMovement, ClusterMovement, MapRouteMovement | 2067 × 2206 | **Paper-ready** — see [10-Disaster-Family](10-Disaster-Family.md) |
-| KallioCommunityCompact | `data/KallioCommunityCompact/roads.wkt` | `06_social` | 78 | ShortestPathMapBasedMovement, ClusterMovement | 1458 × 1529 | **Paper-ready** — see [11-Social-Family](11-Social-Family.md) |
+| HelsinkiDowntown | `data/HelsinkiDowntown/roads.wkt` | `01_urban` | 84 | WorkingDayMovement, BusMovement | 2093 × 1838 | **Paper-ready** — see [09-Urban-Family](09-Urban-Family.md) |
+| KumpulaCampus | `data/KumpulaCampus/roads.wkt` | `02_campus` | 72 | ShortestPathMapBasedMovement | 1524 × 1416 | **Paper-ready** — see [10-Campus-Family](10-Campus-Family.md) |
+| ManhattanMidtownGrid | `data/ManhattanMidtownGrid/roads.wkt` | `03_vehicles` | 60 | WorkingDayMovement, BusMovement, MapRouteMovement | 2500 × 2366 | **Paper-ready** — see [11-Vehicles-Family](11-Vehicles-Family.md) |
+| NuuksioSparseTrails | `data/NuuksioSparseTrails/roads.wkt` | `04_rural` | 144 | ShortestPathMapBasedMovement, MapRouteMovement | 2848 × 2945 | **Paper-ready** — see [12-Rural-Family](12-Rural-Family.md) |
+| HelsinkiDisrupted | `data/HelsinkiDisrupted/roads.wkt` | `05_disaster` | 108 | ShortestPathMapBasedMovement, MapRouteMovement | 2067 × 2206 | **Paper-ready** — see [13-Disaster-Family](13-Disaster-Family.md) |
+| KallioCommunityCompact | `data/KallioCommunityCompact/roads.wkt` | `06_social` | 72 | ShortestPathMapBasedMovement, MapRouteMovement | 1458 × 1529 | **Paper-ready** — see [14-Social-Family](14-Social-Family.md) |
 | ControlCompactGrid | `data/ControlCompactGrid/roads.wkt` | `07_stress_controls` | 30 | ShortestPathMapBasedMovement | 2000 × 1700 | Synthetic grid; **stress lab only** |
 
 **Count breakdown:** 45 base scenarios + 540 `corpus_v1` TP variants + 30 `stress_controls` = **615**. Each environmental family has 7–12 base scenarios × 12 traffic profiles (TP01–TP12) in `corpus_v1/`.
@@ -188,7 +188,7 @@ Coverage is road length divided by `worldSize` area; **low coverage is expected*
 | `06_social` | KallioCommunityCompact | OSM compact residential neighbourhood | ShortestPathMapBasedMovement, ClusterMovement | Compact dense neighbourhood suitable for community clusters, repeated local contacts and social mixing | **Paper-ready** |
 | `07_stress_controls` | ControlCompactGrid | Synthetic grid | ShortestPathMapBasedMovement | Controlled artificial topology used to isolate protocol stress behaviour; not part of the environmental corpus | **Stress/control only** |
 
-Family detail pages: [06-Urban-Family](06-Urban-Family.md) · [07-Campus-Family](07-Campus-Family.md) · [08-Vehicles-Family](08-Vehicles-Family.md) · [09-Rural-Family](09-Rural-Family.md) · [10-Disaster-Family](10-Disaster-Family.md) · [11-Social-Family](11-Social-Family.md) · [12-Stress-Controls-Family](12-Stress-Controls-Family.md)
+Family detail pages: [09-Urban-Family](09-Urban-Family.md) · [10-Campus-Family](10-Campus-Family.md) · [11-Vehicles-Family](11-Vehicles-Family.md) · [12-Rural-Family](12-Rural-Family.md) · [13-Disaster-Family](13-Disaster-Family.md) · [14-Social-Family](14-Social-Family.md) · [15-Stress-Controls-Family](15-Stress-Controls-Family.md)
 
 ### Summary (family → map → type)
 
@@ -322,7 +322,7 @@ Maps define the **spatial domain** for movement and for post-processing of `Spat
 
 When comparing families, use **road-cell coverage** together with map span and traffic profile, not `coverage_world_pct` alone.
 
-See: [13-Spatial-Occupancy](13-Spatial-Occupancy) and useful simulation time documentation under `scenarios/analysis/reports/validation/`.
+See: [08-Spatial-Occupancy](08-Spatial-Occupancy) and useful simulation time documentation under `scenarios/analysis/reports/validation/`.
 
 ---
 

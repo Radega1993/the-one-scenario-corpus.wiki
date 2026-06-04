@@ -214,4 +214,4 @@ Default timeout per scenario: 7200 s (2 h); see `--timeout` in `--help`.
 - [ ] (Optional) Wiki map PNGs present in `scenarios/.wiki-clone/assets/maps/`
 - [ ] (Optional) Analysis scripts run from `scenarios/analysis/` with venv active
 
-For full benchmark regeneration and paper figures, see [Reproducibility](Reproducibility) when that page is available.
+For full benchmark regeneration and paper figures, see [Usage — Reproducibility notes](04-Usage#reproducibility-notes).

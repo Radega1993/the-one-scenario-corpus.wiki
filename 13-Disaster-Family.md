@@ -854,4 +854,4 @@ venv/bin/python scenarios/analysis/scripts/validation/analyze_spatial_occupancy.
 
 **Regenerate this wiki page:** `venv/bin/python scenarios/analysis/scripts/wiki_generate_family_pages.py --family 05_disaster`
 
-See also: [Traffic Profiles](06-Traffic-Profiles.md) · [Spatial Occupancy](13-Spatial-Occupancy.md) · [Scenario Families](05-Scenario-Families.md)
+See also: [Traffic Profiles](06-Traffic-Profiles.md) · [Spatial Occupancy](08-Spatial-Occupancy.md) · [Scenario Families](05-Scenario-Families.md)
