@@ -13,7 +13,7 @@ The disaster family models **disrupted urban response**: shelter areas, partitio
 | Family ID | `05_disaster` |
 | Map | `HelsinkiDisrupted` |
 | Map type | OSM industrial / disrupted urban area |
-| `worldSize` | 1711 × 1874 m |
+| `worldSize` | 2067 × 2206 m |
 | Main movement models | ShortestPathMapBasedMovement, MapRouteMovement |
 | Corpus role | Environmental corpus |
 
@@ -89,18 +89,18 @@ Shelter areas with civilians + emergency/mule MapRoute carriers.
 
 | Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
 |----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
-| `D1_ShelterHotspots_EmergencyMobility__TP01_Baseline` | TP01 | 80 | 7200 | nan | nan | — | — | — | — | — |
-| `D1_ShelterHotspots_EmergencyMobility__TP02_LowLoad` | TP02 | 80 | 21600 | nan | nan | — | — | — | — | — |
-| `D1_ShelterHotspots_EmergencyMobility__TP03_ManySmall` | TP03 | 80 | 7200 | nan | nan | — | — | — | — | — |
-| `D1_ShelterHotspots_EmergencyMobility__TP04_FewLarge` | TP04 | 80 | 14400 | nan | nan | — | — | — | — | — |
-| `D1_ShelterHotspots_EmergencyMobility__TP05_CriticalTTL` | TP05 | 80 | 5 | nan | nan | — | — | — | — | — |
-| `D1_ShelterHotspots_EmergencyMobility__TP06_OneToMany` | TP06 | 80 | 7200 | nan | nan | — | — | — | — | — |
-| `D1_ShelterHotspots_EmergencyMobility__TP07_BurstWindow` | TP07 | 80 | 7200 | nan | nan | — | — | — | — | — |
-| `D1_ShelterHotspots_EmergencyMobility__TP08_HubTarget` | TP08 | 80 | 7200 | nan | nan | — | — | — | — | — |
-| `D1_ShelterHotspots_EmergencyMobility__TP09_Bimodal` | TP09 | 80 | 7200 | nan | nan | — | — | — | — | — |
-| `D1_ShelterHotspots_EmergencyMobility__TP10_Storm` | TP10 | 80 | 60 | nan | nan | — | — | — | — | — |
-| `D1_ShelterHotspots_EmergencyMobility__TP11_ManyToOne` | TP11 | 80 | 7200 | nan | nan | — | — | — | — | — |
-| `D1_ShelterHotspots_EmergencyMobility__TP12_GroupToGroup` | TP12 | 80 | 7200 | nan | nan | — | — | — | — | — |
+| `D1_ShelterHotspots_EmergencyMobility__TP01_Baseline` | TP01 | 80 | 7200 | 60, 120 | 50k, 150k | 0.8580 | 2301.3 | 77.7 | 0.00 | 89.08 |
+| `D1_ShelterHotspots_EmergencyMobility__TP02_LowLoad` | TP02 | 80 | 21600 | 300, 600 | 10k, 100k | 0.8333 | 2249.3 | 81.0 | 0.00 | 89.08 |
+| `D1_ShelterHotspots_EmergencyMobility__TP03_ManySmall` | TP03 | 80 | 7200 | 10, 30 | 1k, 10k | 0.8479 | 2403.8 | 78.1 | 0.00 | 89.01 |
+| `D1_ShelterHotspots_EmergencyMobility__TP04_FewLarge` | TP04 | 80 | 14400 | 180, 300 | 500k, 2M | 0.5642 | 3128.0 | 773.9 | 420.27 | 89.08 |
+| `D1_ShelterHotspots_EmergencyMobility__TP05_CriticalTTL` | TP05 | 80 | 5 | 60, 120 | 10k, 100k | 0.0206 | 149.9 | 58.8 | 2.20 | 89.08 |
+| `D1_ShelterHotspots_EmergencyMobility__TP06_OneToMany` | TP06 | 80 | 7200 | 30, 60 | 10k, 100k | 0.8969 | 2421.6 | 86.8 | 9.63 | 90.61 |
+| `D1_ShelterHotspots_EmergencyMobility__TP07_BurstWindow` | TP07 | 80 | 7200 | 5, 15 | 50k, 150k | 0.9093 | 2392.4 | 78.2 | 0.00 | 89.74 |
+| `D1_ShelterHotspots_EmergencyMobility__TP08_HubTarget` | TP08 | 80 | 7200 | 30, 60 | 50k, 150k | 0.7897 | 2776.0 | 488.9 | 346.83 | 90.61 |
+| `D1_ShelterHotspots_EmergencyMobility__TP09_Bimodal` | TP09 | 80 | 7200 | 60, 120 | 10k, 50k | 0.6048 | 3710.8 | 635.8 | 364.96 | 88.65 |
+| `D1_ShelterHotspots_EmergencyMobility__TP10_Storm` | TP10 | 80 | 60 | 5, 10 | 100k, 500k | 0.5767 | 2170.3 | 80.3 | 46.08 | 89.01 |
+| `D1_ShelterHotspots_EmergencyMobility__TP11_ManyToOne` | TP11 | 80 | 7200 | 30, 60 | 10k, 100k | 0.8763 | 2458.8 | 75.6 | 0.00 | 90.61 |
+| `D1_ShelterHotspots_EmergencyMobility__TP12_GroupToGroup` | TP12 | 80 | 7200 | 60, 120 | 50k, 150k | 0.9489 | 2389.4 | 73.7 | 0.00 | 89.37 |
 
 ### Spatial heatmaps
 
@@ -170,18 +170,18 @@ Partitioned groups with mule bridge narrative.
 
 | Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
 |----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
-| `D2_PartitionedCity_MuleBridge__TP01_Baseline` | TP01 | 71 | 7200 | 60, 120 | 50k, 150k | 0.8214 | 4159.9 | 68.1 | 0.00 | 37.66 |
-| `D2_PartitionedCity_MuleBridge__TP02_LowLoad` | TP02 | 71 | 21600 | 300, 600 | 10k, 100k | 0.6947 | 3960.0 | 69.2 | 0.00 | 39.02 |
-| `D2_PartitionedCity_MuleBridge__TP03_ManySmall` | TP03 | 71 | 7200 | 10, 30 | 1k, 10k | 0.5429 | 1421.3 | 69.5 | 0.00 | 38.63 |
-| `D2_PartitionedCity_MuleBridge__TP04_FewLarge` | TP04 | 71 | 14400 | 180, 300 | 500k, 2M | 0.4286 | 4905.9 | 1381.2 | 577.91 | 39.61 |
-| `D2_PartitionedCity_MuleBridge__TP05_CriticalTTL` | TP05 | 71 | 5 | 60, 120 | 10k, 100k | 0.0513 | 159.6 | 66.0 | 4.38 | 37.66 |
-| `D2_PartitionedCity_MuleBridge__TP06_OneToMany` | TP06 | 71 | 7200 | 30, 60 | 10k, 100k | 0.4897 | 727.2 | 152.4 | 42.54 | 39.51 |
-| `D2_PartitionedCity_MuleBridge__TP07_BurstWindow` | TP07 | 71 | 7200 | 5, 15 | 50k, 150k | 0.6845 | 3191.2 | 67.2 | 0.00 | 40.29 |
-| `D2_PartitionedCity_MuleBridge__TP08_HubTarget` | TP08 | 71 | 7200 | 30, 60 | 50k, 150k | 0.4402 | 750.8 | 178.8 | 46.43 | 39.51 |
-| `D2_PartitionedCity_MuleBridge__TP09_Bimodal` | TP09 | 71 | 7200 | 60, 120 | 10k, 50k | 0.4072 | 1196.4 | 1330.4 | 525.80 | 40.59 |
-| `D2_PartitionedCity_MuleBridge__TP10_Storm` | TP10 | 71 | 60 | 5, 10 | 100k, 500k | 0.4464 | 950.6 | 217.8 | 96.49 | 40.98 |
-| `D2_PartitionedCity_MuleBridge__TP11_ManyToOne` | TP11 | 71 | 7200 | 30, 60 | 10k, 100k | 0.5031 | 747.9 | 66.3 | 0.00 | 39.51 |
-| `D2_PartitionedCity_MuleBridge__TP12_GroupToGroup` | TP12 | 71 | 7200 | 60, 120 | 50k, 150k | 0.7832 | 14915.0 | 77.6 | 0.00 | 39.71 |
+| `D2_PartitionedCity_MuleBridge__TP01_Baseline` | TP01 | 71 | 7200 | 60, 120 | 50k, 150k | 0.5010 | 602.9 | 66.9 | 0.00 | 31.59 |
+| `D2_PartitionedCity_MuleBridge__TP02_LowLoad` | TP02 | 71 | 21600 | 300, 600 | 10k, 100k | 0.4842 | 605.7 | 69.8 | 0.00 | 30.42 |
+| `D2_PartitionedCity_MuleBridge__TP03_ManySmall` | TP03 | 71 | 7200 | 10, 30 | 1k, 10k | 0.4801 | 581.1 | 69.9 | 0.00 | 29.77 |
+| `D2_PartitionedCity_MuleBridge__TP04_FewLarge` | TP04 | 71 | 14400 | 180, 300 | 500k, 2M | 0.3791 | 867.1 | 2147.0 | 800.09 | 30.35 |
+| `D2_PartitionedCity_MuleBridge__TP05_CriticalTTL` | TP05 | 71 | 5 | 60, 120 | 10k, 100k | 0.0903 | 161.3 | 57.7 | 6.21 | 31.59 |
+| `D2_PartitionedCity_MuleBridge__TP06_OneToMany` | TP06 | 71 | 7200 | 30, 60 | 10k, 100k | 0.4918 | 623.2 | 180.5 | 56.68 | 31.59 |
+| `D2_PartitionedCity_MuleBridge__TP07_BurstWindow` | TP07 | 71 | 7200 | 5, 15 | 50k, 150k | 0.4866 | 558.6 | 69.9 | 0.00 | 31.00 |
+| `D2_PartitionedCity_MuleBridge__TP08_HubTarget` | TP08 | 71 | 7200 | 30, 60 | 50k, 150k | 0.4381 | 552.2 | 199.0 | 54.79 | 31.59 |
+| `D2_PartitionedCity_MuleBridge__TP09_Bimodal` | TP09 | 71 | 7200 | 60, 120 | 10k, 50k | 0.4175 | 901.0 | 1614.9 | 659.55 | 32.46 |
+| `D2_PartitionedCity_MuleBridge__TP10_Storm` | TP10 | 71 | 60 | 5, 10 | 100k, 500k | 0.4442 | 766.6 | 306.5 | 135.42 | 31.66 |
+| `D2_PartitionedCity_MuleBridge__TP11_ManyToOne` | TP11 | 71 | 7200 | 30, 60 | 10k, 100k | 0.4959 | 627.1 | 67.5 | 0.00 | 31.59 |
+| `D2_PartitionedCity_MuleBridge__TP12_GroupToGroup` | TP12 | 71 | 7200 | 60, 120 | 50k, 150k | 0.0000 | nan | nan | 0.00 | 31.59 |
 
 ### Spatial heatmaps
 
@@ -251,18 +251,18 @@ Erratic SPMM after disruption.
 
 | Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
 |----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
-| `D3_Aftershock_ErraticMobility__TP01_Baseline` | TP01 | 54 | 7200 | 60, 120 | 50k, 150k | 0.9427 | 2603.4 | 51.9 | 0.00 | 88.20 |
-| `D3_Aftershock_ErraticMobility__TP02_LowLoad` | TP02 | 54 | 21600 | 300, 600 | 10k, 100k | 0.9175 | 2644.8 | 53.0 | 0.00 | 88.20 |
-| `D3_Aftershock_ErraticMobility__TP03_ManySmall` | TP03 | 54 | 7200 | 10, 30 | 1k, 10k | 0.9270 | 3037.6 | 51.7 | 0.00 | 88.20 |
-| `D3_Aftershock_ErraticMobility__TP04_FewLarge` | TP04 | 54 | 14400 | 180, 300 | 500k, 2M | 0.6851 | 3863.4 | 222.5 | 141.85 | 88.20 |
-| `D3_Aftershock_ErraticMobility__TP05_CriticalTTL` | TP05 | 54 | 5 | 60, 120 | 10k, 100k | 0.0204 | 133.6 | 36.1 | 1.73 | 88.20 |
-| `D3_Aftershock_ErraticMobility__TP06_OneToMany` | TP06 | 54 | 7200 | 30, 60 | 10k, 100k | 0.9443 | 2560.8 | 55.5 | 4.45 | 88.20 |
-| `D3_Aftershock_ErraticMobility__TP07_BurstWindow` | TP07 | 54 | 7200 | 5, 15 | 50k, 150k | 1.0000 | 3153.7 | 52.0 | 0.00 | 88.29 |
-| `D3_Aftershock_ErraticMobility__TP08_HubTarget` | TP08 | 54 | 7200 | 30, 60 | 50k, 150k | 0.8351 | 3251.4 | 184.3 | 127.61 | 88.20 |
-| `D3_Aftershock_ErraticMobility__TP09_Bimodal` | TP09 | 54 | 7200 | 60, 120 | 10k, 50k | 0.6934 | 4566.5 | 179.6 | 110.38 | 88.20 |
-| `D3_Aftershock_ErraticMobility__TP10_Storm` | TP10 | 54 | 60 | 5, 10 | 100k, 500k | 0.4528 | 2179.3 | 33.4 | 15.62 | 87.71 |
-| `D3_Aftershock_ErraticMobility__TP11_ManyToOne` | TP11 | 54 | 7200 | 30, 60 | 10k, 100k | 0.9433 | 2727.0 | 57.0 | 6.48 | 88.20 |
-| `D3_Aftershock_ErraticMobility__TP12_GroupToGroup` | TP12 | 54 | 7200 | 60, 120 | 50k, 150k | 0.9346 | 2745.4 | 52.6 | 0.00 | 88.29 |
+| `D3_Aftershock_ErraticMobility__TP01_Baseline` | TP01 | 54 | 7200 | 60, 120 | 50k, 150k | 0.9427 | 2603.4 | 51.9 | 0.00 | 84.21 |
+| `D3_Aftershock_ErraticMobility__TP02_LowLoad` | TP02 | 54 | 21600 | 300, 600 | 10k, 100k | 0.9175 | 2644.8 | 53.0 | 0.00 | 84.21 |
+| `D3_Aftershock_ErraticMobility__TP03_ManySmall` | TP03 | 54 | 7200 | 10, 30 | 1k, 10k | 0.9270 | 3037.6 | 51.7 | 0.00 | 84.21 |
+| `D3_Aftershock_ErraticMobility__TP04_FewLarge` | TP04 | 54 | 14400 | 180, 300 | 500k, 2M | 0.6851 | 3863.4 | 222.5 | 141.85 | 84.21 |
+| `D3_Aftershock_ErraticMobility__TP05_CriticalTTL` | TP05 | 54 | 5 | 60, 120 | 10k, 100k | 0.0204 | 133.6 | 36.1 | 1.73 | 84.21 |
+| `D3_Aftershock_ErraticMobility__TP06_OneToMany` | TP06 | 54 | 7200 | 30, 60 | 10k, 100k | 0.9443 | 2560.8 | 55.5 | 4.45 | 84.21 |
+| `D3_Aftershock_ErraticMobility__TP07_BurstWindow` | TP07 | 54 | 7200 | 5, 15 | 50k, 150k | 1.0000 | 3153.7 | 52.0 | 0.00 | 84.50 |
+| `D3_Aftershock_ErraticMobility__TP08_HubTarget` | TP08 | 54 | 7200 | 30, 60 | 50k, 150k | 0.8351 | 3251.4 | 184.3 | 127.61 | 84.21 |
+| `D3_Aftershock_ErraticMobility__TP09_Bimodal` | TP09 | 54 | 7200 | 60, 120 | 10k, 50k | 0.6934 | 4566.5 | 179.6 | 110.38 | 84.21 |
+| `D3_Aftershock_ErraticMobility__TP10_Storm` | TP10 | 54 | 60 | 5, 10 | 100k, 500k | 0.4528 | 2179.3 | 33.4 | 15.62 | 84.28 |
+| `D3_Aftershock_ErraticMobility__TP11_ManyToOne` | TP11 | 54 | 7200 | 30, 60 | 10k, 100k | 0.9433 | 2727.0 | 57.0 | 6.48 | 84.21 |
+| `D3_Aftershock_ErraticMobility__TP12_GroupToGroup` | TP12 | 54 | 7200 | 60, 120 | 50k, 150k | 0.9346 | 2745.4 | 52.6 | 0.00 | 84.86 |
 
 ### Spatial heatmaps
 
@@ -332,18 +332,18 @@ Two mobility classes (triage priority).
 
 | Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
 |----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
-| `D4_MedicalTriage_TwoClasses__TP01_Baseline` | TP01 | 50 | 7200 | 60, 120 | 50k, 150k | 0.9412 | 2766.4 | 48.0 | 0.00 | 88.49 |
-| `D4_MedicalTriage_TwoClasses__TP02_LowLoad` | TP02 | 50 | 21600 | 300, 600 | 10k, 100k | 0.9167 | 3049.9 | 49.2 | 0.00 | 88.00 |
-| `D4_MedicalTriage_TwoClasses__TP03_ManySmall` | TP03 | 50 | 7200 | 10, 30 | 1k, 10k | 0.9362 | 2772.2 | 48.0 | 0.00 | 88.00 |
-| `D4_MedicalTriage_TwoClasses__TP04_FewLarge` | TP04 | 50 | 14400 | 180, 300 | 500k, 2M | 0.6243 | 4179.9 | 327.9 | 194.48 | 88.00 |
-| `D4_MedicalTriage_TwoClasses__TP05_CriticalTTL` | TP05 | 50 | 5 | 60, 120 | 10k, 100k | 0.0084 | 169.6 | 85.2 | 1.71 | 88.49 |
-| `D4_MedicalTriage_TwoClasses__TP06_OneToMany` | TP06 | 50 | 7200 | 30, 60 | 10k, 100k | 0.9392 | 2540.7 | 62.7 | 14.48 | 87.80 |
-| `D4_MedicalTriage_TwoClasses__TP07_BurstWindow` | TP07 | 50 | 7200 | 5, 15 | 50k, 150k | 1.0000 | 2877.5 | 48.0 | 0.00 | 88.59 |
-| `D4_MedicalTriage_TwoClasses__TP08_HubTarget` | TP08 | 50 | 7200 | 30, 60 | 50k, 150k | 0.8309 | 2881.1 | 231.8 | 168.40 | 87.80 |
-| `D4_MedicalTriage_TwoClasses__TP09_Bimodal` | TP09 | 50 | 7200 | 60, 120 | 10k, 50k | 0.6637 | 3940.6 | 253.2 | 156.52 | 88.49 |
-| `D4_MedicalTriage_TwoClasses__TP10_Storm` | TP10 | 50 | 60 | 5, 10 | 100k, 500k | 0.5272 | 2165.8 | 40.6 | 21.77 | 88.39 |
-| `D4_MedicalTriage_TwoClasses__TP11_ManyToOne` | TP11 | 50 | 7200 | 30, 60 | 10k, 100k | 0.9258 | 2354.1 | 62.6 | 14.26 | 87.80 |
-| `D4_MedicalTriage_TwoClasses__TP12_GroupToGroup` | TP12 | 50 | 7200 | 60, 120 | 50k, 150k | 0.9468 | 2530.0 | 47.9 | 0.00 | 88.00 |
+| `D4_MedicalTriage_TwoClasses__TP01_Baseline` | TP01 | 50 | 7200 | 60, 120 | 50k, 150k | 0.9412 | 2766.4 | 48.0 | 0.00 | 86.03 |
+| `D4_MedicalTriage_TwoClasses__TP02_LowLoad` | TP02 | 50 | 21600 | 300, 600 | 10k, 100k | 0.9167 | 3049.9 | 49.2 | 0.00 | 85.66 |
+| `D4_MedicalTriage_TwoClasses__TP03_ManySmall` | TP03 | 50 | 7200 | 10, 30 | 1k, 10k | 0.9362 | 2772.2 | 48.0 | 0.00 | 85.66 |
+| `D4_MedicalTriage_TwoClasses__TP04_FewLarge` | TP04 | 50 | 14400 | 180, 300 | 500k, 2M | 0.6243 | 4179.9 | 327.9 | 194.48 | 85.66 |
+| `D4_MedicalTriage_TwoClasses__TP05_CriticalTTL` | TP05 | 50 | 5 | 60, 120 | 10k, 100k | 0.0084 | 169.6 | 85.2 | 1.71 | 86.03 |
+| `D4_MedicalTriage_TwoClasses__TP06_OneToMany` | TP06 | 50 | 7200 | 30, 60 | 10k, 100k | 0.9392 | 2540.7 | 62.7 | 14.48 | 86.32 |
+| `D4_MedicalTriage_TwoClasses__TP07_BurstWindow` | TP07 | 50 | 7200 | 5, 15 | 50k, 150k | 1.0000 | 2877.5 | 48.0 | 0.00 | 86.46 |
+| `D4_MedicalTriage_TwoClasses__TP08_HubTarget` | TP08 | 50 | 7200 | 30, 60 | 50k, 150k | 0.8309 | 2881.1 | 231.8 | 168.40 | 86.32 |
+| `D4_MedicalTriage_TwoClasses__TP09_Bimodal` | TP09 | 50 | 7200 | 60, 120 | 10k, 50k | 0.6637 | 3940.6 | 253.2 | 156.52 | 86.03 |
+| `D4_MedicalTriage_TwoClasses__TP10_Storm` | TP10 | 50 | 60 | 5, 10 | 100k, 500k | 0.5272 | 2165.8 | 40.6 | 21.77 | 85.95 |
+| `D4_MedicalTriage_TwoClasses__TP11_ManyToOne` | TP11 | 50 | 7200 | 30, 60 | 10k, 100k | 0.9258 | 2354.1 | 62.6 | 14.26 | 86.32 |
+| `D4_MedicalTriage_TwoClasses__TP12_GroupToGroup` | TP12 | 50 | 7200 | 60, 120 | 50k, 150k | 0.9468 | 2530.0 | 47.9 | 0.00 | 85.66 |
 
 ### Spatial heatmaps
 
@@ -413,18 +413,18 @@ Fast UAV on `A_emergency_route.wkt` + slower civilians.
 
 | Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
 |----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
-| `D5_UAVMule_FastRoute_HelsinkiDisrupted__TP01_Baseline` | TP01 | 62 | 7200 | 60, 120 | 50k, 150k | 0.3841 | 290.4 | 61.3 | 0.00 | 93.27 |
-| `D5_UAVMule_FastRoute_HelsinkiDisrupted__TP02_LowLoad` | TP02 | 62 | 21600 | 300, 600 | 10k, 100k | 0.3579 | 262.4 | 62.2 | 0.00 | 93.17 |
-| `D5_UAVMule_FastRoute_HelsinkiDisrupted__TP03_ManySmall` | TP03 | 62 | 7200 | 10, 30 | 1k, 10k | 0.3989 | 299.1 | 59.2 | 0.00 | 91.80 |
-| `D5_UAVMule_FastRoute_HelsinkiDisrupted__TP04_FewLarge` | TP04 | 62 | 14400 | 180, 300 | 500k, 2M | 0.2818 | 503.8 | 7484.0 | 2095.91 | 92.39 |
-| `D5_UAVMule_FastRoute_HelsinkiDisrupted__TP05_CriticalTTL` | TP05 | 62 | 5 | 60, 120 | 10k, 100k | 0.2129 | 72.5 | 66.7 | 15.16 | 93.27 |
-| `D5_UAVMule_FastRoute_HelsinkiDisrupted__TP06_OneToMany` | TP06 | 62 | 7200 | 30, 60 | 10k, 100k | 0.1381 | 719.9 | 512.1 | 62.56 | 92.98 |
-| `D5_UAVMule_FastRoute_HelsinkiDisrupted__TP07_BurstWindow` | TP07 | 62 | 7200 | 5, 15 | 50k, 150k | 0.3722 | 342.5 | 63.6 | 0.00 | 94.15 |
-| `D5_UAVMule_FastRoute_HelsinkiDisrupted__TP08_HubTarget` | TP08 | 62 | 7200 | 30, 60 | 50k, 150k | 0.3299 | 346.9 | 639.3 | 187.64 | 92.98 |
-| `D5_UAVMule_FastRoute_HelsinkiDisrupted__TP09_Bimodal` | TP09 | 62 | 7200 | 60, 120 | 10k, 50k | 0.3397 | 694.8 | 5998.3 | 2021.76 | 92.39 |
-| `D5_UAVMule_FastRoute_HelsinkiDisrupted__TP10_Storm` | TP10 | 62 | 60 | 5, 10 | 100k, 500k | 0.3455 | 525.2 | 674.2 | 232.70 | 94.05 |
-| `D5_UAVMule_FastRoute_HelsinkiDisrupted__TP11_ManyToOne` | TP11 | 62 | 7200 | 30, 60 | 10k, 100k | 0.1237 | 727.9 | 199.6 | 0.00 | 92.98 |
-| `D5_UAVMule_FastRoute_HelsinkiDisrupted__TP12_GroupToGroup` | TP12 | 62 | 7200 | 60, 120 | 50k, 150k | 0.4908 | 450.0 | 46.9 | 0.00 | 91.90 |
+| `D5_UAVMule_FastRoute_HelsinkiDisrupted__TP01_Baseline` | TP01 | 62 | 7200 | 60, 120 | 50k, 150k | 0.9729 | 1113.2 | 60.0 | 0.00 | 90.68 |
+| `D5_UAVMule_FastRoute_HelsinkiDisrupted__TP02_LowLoad` | TP02 | 62 | 21600 | 300, 600 | 10k, 100k | 0.9684 | 1149.3 | 60.3 | 0.00 | 89.96 |
+| `D5_UAVMule_FastRoute_HelsinkiDisrupted__TP03_ManySmall` | TP03 | 62 | 7200 | 10, 30 | 1k, 10k | 0.9706 | 1201.3 | 60.0 | 0.00 | 89.01 |
+| `D5_UAVMule_FastRoute_HelsinkiDisrupted__TP04_FewLarge` | TP04 | 62 | 14400 | 180, 300 | 500k, 2M | 0.7956 | 1866.8 | 431.9 | 329.49 | 89.59 |
+| `D5_UAVMule_FastRoute_HelsinkiDisrupted__TP05_CriticalTTL` | TP05 | 62 | 5 | 60, 120 | 10k, 100k | 0.0522 | 154.3 | 46.3 | 3.41 | 90.68 |
+| `D5_UAVMule_FastRoute_HelsinkiDisrupted__TP06_OneToMany` | TP06 | 62 | 7200 | 30, 60 | 10k, 100k | 0.9742 | 1161.6 | 84.9 | 26.62 | 91.41 |
+| `D5_UAVMule_FastRoute_HelsinkiDisrupted__TP07_BurstWindow` | TP07 | 62 | 7200 | 5, 15 | 50k, 150k | 1.0000 | 1279.6 | 60.0 | 0.00 | 92.29 |
+| `D5_UAVMule_FastRoute_HelsinkiDisrupted__TP08_HubTarget` | TP08 | 62 | 7200 | 30, 60 | 50k, 150k | 0.8990 | 1640.4 | 366.9 | 298.80 | 91.41 |
+| `D5_UAVMule_FastRoute_HelsinkiDisrupted__TP09_Bimodal` | TP09 | 62 | 7200 | 60, 120 | 10k, 50k | 0.7979 | 2160.1 | 383.9 | 287.74 | 90.39 |
+| `D5_UAVMule_FastRoute_HelsinkiDisrupted__TP10_Storm` | TP10 | 62 | 60 | 5, 10 | 100k, 500k | 0.7931 | 1884.7 | 50.5 | 40.01 | 90.47 |
+| `D5_UAVMule_FastRoute_HelsinkiDisrupted__TP11_ManyToOne` | TP11 | 62 | 7200 | 30, 60 | 10k, 100k | 0.9629 | 1140.8 | 95.3 | 36.67 | 91.41 |
+| `D5_UAVMule_FastRoute_HelsinkiDisrupted__TP12_GroupToGroup` | TP12 | 62 | 7200 | 60, 120 | 50k, 150k | 0.9877 | 723.1 | 59.2 | 0.00 | 89.08 |
 
 ### Spatial heatmaps
 
@@ -494,18 +494,18 @@ Critical messages with 5–10 minute TTL.
 
 | Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
 |----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
-| `D6_ShortTtlCritical_5to10min__TP01_Baseline` | TP01 | 54 | 7200 | 60, 120 | 50k, 150k | 0.9503 | 739.3 | 51.8 | 0.00 | 81.07 |
-| `D6_ShortTtlCritical_5to10min__TP02_LowLoad` | TP02 | 54 | 21600 | 300, 600 | 10k, 100k | 0.9688 | 864.4 | 51.5 | 0.00 | 81.07 |
-| `D6_ShortTtlCritical_5to10min__TP03_ManySmall` | TP03 | 54 | 7200 | 10, 30 | 1k, 10k | 0.9427 | 752.6 | 52.1 | 0.00 | 82.54 |
-| `D6_ShortTtlCritical_5to10min__TP04_FewLarge` | TP04 | 54 | 14400 | 180, 300 | 500k, 2M | 0.8000 | 929.4 | 599.2 | 448.80 | 81.07 |
-| `D6_ShortTtlCritical_5to10min__TP05_CriticalTTL` | TP05 | 54 | 5 | 60, 120 | 10k, 100k | 0.1553 | 162.2 | 34.8 | 6.31 | 81.07 |
-| `D6_ShortTtlCritical_5to10min__TP06_OneToMany` | TP06 | 54 | 7200 | 30, 60 | 10k, 100k | 0.9508 | 729.3 | 52.2 | 0.00 | 81.07 |
-| `D6_ShortTtlCritical_5to10min__TP07_BurstWindow` | TP07 | 54 | 7200 | 5, 15 | 50k, 150k | 1.0000 | 817.1 | 52.0 | 0.00 | 81.07 |
-| `D6_ShortTtlCritical_5to10min__TP08_HubTarget` | TP08 | 54 | 7200 | 30, 60 | 50k, 150k | 0.9508 | 691.9 | 51.6 | 0.00 | 81.07 |
-| `D6_ShortTtlCritical_5to10min__TP09_Bimodal` | TP09 | 54 | 7200 | 60, 120 | 10k, 50k | 0.8177 | 869.2 | 480.4 | 360.10 | 81.07 |
-| `D6_ShortTtlCritical_5to10min__TP10_Storm` | TP10 | 54 | 60 | 5, 10 | 100k, 500k | 0.6781 | 1084.7 | 213.1 | 141.81 | 82.63 |
-| `D6_ShortTtlCritical_5to10min__TP11_ManyToOne` | TP11 | 54 | 7200 | 30, 60 | 10k, 100k | 0.9446 | 713.8 | 51.8 | 0.00 | 81.07 |
-| `D6_ShortTtlCritical_5to10min__TP12_GroupToGroup` | TP12 | 54 | 7200 | 60, 120 | 50k, 150k | 0.9308 | 725.9 | 53.2 | 0.00 | 81.07 |
+| `D6_ShortTtlCritical_5to10min__TP01_Baseline` | TP01 | 54 | 7200 | 60, 120 | 50k, 150k | 0.9503 | 739.3 | 51.8 | 0.00 | 77.00 |
+| `D6_ShortTtlCritical_5to10min__TP02_LowLoad` | TP02 | 54 | 21600 | 300, 600 | 10k, 100k | 0.9688 | 864.4 | 51.5 | 0.00 | 77.00 |
+| `D6_ShortTtlCritical_5to10min__TP03_ManySmall` | TP03 | 54 | 7200 | 10, 30 | 1k, 10k | 0.9427 | 752.6 | 52.1 | 0.00 | 79.33 |
+| `D6_ShortTtlCritical_5to10min__TP04_FewLarge` | TP04 | 54 | 14400 | 180, 300 | 500k, 2M | 0.8000 | 929.4 | 599.2 | 448.80 | 77.00 |
+| `D6_ShortTtlCritical_5to10min__TP05_CriticalTTL` | TP05 | 54 | 5 | 60, 120 | 10k, 100k | 0.1553 | 162.2 | 34.8 | 6.31 | 77.00 |
+| `D6_ShortTtlCritical_5to10min__TP06_OneToMany` | TP06 | 54 | 7200 | 30, 60 | 10k, 100k | 0.9508 | 729.3 | 52.2 | 0.00 | 77.00 |
+| `D6_ShortTtlCritical_5to10min__TP07_BurstWindow` | TP07 | 54 | 7200 | 5, 15 | 50k, 150k | 1.0000 | 817.1 | 52.0 | 0.00 | 77.00 |
+| `D6_ShortTtlCritical_5to10min__TP08_HubTarget` | TP08 | 54 | 7200 | 30, 60 | 50k, 150k | 0.9508 | 691.9 | 51.6 | 0.00 | 77.00 |
+| `D6_ShortTtlCritical_5to10min__TP09_Bimodal` | TP09 | 54 | 7200 | 60, 120 | 10k, 50k | 0.8177 | 869.2 | 480.4 | 360.10 | 77.00 |
+| `D6_ShortTtlCritical_5to10min__TP10_Storm` | TP10 | 54 | 60 | 5, 10 | 100k, 500k | 0.6781 | 1084.7 | 213.1 | 141.81 | 78.82 |
+| `D6_ShortTtlCritical_5to10min__TP11_ManyToOne` | TP11 | 54 | 7200 | 30, 60 | 10k, 100k | 0.9446 | 713.8 | 51.8 | 0.00 | 77.00 |
+| `D6_ShortTtlCritical_5to10min__TP12_GroupToGroup` | TP12 | 54 | 7200 | 60, 120 | 50k, 150k | 0.9308 | 725.9 | 53.2 | 0.00 | 77.00 |
 
 ### Spatial heatmaps
 
@@ -575,18 +575,18 @@ Very high message generation to stress buffers.
 
 | Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
 |----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
-| `D7_HighLoad_TrafficStorm__TP01_Baseline` | TP01 | 70 | 7200 | 60, 120 | 50k, 150k | 0.9565 | 627.2 | 94.6 | 25.60 | 85.17 |
-| `D7_HighLoad_TrafficStorm__TP02_LowLoad` | TP02 | 70 | 21600 | 300, 600 | 10k, 100k | 0.9697 | 668.8 | 66.2 | 0.00 | 85.07 |
-| `D7_HighLoad_TrafficStorm__TP03_ManySmall` | TP03 | 70 | 7200 | 10, 30 | 1k, 10k | 0.9542 | 641.1 | 68.3 | 0.00 | 84.68 |
-| `D7_HighLoad_TrafficStorm__TP04_FewLarge` | TP04 | 70 | 14400 | 180, 300 | 500k, 2M | 0.4483 | 899.5 | 1422.6 | 620.22 | 85.07 |
-| `D7_HighLoad_TrafficStorm__TP05_CriticalTTL` | TP05 | 70 | 5 | 60, 120 | 10k, 100k | 0.1242 | 122.5 | 59.7 | 8.20 | 85.17 |
-| `D7_HighLoad_TrafficStorm__TP06_OneToMany` | TP06 | 70 | 7200 | 30, 60 | 10k, 100k | 0.9323 | 569.1 | 256.0 | 177.48 | 86.83 |
-| `D7_HighLoad_TrafficStorm__TP07_BurstWindow` | TP07 | 70 | 7200 | 5, 15 | 50k, 150k | 1.0000 | 815.4 | 68.0 | 0.00 | 85.07 |
-| `D7_HighLoad_TrafficStorm__TP08_HubTarget` | TP08 | 70 | 7200 | 30, 60 | 50k, 150k | 0.6585 | 697.9 | 1533.3 | 977.23 | 86.83 |
-| `D7_HighLoad_TrafficStorm__TP09_Bimodal` | TP09 | 70 | 7200 | 60, 120 | 10k, 50k | 0.7760 | 723.0 | 1091.5 | 798.85 | 85.17 |
-| `D7_HighLoad_TrafficStorm__TP10_Storm` | TP10 | 70 | 60 | 5, 10 | 100k, 500k | 0.4470 | 1002.0 | 355.6 | 158.03 | 87.12 |
-| `D7_HighLoad_TrafficStorm__TP11_ManyToOne` | TP11 | 70 | 7200 | 30, 60 | 10k, 100k | 0.9231 | 575.1 | 251.5 | 171.53 | 86.83 |
-| `D7_HighLoad_TrafficStorm__TP12_GroupToGroup` | TP12 | 70 | 7200 | 60, 120 | 50k, 150k | 0.9560 | 648.2 | 69.6 | 1.50 | 84.98 |
+| `D7_HighLoad_TrafficStorm__TP01_Baseline` | TP01 | 70 | 7200 | 60, 120 | 50k, 150k | 0.9565 | 627.2 | 94.6 | 25.60 | 81.30 |
+| `D7_HighLoad_TrafficStorm__TP02_LowLoad` | TP02 | 70 | 21600 | 300, 600 | 10k, 100k | 0.9697 | 668.8 | 66.2 | 0.00 | 81.51 |
+| `D7_HighLoad_TrafficStorm__TP03_ManySmall` | TP03 | 70 | 7200 | 10, 30 | 1k, 10k | 0.9542 | 641.1 | 68.3 | 0.00 | 81.00 |
+| `D7_HighLoad_TrafficStorm__TP04_FewLarge` | TP04 | 70 | 14400 | 180, 300 | 500k, 2M | 0.4483 | 899.5 | 1422.6 | 620.22 | 81.51 |
+| `D7_HighLoad_TrafficStorm__TP05_CriticalTTL` | TP05 | 70 | 5 | 60, 120 | 10k, 100k | 0.1242 | 122.5 | 59.7 | 8.20 | 81.30 |
+| `D7_HighLoad_TrafficStorm__TP06_OneToMany` | TP06 | 70 | 7200 | 30, 60 | 10k, 100k | 0.9323 | 569.1 | 256.0 | 177.48 | 82.46 |
+| `D7_HighLoad_TrafficStorm__TP07_BurstWindow` | TP07 | 70 | 7200 | 5, 15 | 50k, 150k | 1.0000 | 815.4 | 68.0 | 0.00 | 81.51 |
+| `D7_HighLoad_TrafficStorm__TP08_HubTarget` | TP08 | 70 | 7200 | 30, 60 | 50k, 150k | 0.6585 | 697.9 | 1533.3 | 977.23 | 82.46 |
+| `D7_HighLoad_TrafficStorm__TP09_Bimodal` | TP09 | 70 | 7200 | 60, 120 | 10k, 50k | 0.7760 | 723.0 | 1091.5 | 798.85 | 81.08 |
+| `D7_HighLoad_TrafficStorm__TP10_Storm` | TP10 | 70 | 60 | 5, 10 | 100k, 500k | 0.4470 | 1002.0 | 355.6 | 158.03 | 81.30 |
+| `D7_HighLoad_TrafficStorm__TP11_ManyToOne` | TP11 | 70 | 7200 | 30, 60 | 10k, 100k | 0.9231 | 575.1 | 251.5 | 171.53 | 82.46 |
+| `D7_HighLoad_TrafficStorm__TP12_GroupToGroup` | TP12 | 70 | 7200 | 60, 120 | 50k, 150k | 0.9560 | 648.2 | 69.6 | 1.50 | 81.88 |
 
 ### Spatial heatmaps
 
@@ -656,18 +656,18 @@ Mid-simulation CONN-up events approximate returning backbone.
 
 | Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
 |----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
-| `D8_InfrastructureReturns_BackboneLinks__TP01_Baseline` | TP01 | 80 | 7200 | 60, 120 | 50k, 150k | 0.4897 | 426.5 | 78.1 | 0.00 | 5.76 |
-| `D8_InfrastructureReturns_BackboneLinks__TP02_LowLoad` | TP02 | 80 | 21600 | 300, 600 | 10k, 100k | 0.4688 | 428.1 | 81.3 | 0.00 | 5.56 |
-| `D8_InfrastructureReturns_BackboneLinks__TP03_ManySmall` | TP03 | 80 | 7200 | 10, 30 | 1k, 10k | 0.4707 | 435.2 | 80.9 | 0.00 | 5.66 |
-| `D8_InfrastructureReturns_BackboneLinks__TP04_FewLarge` | TP04 | 80 | 14400 | 180, 300 | 500k, 2M | 0.3464 | 498.4 | 3297.9 | 1126.87 | 5.85 |
-| `D8_InfrastructureReturns_BackboneLinks__TP05_CriticalTTL` | TP05 | 80 | 5 | 60, 120 | 10k, 100k | 0.1276 | 158.4 | 64.6 | 9.20 | 5.76 |
-| `D8_InfrastructureReturns_BackboneLinks__TP06_OneToMany` | TP06 | 80 | 7200 | 30, 60 | 10k, 100k | 0.5052 | 426.8 | 283.4 | 107.47 | 5.66 |
-| `D8_InfrastructureReturns_BackboneLinks__TP07_BurstWindow` | TP07 | 80 | 7200 | 5, 15 | 50k, 150k | 0.4890 | 463.3 | 78.8 | 0.00 | 5.95 |
-| `D8_InfrastructureReturns_BackboneLinks__TP08_HubTarget` | TP08 | 80 | 7200 | 30, 60 | 50k, 150k | 0.4464 | 450.1 | 317.3 | 105.07 | 5.66 |
-| `D8_InfrastructureReturns_BackboneLinks__TP09_Bimodal` | TP09 | 80 | 7200 | 60, 120 | 10k, 50k | 0.3849 | 633.7 | 2487.7 | 941.30 | 5.56 |
-| `D8_InfrastructureReturns_BackboneLinks__TP10_Storm` | TP10 | 80 | 60 | 5, 10 | 100k, 500k | 0.4329 | 628.4 | 482.1 | 207.62 | 5.76 |
-| `D8_InfrastructureReturns_BackboneLinks__TP11_ManyToOne` | TP11 | 80 | 7200 | 30, 60 | 10k, 100k | 0.5072 | 426.4 | 75.2 | 0.00 | 5.66 |
-| `D8_InfrastructureReturns_BackboneLinks__TP12_GroupToGroup` | TP12 | 80 | 7200 | 60, 120 | 50k, 150k | 0.0000 | nan | nan | 0.00 | 5.85 |
+| `D8_InfrastructureReturns_BackboneLinks__TP01_Baseline` | TP01 | 80 | 7200 | 60, 120 | 50k, 150k | 0.4918 | 332.0 | 77.7 | 0.00 | 2.62 |
+| `D8_InfrastructureReturns_BackboneLinks__TP02_LowLoad` | TP02 | 80 | 21600 | 300, 600 | 10k, 100k | 0.4688 | 325.7 | 81.3 | 0.00 | 2.69 |
+| `D8_InfrastructureReturns_BackboneLinks__TP03_ManySmall` | TP03 | 80 | 7200 | 10, 30 | 1k, 10k | 0.4716 | 341.1 | 80.9 | 0.00 | 2.62 |
+| `D8_InfrastructureReturns_BackboneLinks__TP04_FewLarge` | TP04 | 80 | 14400 | 180, 300 | 500k, 2M | 0.3911 | 390.7 | 3814.3 | 1475.64 | 2.69 |
+| `D8_InfrastructureReturns_BackboneLinks__TP05_CriticalTTL` | TP05 | 80 | 5 | 60, 120 | 10k, 100k | 0.1831 | 160.4 | 65.9 | 13.03 | 2.62 |
+| `D8_InfrastructureReturns_BackboneLinks__TP06_OneToMany` | TP06 | 80 | 7200 | 30, 60 | 10k, 100k | 0.5082 | 359.1 | 335.1 | 134.58 | 2.69 |
+| `D8_InfrastructureReturns_BackboneLinks__TP07_BurstWindow` | TP07 | 80 | 7200 | 5, 15 | 50k, 150k | 0.4890 | 344.1 | 78.8 | 0.00 | 2.62 |
+| `D8_InfrastructureReturns_BackboneLinks__TP08_HubTarget` | TP08 | 80 | 7200 | 30, 60 | 50k, 150k | 0.4464 | 351.7 | 411.5 | 147.12 | 2.69 |
+| `D8_InfrastructureReturns_BackboneLinks__TP09_Bimodal` | TP09 | 80 | 7200 | 60, 120 | 10k, 50k | 0.4021 | 471.6 | 3102.3 | 1230.24 | 2.69 |
+| `D8_InfrastructureReturns_BackboneLinks__TP10_Storm` | TP10 | 80 | 60 | 5, 10 | 100k, 500k | 0.4238 | 518.9 | 624.6 | 263.66 | 2.69 |
+| `D8_InfrastructureReturns_BackboneLinks__TP11_ManyToOne` | TP11 | 80 | 7200 | 30, 60 | 10k, 100k | 0.5072 | 324.3 | 75.3 | 0.00 | 2.69 |
+| `D8_InfrastructureReturns_BackboneLinks__TP12_GroupToGroup` | TP12 | 80 | 7200 | 60, 120 | 50k, 150k | 0.0000 | nan | nan | 0.00 | 2.62 |
 
 ### Spatial heatmaps
 
@@ -737,18 +737,18 @@ Radical 1-minute TTL disaster control.
 
 | Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
 |----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
-| `D9_Critical_1minTTL__TP01_Baseline` | TP01 | 44 | 7200 | 60, 120 | 50k, 150k | 0.9281 | 2917.7 | 42.0 | 0.00 | 84.39 |
-| `D9_Critical_1minTTL__TP02_LowLoad` | TP02 | 44 | 21600 | 300, 600 | 10k, 100k | 0.9474 | 2858.3 | 41.8 | 0.00 | 84.39 |
-| `D9_Critical_1minTTL__TP03_ManySmall` | TP03 | 44 | 7200 | 10, 30 | 1k, 10k | 0.9302 | 2986.9 | 41.9 | 0.00 | 84.39 |
-| `D9_Critical_1minTTL__TP04_FewLarge` | TP04 | 44 | 14400 | 180, 300 | 500k, 2M | 0.5889 | 3963.8 | 553.1 | 312.42 | 84.39 |
-| `D9_Critical_1minTTL__TP05_CriticalTTL` | TP05 | 44 | 5 | 60, 120 | 10k, 100k | 0.0267 | 109.1 | 26.2 | 1.69 | 84.39 |
-| `D9_Critical_1minTTL__TP06_OneToMany` | TP06 | 44 | 7200 | 30, 60 | 10k, 100k | 0.9443 | 2869.9 | 41.9 | 0.00 | 84.39 |
-| `D9_Critical_1minTTL__TP07_BurstWindow` | TP07 | 44 | 7200 | 5, 15 | 50k, 150k | 1.0000 | 3009.6 | 42.0 | 0.00 | 87.12 |
-| `D9_Critical_1minTTL__TP08_HubTarget` | TP08 | 44 | 7200 | 30, 60 | 50k, 150k | 0.8216 | 3102.5 | 221.5 | 152.32 | 84.39 |
-| `D9_Critical_1minTTL__TP09_Bimodal` | TP09 | 44 | 7200 | 60, 120 | 10k, 50k | 0.7005 | 3631.2 | 443.3 | 292.53 | 84.39 |
-| `D9_Critical_1minTTL__TP10_Storm` | TP10 | 44 | 60 | 5, 10 | 100k, 500k | 0.5276 | 2146.1 | 43.9 | 23.41 | 82.63 |
-| `D9_Critical_1minTTL__TP11_ManyToOne` | TP11 | 44 | 7200 | 30, 60 | 10k, 100k | 0.9247 | 2972.5 | 42.1 | 0.00 | 84.39 |
-| `D9_Critical_1minTTL__TP12_GroupToGroup` | TP12 | 44 | 7200 | 60, 120 | 50k, 150k | 0.9366 | 2980.1 | 41.6 | 0.00 | 83.71 |
+| `D9_Critical_1minTTL__TP01_Baseline` | TP01 | 44 | 7200 | 60, 120 | 50k, 150k | 0.9281 | 2917.7 | 42.0 | 0.00 | 81.44 |
+| `D9_Critical_1minTTL__TP02_LowLoad` | TP02 | 44 | 21600 | 300, 600 | 10k, 100k | 0.9474 | 2858.3 | 41.8 | 0.00 | 81.44 |
+| `D9_Critical_1minTTL__TP03_ManySmall` | TP03 | 44 | 7200 | 10, 30 | 1k, 10k | 0.9302 | 2986.9 | 41.9 | 0.00 | 81.44 |
+| `D9_Critical_1minTTL__TP04_FewLarge` | TP04 | 44 | 14400 | 180, 300 | 500k, 2M | 0.5889 | 3963.8 | 553.1 | 312.42 | 81.44 |
+| `D9_Critical_1minTTL__TP05_CriticalTTL` | TP05 | 44 | 5 | 60, 120 | 10k, 100k | 0.0267 | 109.1 | 26.2 | 1.69 | 81.44 |
+| `D9_Critical_1minTTL__TP06_OneToMany` | TP06 | 44 | 7200 | 30, 60 | 10k, 100k | 0.9443 | 2869.9 | 41.9 | 0.00 | 81.44 |
+| `D9_Critical_1minTTL__TP07_BurstWindow` | TP07 | 44 | 7200 | 5, 15 | 50k, 150k | 1.0000 | 3009.6 | 42.0 | 0.00 | 83.04 |
+| `D9_Critical_1minTTL__TP08_HubTarget` | TP08 | 44 | 7200 | 30, 60 | 50k, 150k | 0.8216 | 3102.5 | 221.5 | 152.32 | 81.44 |
+| `D9_Critical_1minTTL__TP09_Bimodal` | TP09 | 44 | 7200 | 60, 120 | 10k, 50k | 0.7005 | 3631.2 | 443.3 | 292.53 | 81.44 |
+| `D9_Critical_1minTTL__TP10_Storm` | TP10 | 44 | 60 | 5, 10 | 100k, 500k | 0.5276 | 2146.1 | 43.9 | 23.41 | 79.18 |
+| `D9_Critical_1minTTL__TP11_ManyToOne` | TP11 | 44 | 7200 | 30, 60 | 10k, 100k | 0.9247 | 2972.5 | 42.1 | 0.00 | 81.44 |
+| `D9_Critical_1minTTL__TP12_GroupToGroup` | TP12 | 44 | 7200 | 60, 120 | 50k, 150k | 0.9366 | 2980.1 | 41.6 | 0.00 | 80.13 |
 
 ### Spatial heatmaps
 
@@ -807,7 +807,7 @@ Near-zero delivery except TP05; documents protocol failure mode under extreme TT
 ## Validation status
 
 ```bash
-scenarios/analysis/.venv/bin/python scenarios/setup/finalize_helsinki_disrupted.py --apply --install
+python3 scenarios/setup/regenerate_family_routes.py --map HelsinkiDisrupted --apply --install
 ```
 
 Report: `scenarios/analysis/reports/maps/HelsinkiDisrupted_final_decision.md`  

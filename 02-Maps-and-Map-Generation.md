@@ -270,9 +270,31 @@ Use only when changing map coverage:
 2. Run `bootstrap_maps.sh` (optionally `--force-download`).
 3. Inspect `scenarios/maps/validation/{MapName}.json` and `map_inventory.csv`.
 4. Run `bash scenarios/setup/bootstrap_maps.sh --install`.
-5. If `.settings` must be updated to new `worldSize` or paths: `python3 scenarios/setup/migrate_corpus_maps.py --dry-run` then apply without `--dry-run`; same for bases via `migrate_base_scenarios_maps.py`.
-6. Rebuild `scenarios/base_scenarios/manifest.csv`: `python3 scenarios/setup/build_base_scenarios_manifest.py`.
+5. If `.settings` must be updated to new `worldSize` or paths:
+   - `python3 scenarios/setup/calibrate_world_size_per_map.py --apply`
+   - `python3 scenarios/setup/migrate_corpus_maps.py --world-size-only` (use `--dry-run` first)
+6. Rebuild manifests: `python3 scenarios/setup/build_base_scenarios_manifest.py` and `python3 scenarios/setup/regenerate_manifests.py --corpus-dir scenarios/corpus_v1`.
 7. Smoke-run one scenario per affected family (see validation section).
+
+Calibration report (kept): [`spatial/world_size_occupancy_calibration.md`](../analysis/reports/spatial/world_size_occupancy_calibration.md). SSOT CSV: `scenarios/analysis/data/world_size_calibration.csv`.
+
+### Routine maintenance (maps already in git)
+
+On a new machine or after `git pull`, you normally only need:
+
+```bash
+bash scenarios/setup/bootstrap_maps.sh --install
+python3 scenarios/setup/validate_maps.py
+python3 scenarios/setup/audit_world_size_settings.py
+```
+
+If bus routes or POI files change under `scenarios/maps/wkt/`, regenerate routes (not per-map `finalize_*` scripts):
+
+```bash
+python3 scenarios/setup/regenerate_family_routes.py --map HelsinkiDowntown --apply --install
+```
+
+Use `repair_bus_routes.py` / `repair_map_pois.py` for targeted fixes. See [`scenarios/maps/README.md`](../maps/README.md).
 
 ---
 

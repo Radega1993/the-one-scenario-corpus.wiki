@@ -13,7 +13,7 @@ The campus family models **pedestrian-scale movement** on a compact university p
 | Family ID | `02_campus` |
 | Map | `KumpulaCampus` |
 | Map type | OSM campus-scale network |
-| `worldSize` | 1148 × 1036 m |
+| `worldSize` | 1524 × 1416 m |
 | Main movement models | ShortestPathMapBasedMovement |
 | Corpus role | Environmental corpus |
 
@@ -80,18 +80,18 @@ Traffic waves every ~50 minutes mimicking class-change intervals on the campus g
 
 | Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
 |----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
-| `C1_Campus_ClassChange__TP01_Baseline` | TP01 | 60 | 7200 | 60, 120 | 50k, 150k | 0.9789 | 1270.7 | 57.4 | 0.00 | 94.23 |
-| `C1_Campus_ClassChange__TP02_LowLoad` | TP02 | 60 | 21600 | 300, 600 | 10k, 100k | 0.9684 | 1254.1 | 58.3 | 0.00 | 94.04 |
-| `C1_Campus_ClassChange__TP03_ManySmall` | TP03 | 60 | 7200 | 10, 30 | 1k, 10k | 0.9706 | 1284.6 | 57.8 | 0.00 | 95.08 |
-| `C1_Campus_ClassChange__TP04_FewLarge` | TP04 | 60 | 14400 | 180, 300 | 500k, 2M | 0.6868 | 2039.4 | 595.1 | 396.19 | 94.04 |
-| `C1_Campus_ClassChange__TP05_CriticalTTL` | TP05 | 60 | 5 | 60, 120 | 10k, 100k | 0.0463 | 168.6 | 37.1 | 2.71 | 94.23 |
-| `C1_Campus_ClassChange__TP06_OneToMany` | TP06 | 60 | 7200 | 30, 60 | 10k, 100k | 0.9608 | 1256.8 | 64.0 | 7.60 | 94.04 |
-| `C1_Campus_ClassChange__TP07_BurstWindow` | TP07 | 60 | 7200 | 5, 15 | 50k, 150k | 1.0000 | 1366.8 | 58.0 | 0.00 | 92.72 |
-| `C1_Campus_ClassChange__TP08_HubTarget` | TP08 | 60 | 7200 | 30, 60 | 50k, 150k | 0.8629 | 1714.1 | 439.9 | 350.32 | 94.04 |
-| `C1_Campus_ClassChange__TP09_Bimodal` | TP09 | 60 | 7200 | 60, 120 | 10k, 50k | 0.6924 | 1971.8 | 488.6 | 324.15 | 94.13 |
-| `C1_Campus_ClassChange__TP10_Storm` | TP10 | 60 | 60 | 5, 10 | 100k, 500k | 0.8060 | 1828.1 | 64.3 | 51.62 | 94.51 |
-| `C1_Campus_ClassChange__TP11_ManyToOne` | TP11 | 60 | 7200 | 30, 60 | 10k, 100k | 0.9464 | 1334.7 | 88.1 | 30.12 | 94.04 |
-| `C1_Campus_ClassChange__TP12_GroupToGroup` | TP12 | 60 | 7200 | 60, 120 | 50k, 150k | 0.9632 | 1314.3 | 58.2 | 0.00 | 94.04 |
+| `C1_Campus_ClassChange__TP01_Baseline` | TP01 | 60 | 7200 | 60, 120 | 50k, 150k | 0.9789 | 1270.7 | 57.4 | 0.00 | 91.41 |
+| `C1_Campus_ClassChange__TP02_LowLoad` | TP02 | 60 | 21600 | 300, 600 | 10k, 100k | 0.9684 | 1254.1 | 58.3 | 0.00 | 91.23 |
+| `C1_Campus_ClassChange__TP03_ManySmall` | TP03 | 60 | 7200 | 10, 30 | 1k, 10k | 0.9706 | 1284.6 | 57.8 | 0.00 | 92.29 |
+| `C1_Campus_ClassChange__TP04_FewLarge` | TP04 | 60 | 14400 | 180, 300 | 500k, 2M | 0.6868 | 2039.4 | 595.1 | 396.19 | 91.23 |
+| `C1_Campus_ClassChange__TP05_CriticalTTL` | TP05 | 60 | 5 | 60, 120 | 10k, 100k | 0.0463 | 168.6 | 37.1 | 2.71 | 91.41 |
+| `C1_Campus_ClassChange__TP06_OneToMany` | TP06 | 60 | 7200 | 30, 60 | 10k, 100k | 0.9608 | 1256.8 | 64.0 | 7.60 | 91.23 |
+| `C1_Campus_ClassChange__TP07_BurstWindow` | TP07 | 60 | 7200 | 5, 15 | 50k, 150k | 1.0000 | 1366.8 | 58.0 | 0.00 | 91.11 |
+| `C1_Campus_ClassChange__TP08_HubTarget` | TP08 | 60 | 7200 | 30, 60 | 50k, 150k | 0.8629 | 1714.1 | 439.9 | 350.32 | 91.23 |
+| `C1_Campus_ClassChange__TP09_Bimodal` | TP09 | 60 | 7200 | 60, 120 | 10k, 50k | 0.6924 | 1971.8 | 488.6 | 324.15 | 91.58 |
+| `C1_Campus_ClassChange__TP10_Storm` | TP10 | 60 | 60 | 5, 10 | 100k, 500k | 0.8060 | 1828.1 | 64.3 | 51.62 | 92.29 |
+| `C1_Campus_ClassChange__TP11_ManyToOne` | TP11 | 60 | 7200 | 30, 60 | 10k, 100k | 0.9464 | 1334.7 | 88.1 | 30.12 | 91.23 |
+| `C1_Campus_ClassChange__TP12_GroupToGroup` | TP12 | 60 | 7200 | 60, 120 | 50k, 150k | 0.9632 | 1314.3 | 58.2 | 0.00 | 91.23 |
 
 ### Spatial heatmaps
 
@@ -162,18 +162,18 @@ Few sessions, long stays — low mobility and long wait times (exam rooms).
 
 | Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
 |----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
-| `C2_ExamDay_LongStays__TP01_Baseline` | TP01 | 48 | 7200 | 60, 120 | 50k, 150k | 0.8568 | 5501.5 | 46.4 | 0.00 | 85.43 |
-| `C2_ExamDay_LongStays__TP02_LowLoad` | TP02 | 48 | 21600 | 300, 600 | 10k, 100k | 0.8737 | 5380.3 | 45.6 | 0.00 | 85.43 |
-| `C2_ExamDay_LongStays__TP03_ManySmall` | TP03 | 48 | 7200 | 10, 30 | 1k, 10k | 0.8596 | 5600.6 | 46.2 | 0.00 | 85.43 |
-| `C2_ExamDay_LongStays__TP04_FewLarge` | TP04 | 48 | 14400 | 180, 300 | 500k, 2M | 0.5138 | 6734.1 | 253.0 | 120.57 | 85.43 |
-| `C2_ExamDay_LongStays__TP05_CriticalTTL` | TP05 | 48 | 5 | 60, 120 | 10k, 100k | 0.0083 | 138.8 | 40.5 | 1.33 | 85.43 |
-| `C2_ExamDay_LongStays__TP06_OneToMany` | TP06 | 48 | 7200 | 30, 60 | 10k, 100k | 0.8845 | 5459.4 | 66.6 | 18.87 | 85.43 |
-| `C2_ExamDay_LongStays__TP07_BurstWindow` | TP07 | 48 | 7200 | 5, 15 | 50k, 150k | 1.0000 | 5852.4 | 46.0 | 0.00 | 85.43 |
-| `C2_ExamDay_LongStays__TP08_HubTarget` | TP08 | 48 | 7200 | 30, 60 | 50k, 150k | 0.6619 | 5926.5 | 248.4 | 142.04 | 85.43 |
-| `C2_ExamDay_LongStays__TP09_Bimodal` | TP09 | 48 | 7200 | 60, 120 | 10k, 50k | 0.5924 | 6900.1 | 245.6 | 130.00 | 85.43 |
-| `C2_ExamDay_LongStays__TP10_Storm` | TP10 | 48 | 60 | 5, 10 | 100k, 500k | 0.2141 | 2229.4 | 43.8 | 9.90 | 85.43 |
-| `C2_ExamDay_LongStays__TP11_ManyToOne` | TP11 | 48 | 7200 | 30, 60 | 10k, 100k | 0.8660 | 5386.9 | 55.3 | 8.57 | 85.43 |
-| `C2_ExamDay_LongStays__TP12_GroupToGroup` | TP12 | 48 | 7200 | 60, 120 | 50k, 150k | 0.8773 | 5696.2 | 45.9 | 0.00 | 85.43 |
+| `C2_ExamDay_LongStays__TP01_Baseline` | TP01 | 48 | 7200 | 60, 120 | 50k, 150k | 0.8568 | 5501.5 | 46.4 | 0.00 | 81.87 |
+| `C2_ExamDay_LongStays__TP02_LowLoad` | TP02 | 48 | 21600 | 300, 600 | 10k, 100k | 0.8737 | 5380.3 | 45.6 | 0.00 | 81.87 |
+| `C2_ExamDay_LongStays__TP03_ManySmall` | TP03 | 48 | 7200 | 10, 30 | 1k, 10k | 0.8596 | 5600.6 | 46.2 | 0.00 | 81.87 |
+| `C2_ExamDay_LongStays__TP04_FewLarge` | TP04 | 48 | 14400 | 180, 300 | 500k, 2M | 0.5138 | 6734.1 | 253.0 | 120.57 | 81.87 |
+| `C2_ExamDay_LongStays__TP05_CriticalTTL` | TP05 | 48 | 5 | 60, 120 | 10k, 100k | 0.0083 | 138.8 | 40.5 | 1.33 | 81.87 |
+| `C2_ExamDay_LongStays__TP06_OneToMany` | TP06 | 48 | 7200 | 30, 60 | 10k, 100k | 0.8845 | 5459.4 | 66.6 | 18.87 | 81.87 |
+| `C2_ExamDay_LongStays__TP07_BurstWindow` | TP07 | 48 | 7200 | 5, 15 | 50k, 150k | 1.0000 | 5852.4 | 46.0 | 0.00 | 81.87 |
+| `C2_ExamDay_LongStays__TP08_HubTarget` | TP08 | 48 | 7200 | 30, 60 | 50k, 150k | 0.6619 | 5926.5 | 248.4 | 142.04 | 81.87 |
+| `C2_ExamDay_LongStays__TP09_Bimodal` | TP09 | 48 | 7200 | 60, 120 | 10k, 50k | 0.5924 | 6900.1 | 245.6 | 130.00 | 81.87 |
+| `C2_ExamDay_LongStays__TP10_Storm` | TP10 | 48 | 60 | 5, 10 | 100k, 500k | 0.2141 | 2229.4 | 43.8 | 9.90 | 81.87 |
+| `C2_ExamDay_LongStays__TP11_ManyToOne` | TP11 | 48 | 7200 | 30, 60 | 10k, 100k | 0.8660 | 5386.9 | 55.3 | 8.57 | 81.87 |
+| `C2_ExamDay_LongStays__TP12_GroupToGroup` | TP12 | 48 | 7200 | 60, 120 | 50k, 150k | 0.8773 | 5696.2 | 45.9 | 0.00 | 81.87 |
 
 ### Spatial heatmaps
 
@@ -243,18 +243,18 @@ Sustained 24 h event density on the campus map.
 
 | Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
 |----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
-| `C3_Hackathon_24h__TP01_Baseline` | TP01 | 40 | 7200 | 60, 120 | 50k, 150k | 0.6929 | 11635.7 | 230.9 | 141.63 | 88.27 |
-| `C3_Hackathon_24h__TP02_LowLoad` | TP02 | 40 | 21600 | 300, 600 | 10k, 100k | 0.8705 | 10141.6 | 37.3 | 0.00 | 88.27 |
-| `C3_Hackathon_24h__TP03_ManySmall` | TP03 | 40 | 7200 | 10, 30 | 1k, 10k | 0.8496 | 11633.3 | 37.7 | 0.00 | 88.27 |
-| `C3_Hackathon_24h__TP04_FewLarge` | TP04 | 40 | 14400 | 180, 300 | 500k, 2M | 0.3870 | 12226.1 | 162.2 | 59.64 | 88.27 |
-| `C3_Hackathon_24h__TP05_CriticalTTL` | TP05 | 40 | 5 | 60, 120 | 10k, 100k | 0.0031 | 34.5 | 48.3 | 1.15 | 88.27 |
-| `C3_Hackathon_24h__TP06_OneToMany` | TP06 | 40 | 7200 | 30, 60 | 10k, 100k | 0.7993 | 12574.3 | 155.0 | 107.98 | 88.27 |
-| `C3_Hackathon_24h__TP07_BurstWindow` | TP07 | 40 | 7200 | 5, 15 | 50k, 150k | 0.9710 | 12006.6 | 344.8 | 309.96 | 88.27 |
-| `C3_Hackathon_24h__TP08_HubTarget` | TP08 | 40 | 7200 | 30, 60 | 50k, 150k | 0.5409 | 12852.5 | 197.7 | 98.63 | 88.27 |
-| `C3_Hackathon_24h__TP09_Bimodal` | TP09 | 40 | 7200 | 60, 120 | 10k, 50k | 0.5108 | 13376.7 | 184.7 | 84.73 | 88.27 |
-| `C3_Hackathon_24h__TP10_Storm` | TP10 | 40 | 60 | 5, 10 | 100k, 500k | 0.0690 | 2039.3 | 37.0 | 3.48 | 88.27 |
-| `C3_Hackathon_24h__TP11_ManyToOne` | TP11 | 40 | 7200 | 30, 60 | 10k, 100k | 0.6330 | 12730.3 | 173.5 | 94.36 | 88.27 |
-| `C3_Hackathon_24h__TP12_GroupToGroup` | TP12 | 40 | 7200 | 60, 120 | 50k, 150k | 0.6534 | 12213.3 | 239.4 | 139.07 | 88.27 |
+| `C3_Hackathon_24h__TP01_Baseline` | TP01 | 40 | 7200 | 60, 120 | 50k, 150k | 0.6929 | 11635.7 | 230.9 | 141.63 | 85.58 |
+| `C3_Hackathon_24h__TP02_LowLoad` | TP02 | 40 | 21600 | 300, 600 | 10k, 100k | 0.8705 | 10141.6 | 37.3 | 0.00 | 85.58 |
+| `C3_Hackathon_24h__TP03_ManySmall` | TP03 | 40 | 7200 | 10, 30 | 1k, 10k | 0.8496 | 11633.3 | 37.7 | 0.00 | 85.58 |
+| `C3_Hackathon_24h__TP04_FewLarge` | TP04 | 40 | 14400 | 180, 300 | 500k, 2M | 0.3870 | 12226.1 | 162.2 | 59.64 | 85.58 |
+| `C3_Hackathon_24h__TP05_CriticalTTL` | TP05 | 40 | 5 | 60, 120 | 10k, 100k | 0.0031 | 34.5 | 48.3 | 1.15 | 85.58 |
+| `C3_Hackathon_24h__TP06_OneToMany` | TP06 | 40 | 7200 | 30, 60 | 10k, 100k | 0.7993 | 12574.3 | 155.0 | 107.98 | 85.58 |
+| `C3_Hackathon_24h__TP07_BurstWindow` | TP07 | 40 | 7200 | 5, 15 | 50k, 150k | 0.9710 | 12006.6 | 344.8 | 309.96 | 85.58 |
+| `C3_Hackathon_24h__TP08_HubTarget` | TP08 | 40 | 7200 | 30, 60 | 50k, 150k | 0.5409 | 12852.5 | 197.7 | 98.63 | 85.58 |
+| `C3_Hackathon_24h__TP09_Bimodal` | TP09 | 40 | 7200 | 60, 120 | 10k, 50k | 0.5108 | 13376.7 | 184.7 | 84.73 | 85.58 |
+| `C3_Hackathon_24h__TP10_Storm` | TP10 | 40 | 60 | 5, 10 | 100k, 500k | 0.0690 | 2039.3 | 37.0 | 3.48 | 85.64 |
+| `C3_Hackathon_24h__TP11_ManyToOne` | TP11 | 40 | 7200 | 30, 60 | 10k, 100k | 0.6330 | 12730.3 | 173.5 | 94.36 | 85.58 |
+| `C3_Hackathon_24h__TP12_GroupToGroup` | TP12 | 40 | 7200 | 60, 120 | 50k, 150k | 0.6534 | 12213.3 | 239.4 | 139.07 | 85.58 |
 
 ### Spatial heatmaps
 
@@ -324,18 +324,18 @@ Two strong traffic peaks (arrival and departure) via timed event generators.
 
 | Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
 |----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
-| `C4_CampusEvent_IngressEgress__TP01_Baseline` | TP01 | 80 | 7200 | 60, 120 | 50k, 150k | — | — | — | — | — |
-| `C4_CampusEvent_IngressEgress__TP02_LowLoad` | TP02 | 80 | 21600 | 300, 600 | 10k, 100k | — | — | — | — | — |
-| `C4_CampusEvent_IngressEgress__TP03_ManySmall` | TP03 | 80 | 7200 | 10, 30 | 1k, 10k | — | — | — | — | — |
-| `C4_CampusEvent_IngressEgress__TP04_FewLarge` | TP04 | 80 | 14400 | 180, 300 | 500k, 2M | — | — | — | — | — |
-| `C4_CampusEvent_IngressEgress__TP05_CriticalTTL` | TP05 | 80 | 5 | 60, 120 | 10k, 100k | — | — | — | — | — |
-| `C4_CampusEvent_IngressEgress__TP06_OneToMany` | TP06 | 80 | 7200 | 30, 60 | 10k, 100k | — | — | — | — | — |
-| `C4_CampusEvent_IngressEgress__TP07_BurstWindow` | TP07 | 80 | 7200 | 5, 15 | 50k, 150k | — | — | — | — | — |
-| `C4_CampusEvent_IngressEgress__TP08_HubTarget` | TP08 | 80 | 7200 | 30, 60 | 50k, 150k | — | — | — | — | — |
-| `C4_CampusEvent_IngressEgress__TP09_Bimodal` | TP09 | 80 | 7200 | 60, 120 | 10k, 50k | — | — | — | — | — |
-| `C4_CampusEvent_IngressEgress__TP10_Storm` | TP10 | 80 | 60 | 5, 10 | 100k, 500k | — | — | — | — | — |
-| `C4_CampusEvent_IngressEgress__TP11_ManyToOne` | TP11 | 80 | 7200 | 30, 60 | 10k, 100k | — | — | — | — | — |
-| `C4_CampusEvent_IngressEgress__TP12_GroupToGroup` | TP12 | 80 | 7200 | 60, 120 | 50k, 150k | — | — | — | — | — |
+| `C4_CampusEvent_IngressEgress__TP01_Baseline` | TP01 | 80 | 7200 | 60, 120 | 50k, 150k | 0.8595 | 1413.5 | 78.8 | 0.00 | 80.16 |
+| `C4_CampusEvent_IngressEgress__TP02_LowLoad` | TP02 | 80 | 21600 | 300, 600 | 10k, 100k | 0.8750 | 1185.9 | 78.2 | 0.00 | 80.16 |
+| `C4_CampusEvent_IngressEgress__TP03_ManySmall` | TP03 | 80 | 7200 | 10, 30 | 1k, 10k | 0.8505 | 1410.3 | 78.1 | 0.00 | 79.40 |
+| `C4_CampusEvent_IngressEgress__TP04_FewLarge` | TP04 | 80 | 14400 | 180, 300 | 500k, 2M | 0.8409 | 1264.6 | 189.7 | 101.32 | 80.16 |
+| `C4_CampusEvent_IngressEgress__TP05_CriticalTTL` | TP05 | 80 | 5 | 60, 120 | 10k, 100k | 0.0248 | 198.2 | 85.0 | 3.07 | 80.16 |
+| `C4_CampusEvent_IngressEgress__TP06_OneToMany` | TP06 | 80 | 7200 | 30, 60 | 10k, 100k | 0.8689 | 1312.8 | 77.5 | 0.00 | 80.16 |
+| `C4_CampusEvent_IngressEgress__TP07_BurstWindow` | TP07 | 80 | 7200 | 5, 15 | 50k, 150k | 1.0000 | 1339.5 | 78.0 | 0.00 | 80.16 |
+| `C4_CampusEvent_IngressEgress__TP08_HubTarget` | TP08 | 80 | 7200 | 30, 60 | 50k, 150k | 0.8689 | 1411.7 | 77.9 | 0.00 | 80.16 |
+| `C4_CampusEvent_IngressEgress__TP09_Bimodal` | TP09 | 80 | 7200 | 60, 120 | 10k, 50k | 0.8056 | 1401.7 | 196.2 | 99.48 | 80.16 |
+| `C4_CampusEvent_IngressEgress__TP10_Storm` | TP10 | 80 | 60 | 5, 10 | 100k, 500k | 0.6283 | 1681.4 | 127.8 | 75.07 | 80.99 |
+| `C4_CampusEvent_IngressEgress__TP11_ManyToOne` | TP11 | 80 | 7200 | 30, 60 | 10k, 100k | 0.9016 | 1309.7 | 74.2 | 0.00 | 80.16 |
+| `C4_CampusEvent_IngressEgress__TP12_GroupToGroup` | TP12 | 80 | 7200 | 60, 120 | 50k, 150k | 0.8500 | 1380.2 | 78.3 | 0.00 | 80.16 |
 
 ### Spatial heatmaps
 
@@ -405,18 +405,18 @@ Very low mobility and long stays — quiet study areas with rare but long contac
 
 | Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
 |----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
-| `C5_Library_Quiet__TP01_Baseline` | TP01 | 42 | 7200 | 60, 120 | 50k, 150k | 0.6037 | 13079.4 | 38.6 | 0.00 | 75.88 |
-| `C5_Library_Quiet__TP02_LowLoad` | TP02 | 42 | 21600 | 300, 600 | 10k, 100k | 0.6000 | 13331.3 | 38.7 | 0.00 | 75.88 |
-| `C5_Library_Quiet__TP03_ManySmall` | TP03 | 42 | 7200 | 10, 30 | 1k, 10k | 0.5733 | 13266.4 | 39.9 | 0.00 | 75.88 |
-| `C5_Library_Quiet__TP04_FewLarge` | TP04 | 42 | 14400 | 180, 300 | 500k, 2M | 0.4254 | 12847.8 | 89.8 | 29.41 | 75.88 |
-| `C5_Library_Quiet__TP05_CriticalTTL` | TP05 | 42 | 5 | 60, 120 | 10k, 100k | 0.0021 | 25.2 | 54.0 | 1.10 | 75.88 |
-| `C5_Library_Quiet__TP06_OneToMany` | TP06 | 42 | 7200 | 30, 60 | 10k, 100k | 0.6412 | 11521.1 | 40.1 | 0.01 | 75.88 |
-| `C5_Library_Quiet__TP07_BurstWindow` | TP07 | 42 | 7200 | 5, 15 | 50k, 150k | 0.9707 | 14136.5 | 39.3 | 0.00 | 75.88 |
-| `C5_Library_Quiet__TP08_HubTarget` | TP08 | 42 | 7200 | 30, 60 | 50k, 150k | 0.5629 | 13169.0 | 52.7 | 9.34 | 75.88 |
-| `C5_Library_Quiet__TP09_Bimodal` | TP09 | 42 | 7200 | 60, 120 | 10k, 50k | 0.4162 | 13324.2 | 75.2 | 22.78 | 75.88 |
-| `C5_Library_Quiet__TP10_Storm` | TP10 | 42 | 60 | 5, 10 | 100k, 500k | 0.0427 | 1958.2 | 39.0 | 2.57 | 75.88 |
-| `C5_Library_Quiet__TP11_ManyToOne` | TP11 | 42 | 7200 | 30, 60 | 10k, 100k | 0.7258 | 11381.0 | 31.5 | 0.00 | 75.88 |
-| `C5_Library_Quiet__TP12_GroupToGroup` | TP12 | 42 | 7200 | 60, 120 | 50k, 150k | 0.5787 | 12938.8 | 39.4 | 0.00 | 75.88 |
+| `C5_Library_Quiet__TP01_Baseline` | TP01 | 42 | 7200 | 60, 120 | 50k, 150k | 0.6037 | 13079.4 | 38.6 | 0.00 | 73.28 |
+| `C5_Library_Quiet__TP02_LowLoad` | TP02 | 42 | 21600 | 300, 600 | 10k, 100k | 0.6000 | 13331.3 | 38.7 | 0.00 | 73.28 |
+| `C5_Library_Quiet__TP03_ManySmall` | TP03 | 42 | 7200 | 10, 30 | 1k, 10k | 0.5733 | 13266.4 | 39.9 | 0.00 | 73.28 |
+| `C5_Library_Quiet__TP04_FewLarge` | TP04 | 42 | 14400 | 180, 300 | 500k, 2M | 0.4254 | 12847.8 | 89.8 | 29.41 | 73.28 |
+| `C5_Library_Quiet__TP05_CriticalTTL` | TP05 | 42 | 5 | 60, 120 | 10k, 100k | 0.0021 | 25.2 | 54.0 | 1.10 | 73.28 |
+| `C5_Library_Quiet__TP06_OneToMany` | TP06 | 42 | 7200 | 30, 60 | 10k, 100k | 0.6412 | 11521.1 | 40.1 | 0.01 | 73.28 |
+| `C5_Library_Quiet__TP07_BurstWindow` | TP07 | 42 | 7200 | 5, 15 | 50k, 150k | 0.9707 | 14136.5 | 39.3 | 0.00 | 73.28 |
+| `C5_Library_Quiet__TP08_HubTarget` | TP08 | 42 | 7200 | 30, 60 | 50k, 150k | 0.5629 | 13169.0 | 52.7 | 9.34 | 73.28 |
+| `C5_Library_Quiet__TP09_Bimodal` | TP09 | 42 | 7200 | 60, 120 | 10k, 50k | 0.4162 | 13324.2 | 75.2 | 22.78 | 73.28 |
+| `C5_Library_Quiet__TP10_Storm` | TP10 | 42 | 60 | 5, 10 | 100k, 500k | 0.0427 | 1958.2 | 39.0 | 2.57 | 73.28 |
+| `C5_Library_Quiet__TP11_ManyToOne` | TP11 | 42 | 7200 | 30, 60 | 10k, 100k | 0.7258 | 11381.0 | 31.5 | 0.00 | 73.28 |
+| `C5_Library_Quiet__TP12_GroupToGroup` | TP12 | 42 | 7200 | 60, 120 | 50k, 150k | 0.5787 | 12938.8 | 39.4 | 0.00 | 73.28 |
 
 ### Spatial heatmaps
 
@@ -487,18 +487,18 @@ Fast directional evacuation movement (2–4 m/s, minimal wait).
 
 | Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
 |----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
-| `C6_EmergencyDrill_Evacuation__TP01_Baseline` | TP01 | 80 | 7200 | 60, 120 | 50k, 150k | 0.9383 | 351.2 | 78.8 | 0.00 | 83.16 |
-| `C6_EmergencyDrill_Evacuation__TP02_LowLoad` | TP02 | 80 | 21600 | 300, 600 | 10k, 100k | 0.9412 | 397.7 | 76.0 | 0.00 | 81.17 |
-| `C6_EmergencyDrill_Evacuation__TP03_ManySmall` | TP03 | 80 | 7200 | 10, 30 | 1k, 10k | 0.9432 | 399.4 | 78.1 | 0.00 | 81.84 |
-| `C6_EmergencyDrill_Evacuation__TP04_FewLarge` | TP04 | 80 | 14400 | 180, 300 | 500k, 2M | 1.0000 | 334.8 | 75.5 | 0.00 | 81.65 |
-| `C6_EmergencyDrill_Evacuation__TP05_CriticalTTL` | TP05 | 80 | 5 | 60, 120 | 10k, 100k | 0.2840 | 174.1 | 64.9 | 19.04 | 83.16 |
-| `C6_EmergencyDrill_Evacuation__TP06_OneToMany` | TP06 | 80 | 7200 | 30, 60 | 10k, 100k | 0.9627 | 378.9 | 77.3 | 0.00 | 79.94 |
-| `C6_EmergencyDrill_Evacuation__TP07_BurstWindow` | TP07 | 80 | 7200 | 5, 15 | 50k, 150k | 1.0000 | 418.8 | 78.0 | 0.00 | 80.32 |
-| `C6_EmergencyDrill_Evacuation__TP08_HubTarget` | TP08 | 80 | 7200 | 30, 60 | 50k, 150k | 0.9441 | 342.2 | 78.2 | 0.00 | 79.94 |
-| `C6_EmergencyDrill_Evacuation__TP09_Bimodal` | TP09 | 80 | 7200 | 60, 120 | 10k, 50k | 0.9583 | 382.2 | 77.2 | 0.00 | 82.31 |
-| `C6_EmergencyDrill_Evacuation__TP10_Storm` | TP10 | 80 | 60 | 5, 10 | 100k, 500k | 0.8244 | 965.0 | 62.2 | 43.20 | 81.08 |
-| `C6_EmergencyDrill_Evacuation__TP11_ManyToOne` | TP11 | 80 | 7200 | 30, 60 | 10k, 100k | 0.9379 | 372.8 | 78.9 | 0.00 | 79.94 |
-| `C6_EmergencyDrill_Evacuation__TP12_GroupToGroup` | TP12 | 80 | 7200 | 60, 120 | 50k, 150k | 0.9875 | 351.6 | 76.2 | 0.00 | 82.31 |
+| `C6_EmergencyDrill_Evacuation__TP01_Baseline` | TP01 | 80 | 7200 | 60, 120 | 50k, 150k | 0.9383 | 351.2 | 78.8 | 0.00 | 76.63 |
+| `C6_EmergencyDrill_Evacuation__TP02_LowLoad` | TP02 | 80 | 21600 | 300, 600 | 10k, 100k | 0.9412 | 397.7 | 76.0 | 0.00 | 75.63 |
+| `C6_EmergencyDrill_Evacuation__TP03_ManySmall` | TP03 | 80 | 7200 | 10, 30 | 1k, 10k | 0.9432 | 399.4 | 78.1 | 0.00 | 76.04 |
+| `C6_EmergencyDrill_Evacuation__TP04_FewLarge` | TP04 | 80 | 14400 | 180, 300 | 500k, 2M | 1.0000 | 334.8 | 75.5 | 0.00 | 75.81 |
+| `C6_EmergencyDrill_Evacuation__TP05_CriticalTTL` | TP05 | 80 | 5 | 60, 120 | 10k, 100k | 0.2840 | 174.1 | 64.9 | 19.04 | 76.63 |
+| `C6_EmergencyDrill_Evacuation__TP06_OneToMany` | TP06 | 80 | 7200 | 30, 60 | 10k, 100k | 0.9627 | 378.9 | 77.3 | 0.00 | 74.40 |
+| `C6_EmergencyDrill_Evacuation__TP07_BurstWindow` | TP07 | 80 | 7200 | 5, 15 | 50k, 150k | 1.0000 | 418.8 | 78.0 | 0.00 | 74.87 |
+| `C6_EmergencyDrill_Evacuation__TP08_HubTarget` | TP08 | 80 | 7200 | 30, 60 | 50k, 150k | 0.9441 | 342.2 | 78.2 | 0.00 | 74.40 |
+| `C6_EmergencyDrill_Evacuation__TP09_Bimodal` | TP09 | 80 | 7200 | 60, 120 | 10k, 50k | 0.9583 | 382.2 | 77.2 | 0.00 | 76.04 |
+| `C6_EmergencyDrill_Evacuation__TP10_Storm` | TP10 | 80 | 60 | 5, 10 | 100k, 500k | 0.8244 | 965.0 | 62.2 | 43.20 | 74.63 |
+| `C6_EmergencyDrill_Evacuation__TP11_ManyToOne` | TP11 | 80 | 7200 | 30, 60 | 10k, 100k | 0.9379 | 372.8 | 78.9 | 0.00 | 74.40 |
+| `C6_EmergencyDrill_Evacuation__TP12_GroupToGroup` | TP12 | 80 | 7200 | 60, 120 | 50k, 150k | 0.9875 | 351.6 | 76.2 | 0.00 | 77.63 |
 
 ### Spatial heatmaps
 
@@ -557,7 +557,7 @@ Heatmaps trace rapid sweep along evacuation paths; contacts are fleeting but spa
 ## Validation status
 
 ```bash
-scenarios/analysis/.venv/bin/python scenarios/setup/finalize_kumpula_campus.py --apply --install
+python3 scenarios/setup/regenerate_family_routes.py --map KumpulaCampus --apply --install
 ```
 
 Report: `scenarios/analysis/reports/maps/KumpulaCampus_final_decision.md`  

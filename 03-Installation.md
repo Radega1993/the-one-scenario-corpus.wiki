@@ -39,7 +39,7 @@ the-one/
     ├── base_scenarios/    # 45 base .settings (no TP)
     ├── corpus_v1/         # 540 environmental .settings (with TP)
     ├── maps/wkt/          # Version-controlled canonical WKT
-    ├── setup/             # Map pipeline and finalize scripts
+    ├── setup/             # Map pipeline (bootstrap, validate, calibrate)
     ├── analysis/          # run_all_scenarios.py, reports, figures
     └── .wiki-clone/       # This wiki
 ```
@@ -99,7 +99,7 @@ python3 scenarios/setup/validate_maps.py
 python3 scenarios/setup/build_map_assets_inventory.py --include-data
 python3 scenarios/setup/validate_bus_routes.py
 python3 scenarios/setup/validate_map_pois.py
-python3 scenarios/setup/audit_route_usage.py
+python3 scenarios/setup/audit_world_size_settings.py
 scenarios/analysis/.venv/bin/python scenarios/setup/render_wiki_map_previews.py
 ```
 
@@ -182,6 +182,48 @@ python3 scenarios/analysis/run_all_scenarios.py --corpus corpus_v1 \
 
 Default timeout per scenario: 7200 s (2 h); see `--timeout` in `--help`.
 
+## Setting up on another device
+
+Use this workflow when moving the benchmark to a new laptop, server, or teammate machine. **OpenStreetMap is not required** if the clone includes `scenarios/maps/wkt/` (the normal case).
+
+| Step | Command / note |
+|------|----------------|
+| Clone | `git clone <repo-url> the-one && cd the-one` |
+| Java | `./compile.sh` from repository root |
+| Python | `cd scenarios/analysis && python3 -m venv .venv && source .venv/bin/activate && pip install -r ../../requirements.txt` |
+| Maps (fast) | `bash scenarios/setup/bootstrap_maps.sh --install` — copies canonical WKT to `data/`; no `osmnx` |
+| Maps (regenerate WKT only) | `pip install -r scenarios/setup/requirements_maps.txt` then full `bash scenarios/setup/bootstrap_maps.sh` + `--install` |
+| Verify | `find scenarios/base_scenarios -name '*.settings' \| wc -l` → **45**; `find scenarios/corpus_v1 -name '*.settings' \| wc -l` → **540** |
+| Validate maps | `python3 scenarios/setup/validate_maps.py` (six active maps should PASS) |
+| Optional | `python3 scenarios/setup/audit_world_size_settings.py` — cross-check `worldSize` vs `scenarios/analysis/data/world_size_calibration.csv` |
+| Smoke (base) | `./one.sh scenarios/base_scenarios/01_urban/U1_CBD_Commuting_HelsinkiDowntown.settings` |
+| Smoke (corpus) | `./one.sh scenarios/corpus_v1/01_urban/U1_CBD_Commuting_HelsinkiDowntown__TP01_Baseline.settings` |
+
+Run all commands from the **repository root** unless noted otherwise. The ONE and analysis scripts expect `data/{MapName}/` paths relative to that root.
+
+### Scenario auxiliary routes (R2 / S1 / S6)
+
+The full **540** corpus is simulable when auxiliary route WKT for bases `R2_VillagesTrails_InterVillage`, `S1_StrongCommunities_LimitedMixing`, and `S6_FamilyGroups_LocalRoutines` are present (22 files under `scenarios/maps/wkt/`).
+
+On a fresh clone, generate and install them (does **not** modify `roads.wkt`, POIs, or family semantic routes):
+
+```bash
+scenarios/analysis/.venv/bin/python scenarios/setup/generate_scenario_aux_routes.py --apply --install
+scenarios/analysis/.venv/bin/python scenarios/setup/validate_scenario_geometry.py --tree base
+```
+
+Re-simulate only those 36 TP variants:
+
+```bash
+python3 scenarios/analysis/run_all_scenarios.py --corpus corpus_v1 \
+  --scenario-base R2_VillagesTrails_InterVillage \
+  --scenario-base S1_StrongCommunities_LimitedMixing \
+  --scenario-base S6_FamilyGroups_LocalRoutines \
+  --extra-settings scenarios/analysis/overlays/routing_contact_reports_overrides.txt \
+  --extra-settings scenarios/analysis/overlays/spatial_occupancy_reports_overrides.txt \
+  --jobs 4 --timeout 210600
+```
+
 ## Common problems
 
 | Problem | What to check |
@@ -193,16 +235,20 @@ Default timeout per scenario: 7200 s (2 h); see `--timeout` in `--help`.
 | Analysis script import errors | Activate venv; `pip install -r requirements.txt` from repo root. |
 | Wrong report directory | `Report.reportDir` in `.settings` vs analysis expecting `scenarios/analysis/reports/`. |
 | Very long runs | Use `--dry-run`, `--family`, `--tp`, or `--settings` to subset; TP03/TP10 on dense scenarios are often heavy. |
+| `pip` / venv errors during bootstrap | Install maps manually: `mkdir -p data && cp -r scenarios/maps/wkt/* data/` (same layout as `--install`). |
+| Missing auxiliary route WKT (R2/S1/S6) | Run `generate_scenario_aux_routes.py --apply --install` (see [Scenario auxiliary routes](#scenario-auxiliary-routes-r2--s1--s6)). |
 
 ## Reproducibility checklist
 
-- [ ] Repository cloned
+- [ ] Repository cloned; shell cwd is repository root for `./one.sh` and setup scripts
 - [ ] Java available; `./compile.sh` succeeds
 - [ ] Python venv created; `requirements.txt` installed
-- [ ] Maps installed to `data/` (`bootstrap_maps.sh --install`)
+- [ ] Maps installed to `data/` (`bootstrap_maps.sh --install` or manual copy from `scenarios/maps/wkt/`)
 - [ ] Settings counts: 45 / 540
+- [ ] `validate_maps.py` PASS for six environmental maps
 - [ ] Smoke test: `./one.sh` on one base scenario completes
-- [ ] Reports appear under configured `reports/` directory
+- [ ] Simulator reports under `reports/` (repo root) — do not edit by hand
+- [ ] Analysis methodology under `scenarios/analysis/reports/` — regenerated by scripts, not hand-edited
 - [ ] (Optional) Wiki map PNGs present in `scenarios/.wiki-clone/assets/maps/`
 - [ ] (Optional) Analysis scripts run from `scenarios/analysis/` with venv active
 

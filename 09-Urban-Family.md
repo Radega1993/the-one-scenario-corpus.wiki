@@ -15,20 +15,20 @@ The urban family models **commuter-like mobility** in a dense downtown: homes, o
 | Map type | OSM urban downtown |
 | `worldSize` | 1713 × 1459 m |
 | Main movement models | WorkingDayMovement, BusMovement |
-| Corpus role | Environmental corpus (`base_scenarios/` + `corpus_v1/`) |
+| Corpus role | Environmental corpus |
 
-![HelsinkiDowntown urban map](assets/maps/HelsinkiDowntown.png)
+![HelsinkiDowntown map](assets/maps/HelsinkiDowntown.png)
 
 **Visual legend:** Blue lines = road/trail graph. Solid coloured routes = resolved graph paths. Dotted lines = stop-order references. Points = POIs.
 
-> **Note:** Some analysis CSVs still label the dataset as `HelsinkiMedium` (legacy name). Runtime paths and WKT assets use **`data/HelsinkiDowntown/`**.
+> **Note:** Some analysis CSVs still label the dataset as `HelsinkiMedium` (legacy name). Runtime paths and WKT assets use **`data/HelsinkiDowntown/`.**
 
 ## Why this map fits this family
 
 | Criterion | Justification |
 |-----------|---------------|
 | Spatial archetype | Dense urban downtown with homes, offices, meeting spots and connected streets |
-| Mobility compatibility | `WorkingDayMovement` POIs and `BusMovement` on `A_bus.wkt` |
+| Mobility compatibility | WorkingDayMovement POIs and BusMovement on `A_bus.wkt` |
 | Expected DTN/OppNet behaviour | Frequent co-location at offices and bus corridors; rush peaks from wait/speed levers |
 | Main limitation | Single Finnish CBD extract; not globally representative |
 
@@ -36,21 +36,19 @@ The urban family models **commuter-like mobility** in a dense downtown: homes, o
 
 | Base ID | Purpose | Hosts (TP01) | Main lever | Detail |
 |---------|---------|---------------:|------------|--------|
-| `U1_CBD_Commuting_HelsinkiDowntown` | Concentrated offices, rush peaks | 81 | `nrOfOffices=12`, `timeDiffSTD=1200` | [U1](#u1-cbd-commuting) |
-| `U2_SparseUrban_HelsinkiDowntown` | Low density on same map | 36 | `nrofHosts=35`, `nrOfOffices=4` | [U2](#u2-sparse-urban) |
-| `U3_MicroMobility_HelsinkiDowntown` | Many nodes, small buffers | 151 | `nrofHosts=150`, `bufferSize=2M` | [U3](#u3-micro-mobility) |
-| `U4_CongestionHotspot_HelsinkiDowntown` | Corridor / buffer stress | 81 | `okMaps=1`, `nrOfOffices=14` | [U4](#u4-congestion-hotspot) |
-| `U5_WorkdayShort_HelsinkiDowntown` | Shorter workday | 81 | `workDayLength=14400` | [U5](#u5-workday-short) |
-| `U6_OfficeWaitHeavyTail_HelsinkiDowntown` | Heavy-tail office waits | 81 | Pareto office waits 600–2400 s | [U6](#u6-office-wait-heavy-tail) |
-| `U7_HighTimeVariance_HelsinkiDowntown` | High activity time variance | 81 | `timeDiffSTD=3600` | [U7](#u7-high-time-variance) |
-
-U2 was renamed from `SparseSuburb` to **SparseUrban** — sparsity is a parameter lever, not a map change.
+| `U1_CBD_Commuting_HelsinkiDowntown` | CBD commuting | 81 | `nrOfOffices=12` | [U1](#u1-cbd-commuting) |
+| `U2_SparseUrban_HelsinkiDowntown` | Sparse urban | 36 | Low density | [U2](#u2-sparse-urban) |
+| `U3_MicroMobility_HelsinkiDowntown` | Micro mobility | 151 | Many hosts, small buffers | [U3](#u3-micro-mobility) |
+| `U4_CongestionHotspot_HelsinkiDowntown` | Congestion hotspot | 81 | Corridor stress | [U4](#u4-congestion-hotspot) |
+| `U5_WorkdayShort_HelsinkiDowntown` | Short workday | 81 | `workDayLength=14400` | [U5](#u5-workday-short) |
+| `U6_OfficeWaitHeavyTail_HelsinkiDowntown` | Heavy-tail waits | 81 | Pareto office waits | [U6](#u6-office-wait-heavy-tail) |
+| `U7_HighTimeVariance_HelsinkiDowntown` | High time variance | 81 | `timeDiffSTD=3600` | [U7](#u7-high-time-variance) |
 
 ## Movement models
 
 - **WorkingDayMovement:** pedestrians between home, office, and meeting POIs on `roads.wkt`.
 - **BusMovement:** bus host on `A_bus.wkt`; resolved paths follow the road graph.
-- `Group.routeFile = data/HelsinkiDowntown/A_bus.wkt` when `busControlSystemNr = -1` (The ONE stop lookup requirement).
+- `Group.routeFile = data/HelsinkiDowntown/A_bus.wkt` when `busControlSystemNr = -1`.
 
 ## WKT assets
 
@@ -65,45 +63,41 @@ Canonical: `scenarios/maps/wkt/HelsinkiDowntown/`. Runtime: `data/HelsinkiDownto
 
 ## Traffic profile expansion
 
-- **Base:** `scenarios/base_scenarios/01_urban/` — 7 scenarios without TP `Events*` blocks.
-- **Corpus:** `scenarios/corpus_v1/01_urban/` — each base × 12 profiles (TP01–TP12) → **84** settings.
+- **Base:** `scenarios/base_scenarios/01_urban/` — 7 scenarios.
+- **Corpus:** `scenarios/corpus_v1/01_urban/` — × 12 TP → **84** settings.
 
-Routing and spatial metrics in the tables below use the standard analysis overlays (`routing_contact_reports_overrides.txt`, `spatial_occupancy_reports_overrides.txt`) and aggregated CSVs under `scenarios/analysis/data/`.
+Routing and spatial metrics use overlays (`routing_contact_reports_overrides.txt`, `spatial_occupancy_reports_overrides.txt`) and CSVs under `scenarios/analysis/data/`.
 
 ## Scenario documentation
 
-Each base scenario has **12 traffic-profile variants**. Tables list manifest traffic parameters plus **delivery ratio**, **latency**, **overhead**, **drop ratio** (`output_metrics.csv`) and **road-cell coverage** (`coverage_road_cells_pct` from `spatial_occupancy_metrics.csv`). Spatial heatmaps are copied from the analysis pipeline (`--zoom-mode roads`).
+Each base has **12 traffic-profile variants**. Tables: manifest traffic params, **delivery / latency / overhead / drop** (`output_metrics.csv`), **`coverage_road_cells_pct`** (`spatial_occupancy_metrics.csv`). Heatmaps: analysis pipeline (`--zoom-mode roads`).
 
 ## U1 — CBD Commuting {#u1-cbd-commuting}
 
-Concentrated CBD offices and sharper morning/evening peaks via lower `timeDiffSTD` and more offices.
+Concentrated CBD offices and sharper morning/evening peaks.
 
-**Main lever:** `nrOfOffices=12`, `timeDiffSTD=1200`, `workDayLength=28800`
+**Main lever:** `nrOfOffices=12`, `timeDiffSTD=1200`
 
 | Parameter | Value |
 |-----------|-------|
-| Pedestrian hosts (+ 1 bus) | 80 + 1 |
-| Offices | 12 |
-| timeDiffSTD | 1200 s |
-| workDayLength | 28800 s (8 h) |
-| Buffer (pedestrians) | 45M |
+| Hosts (TP01) | 81 |
 
 ### Traffic profiles and simulation results
 
 | Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
 |----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
-| `U1_CBD_Commuting_HelsinkiDowntown__TP01_Baseline` | TP01 | 81 | 7200 | 60, 120 | 50k, 150k | 0.5671 | 13512.1 | 75.3 | 0.00 | 69.83 |
-| `U1_CBD_Commuting_HelsinkiDowntown__TP02_LowLoad` | TP02 | 81 | 21600 | 300, 600 | 10k, 100k | 0.5521 | 13422.6 | 77.1 | 0.00 | 66.21 |
-| `U1_CBD_Commuting_HelsinkiDowntown__TP03_ManySmall` | TP03 | 81 | 7200 | 10, 30 | 1k, 10k | 0.5446 | 14119.1 | 69.8 | 0.00 | 70.44 |
-| `U1_CBD_Commuting_HelsinkiDowntown__TP04_FewLarge` | TP04 | 81 | 14400 | 180, 300 | 500k, 2M | 0.4693 | 14380.7 | 659.9 | 296.72 | 72.10 |
-| `U1_CBD_Commuting_HelsinkiDowntown__TP05_CriticalTTL` | TP05 | 81 | 5 | 60, 120 | 10k, 100k | 0.0203 | 60.4 | 87.1 | 2.76 | 69.83 |
-| `U1_CBD_Commuting_HelsinkiDowntown__TP06_OneToMany` | TP06 | 81 | 7200 | 30, 60 | 10k, 100k | 0.6969 | 10081.3 | 151.0 | 55.39 | 71.04 |
-| `U1_CBD_Commuting_HelsinkiDowntown__TP07_BurstWindow` | TP07 | 81 | 7200 | 5, 15 | 50k, 150k | 0.6995 | 22181.7 | 75.4 | 0.00 | 66.52 |
-| `U1_CBD_Commuting_HelsinkiDowntown__TP08_HubTarget` | TP08 | 81 | 7200 | 30, 60 | 50k, 150k | 0.4928 | 13022.7 | 504.3 | 220.58 | 71.04 |
-| `U1_CBD_Commuting_HelsinkiDowntown__TP09_Bimodal` | TP09 | 81 | 7200 | 60, 120 | 10k, 50k | 0.4643 | 14427.8 | 603.1 | 264.83 | 69.83 |
-| `U1_CBD_Commuting_HelsinkiDowntown__TP10_Storm` | TP10 | 81 | 60 | 5, 10 | 100k, 500k | 0.0970 | 1623.9 | 458.4 | 45.32 | 70.44 |
-| `U1_CBD_Commuting_HelsinkiDowntown__TP11_ManyToOne` | TP11 | 81 | 7200 | 30, 60 | 10k, 100k | 0.7165 | 10007.9 | 52.6 | 0.00 | 71.04 |
-| `U1_CBD_Commuting_HelsinkiDowntown__TP12_GroupToGroup` | TP12 | 81 | 7200 | 60, 120 | 50k, 150k | 0.6953 | 9853.2 | 182.5 | 73.12 | 66.21 |
+| `U1_CBD_Commuting_HelsinkiDowntown__TP01_Baseline` | TP01 | 81 | 7200 | 60, 120 | 50k, 150k | 0.4756 | 12833.9 | 76.3 | 0.00 | 65.27 |
+| `U1_CBD_Commuting_HelsinkiDowntown__TP02_LowLoad` | TP02 | 81 | 21600 | 300, 600 | 10k, 100k | 0.4896 | 12261.4 | 80.0 | 0.00 | 62.32 |
+| `U1_CBD_Commuting_HelsinkiDowntown__TP03_ManySmall` | TP03 | 81 | 7200 | 10, 30 | 1k, 10k | 0.4585 | 12987.5 | 68.1 | 0.00 | 64.59 |
+| `U1_CBD_Commuting_HelsinkiDowntown__TP04_FewLarge` | TP04 | 81 | 14400 | 180, 300 | 500k, 2M | 0.3296 | 11330.0 | 697.8 | 217.89 | 67.08 |
+| `U1_CBD_Commuting_HelsinkiDowntown__TP05_CriticalTTL` | TP05 | 81 | 5 | 60, 120 | 10k, 100k | 0.0081 | 107.1 | 102.2 | 1.83 | 65.27 |
+| `U1_CBD_Commuting_HelsinkiDowntown__TP06_OneToMany` | TP06 | 81 | 7200 | 30, 60 | 10k, 100k | 0.6495 | 8368.1 | 106.1 | 23.46 | 66.86 |
+| `U1_CBD_Commuting_HelsinkiDowntown__TP07_BurstWindow` | TP07 | 81 | 7200 | 5, 15 | 50k, 150k | 0.6148 | 17773.4 | 73.5 | 0.00 | 62.77 |
+| `U1_CBD_Commuting_HelsinkiDowntown__TP08_HubTarget` | TP08 | 81 | 7200 | 30, 60 | 50k, 150k | 0.3876 | 13250.2 | 359.1 | 113.25 | 66.86 |
+| `U1_CBD_Commuting_HelsinkiDowntown__TP09_Bimodal` | TP09 | 81 | 7200 | 60, 120 | 10k, 50k | 0.3588 | 12749.3 | 480.7 | 158.24 | 65.27 |
+| `U1_CBD_Commuting_HelsinkiDowntown__TP10_Storm` | TP10 | 81 | 60 | 5, 10 | 100k, 500k | 0.0899 | 1684.5 | 247.5 | 23.13 | 65.38 |
+| `U1_CBD_Commuting_HelsinkiDowntown__TP11_ManyToOne` | TP11 | 81 | 7200 | 30, 60 | 10k, 100k | 0.6794 | 7932.3 | 44.1 | 0.00 | 66.86 |
+| `U1_CBD_Commuting_HelsinkiDowntown__TP12_GroupToGroup` | TP12 | 81 | 7200 | 60, 120 | 50k, 150k | 0.6442 | 7962.5 | 89.0 | 7.02 | 62.32 |
 
 ### Spatial heatmaps
 
@@ -157,38 +151,34 @@ Concentrated CBD offices and sharper morning/evening peaks via lower `timeDiffST
 
 ### Interpretation
 
-Heatmaps show occupancy along the bus corridor and office clusters in the CBD grid. Twelve traffic profiles separate routing stress from this fixed commuter geometry; `coverage_road_cells_pct` stays in a narrow band (~66–72%) because mobility is map-constrained.
+Heatmaps show office and corridor hotspots; baseline delivery moderate with high road coverage.
 
 ## U2 — Sparse Urban {#u2-sparse-urban}
 
-Same `HelsinkiDowntown` map with deliberately low host and office counts (sparsity lever, not a map swap).
+Low density on the same downtown map.
 
 **Main lever:** `nrofHosts=35`, `nrOfOffices=4`
 
 | Parameter | Value |
 |-----------|-------|
-| Pedestrian hosts (+ 1 bus) | 35 + 1 |
-| Offices | 4 |
-| timeDiffSTD | 1800 s |
-| workDayLength | 28800 s |
-| Buffer | 50M |
+| Hosts (TP01) | 36 |
 
 ### Traffic profiles and simulation results
 
 | Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
 |----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
-| `U2_SparseUrban_HelsinkiDowntown__TP01_Baseline` | TP01 | 36 | 7200 | 60, 120 | 50k, 150k | nan | nan | nan | nan | 50.53 |
-| `U2_SparseUrban_HelsinkiDowntown__TP02_LowLoad` | TP02 | 36 | 21600 | 300, 600 | 10k, 100k | nan | nan | nan | nan | 50.53 |
-| `U2_SparseUrban_HelsinkiDowntown__TP03_ManySmall` | TP03 | 36 | 7200 | 10, 30 | 1k, 10k | nan | nan | nan | nan | 46.15 |
-| `U2_SparseUrban_HelsinkiDowntown__TP04_FewLarge` | TP04 | 36 | 14400 | 180, 300 | 500k, 2M | nan | nan | nan | nan | 50.53 |
-| `U2_SparseUrban_HelsinkiDowntown__TP05_CriticalTTL` | TP05 | 36 | 5 | 60, 120 | 10k, 100k | nan | nan | nan | nan | 50.53 |
-| `U2_SparseUrban_HelsinkiDowntown__TP06_OneToMany` | TP06 | 36 | 7200 | 30, 60 | 10k, 100k | nan | nan | nan | nan | 50.53 |
-| `U2_SparseUrban_HelsinkiDowntown__TP07_BurstWindow` | TP07 | 36 | 7200 | 5, 15 | 50k, 150k | nan | nan | nan | nan | 49.32 |
-| `U2_SparseUrban_HelsinkiDowntown__TP08_HubTarget` | TP08 | 36 | 7200 | 30, 60 | 50k, 150k | nan | nan | nan | nan | 50.53 |
-| `U2_SparseUrban_HelsinkiDowntown__TP09_Bimodal` | TP09 | 36 | 7200 | 60, 120 | 10k, 50k | nan | nan | nan | nan | 50.53 |
-| `U2_SparseUrban_HelsinkiDowntown__TP10_Storm` | TP10 | 36 | 60 | 5, 10 | 100k, 500k | nan | nan | nan | nan | 47.06 |
-| `U2_SparseUrban_HelsinkiDowntown__TP11_ManyToOne` | TP11 | 36 | 7200 | 30, 60 | 10k, 100k | nan | nan | nan | nan | 50.53 |
-| `U2_SparseUrban_HelsinkiDowntown__TP12_GroupToGroup` | TP12 | 36 | 7200 | 60, 120 | 50k, 150k | nan | nan | nan | nan | 50.53 |
+| `U2_SparseUrban_HelsinkiDowntown__TP01_Baseline` | TP01 | 36 | 7200 | 60, 120 | 50k, 150k | 0.3243 | 13334.1 | 31.5 | 0.00 | 46.20 |
+| `U2_SparseUrban_HelsinkiDowntown__TP02_LowLoad` | TP02 | 36 | 21600 | 300, 600 | 10k, 100k | 0.3196 | 10898.7 | 33.8 | 0.00 | 46.20 |
+| `U2_SparseUrban_HelsinkiDowntown__TP03_ManySmall` | TP03 | 36 | 7200 | 10, 30 | 1k, 10k | 0.3161 | 12803.0 | 29.6 | 0.00 | 43.25 |
+| `U2_SparseUrban_HelsinkiDowntown__TP04_FewLarge` | TP04 | 36 | 14400 | 180, 300 | 500k, 2M | 0.2376 | 11077.1 | 165.6 | 34.78 | 46.20 |
+| `U2_SparseUrban_HelsinkiDowntown__TP05_CriticalTTL` | TP05 | 36 | 5 | 60, 120 | 10k, 100k | 0.0126 | 84.4 | 26.5 | 1.33 | 46.20 |
+| `U2_SparseUrban_HelsinkiDowntown__TP06_OneToMany` | TP06 | 36 | 7200 | 30, 60 | 10k, 100k | 0.5093 | 9080.3 | 34.3 | 1.67 | 46.20 |
+| `U2_SparseUrban_HelsinkiDowntown__TP07_BurstWindow` | TP07 | 36 | 7200 | 5, 15 | 50k, 150k | 0.4679 | 19167.4 | 30.8 | 0.00 | 44.04 |
+| `U2_SparseUrban_HelsinkiDowntown__TP08_HubTarget` | TP08 | 36 | 7200 | 30, 60 | 50k, 150k | 0.2247 | 11523.3 | 85.1 | 10.14 | 46.20 |
+| `U2_SparseUrban_HelsinkiDowntown__TP09_Bimodal` | TP09 | 36 | 7200 | 60, 120 | 10k, 50k | 0.2674 | 13117.7 | 118.7 | 26.02 | 46.20 |
+| `U2_SparseUrban_HelsinkiDowntown__TP10_Storm` | TP10 | 36 | 60 | 5, 10 | 100k, 500k | 0.0822 | 1418.6 | 52.9 | 5.24 | 42.79 |
+| `U2_SparseUrban_HelsinkiDowntown__TP11_ManyToOne` | TP11 | 36 | 7200 | 30, 60 | 10k, 100k | 0.5619 | 9280.1 | 13.1 | 0.00 | 46.20 |
+| `U2_SparseUrban_HelsinkiDowntown__TP12_GroupToGroup` | TP12 | 36 | 7200 | 60, 120 | 50k, 150k | 0.5051 | 9529.1 | 34.1 | 0.00 | 46.20 |
 
 ### Spatial heatmaps
 
@@ -242,37 +232,34 @@ Same `HelsinkiDowntown` map with deliberately low host and office counts (sparsi
 
 ### Interpretation
 
-Lower density reduces visited road cells versus U1/U4–U7 on the same topology. Useful as a within-map contrast for contact opportunity without changing the street graph.
+Lower host count reduces corridor saturation; coverage and delivery drop versus U1.
 
 ## U3 — Micro Mobility {#u3-micro-mobility}
 
-High pedestrian count with small buffers — many fast-turnover nodes on the downtown graph.
+Many nodes with small buffers — micro-mobility stress.
 
 **Main lever:** `nrofHosts=150`, `bufferSize=2M`
 
 | Parameter | Value |
 |-----------|-------|
-| Pedestrian hosts (+ 1 bus) | 150 + 1 |
-| Offices | 10 |
-| Buffer (pedestrians) | 2M |
-| workDayLength | 28800 s |
+| Hosts (TP01) | 151 |
 
 ### Traffic profiles and simulation results
 
 | Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
 |----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
-| `U3_MicroMobility_HelsinkiDowntown__TP01_Baseline` | TP01 | 151 | 7200 | 60, 120 | 50k, 150k | 0.0915 | 9275.2 | 14842.0 | 1353.04 | 79.19 |
-| `U3_MicroMobility_HelsinkiDowntown__TP02_LowLoad` | TP02 | 151 | 21600 | 300, 600 | 10k, 100k | 0.4421 | 13269.7 | 11158.5 | 4888.76 | 78.13 |
-| `U3_MicroMobility_HelsinkiDowntown__TP03_ManySmall` | TP03 | 151 | 7200 | 10, 30 | 1k, 10k | 0.3419 | 13979.2 | 914.9 | 293.98 | 77.22 |
-| `U3_MicroMobility_HelsinkiDowntown__TP04_FewLarge` | TP04 | 151 | 14400 | 180, 300 | 500k, 2M | 0.0824 | 17333.0 | 3239.3 | 266.76 | 79.03 |
-| `U3_MicroMobility_HelsinkiDowntown__TP05_CriticalTTL` | TP05 | 151 | 5 | 60, 120 | 10k, 100k | 0.0062 | 74.3 | 348.7 | 3.17 | 79.19 |
-| `U3_MicroMobility_HelsinkiDowntown__TP06_OneToMany` | TP06 | 151 | 7200 | 30, 60 | 10k, 100k | 0.5825 | 9645.0 | 1703.5 | 987.30 | 77.38 |
-| `U3_MicroMobility_HelsinkiDowntown__TP07_BurstWindow` | TP07 | 151 | 7200 | 5, 15 | 50k, 150k | 0.2500 | 20746.2 | 5125.0 | 1275.52 | 79.34 |
-| `U3_MicroMobility_HelsinkiDowntown__TP08_HubTarget` | TP08 | 151 | 7200 | 30, 60 | 50k, 150k | 0.0948 | 11916.9 | 10068.0 | 953.10 | 77.38 |
-| `U3_MicroMobility_HelsinkiDowntown__TP09_Bimodal` | TP09 | 151 | 7200 | 60, 120 | 10k, 50k | 0.1920 | 12573.4 | 6803.3 | 1294.99 | 75.87 |
-| `U3_MicroMobility_HelsinkiDowntown__TP10_Storm` | TP10 | 151 | 60 | 5, 10 | 100k, 500k | 0.0318 | 1237.5 | 2414.9 | 77.59 | 78.58 |
-| `U3_MicroMobility_HelsinkiDowntown__TP11_ManyToOne` | TP11 | 151 | 7200 | 30, 60 | 10k, 100k | 0.2320 | 7118.6 | 2501.7 | 576.39 | 77.38 |
-| `U3_MicroMobility_HelsinkiDowntown__TP12_GroupToGroup` | TP12 | 151 | 7200 | 60, 120 | 50k, 150k | 0.5910 | 10436.0 | 3084.8 | 1818.12 | 79.03 |
+| `U3_MicroMobility_HelsinkiDowntown__TP01_Baseline` | TP01 | 151 | 7200 | 60, 120 | 50k, 150k | 0.1143 | 11603.5 | 6331.1 | 719.51 | 74.80 |
+| `U3_MicroMobility_HelsinkiDowntown__TP02_LowLoad` | TP02 | 151 | 21600 | 300, 600 | 10k, 100k | 0.4316 | 10945.2 | 8144.5 | 3469.95 | 73.78 |
+| `U3_MicroMobility_HelsinkiDowntown__TP03_ManySmall` | TP03 | 151 | 7200 | 10, 30 | 1k, 10k | 0.3193 | 12725.9 | 896.8 | 267.46 | 72.30 |
+| `U3_MicroMobility_HelsinkiDowntown__TP04_FewLarge` | TP04 | 151 | 14400 | 180, 300 | 500k, 2M | 0.0989 | 8723.5 | 2113.7 | 208.80 | 74.23 |
+| `U3_MicroMobility_HelsinkiDowntown__TP05_CriticalTTL` | TP05 | 151 | 5 | 60, 120 | 10k, 100k | 0.0042 | 31.6 | 342.5 | 2.42 | 74.80 |
+| `U3_MicroMobility_HelsinkiDowntown__TP06_OneToMany` | TP06 | 151 | 7200 | 30, 60 | 10k, 100k | 0.5619 | 9420.6 | 1084.0 | 604.23 | 72.08 |
+| `U3_MicroMobility_HelsinkiDowntown__TP07_BurstWindow` | TP07 | 151 | 7200 | 5, 15 | 50k, 150k | 0.2283 | 17682.9 | 3465.0 | 784.62 | 74.01 |
+| `U3_MicroMobility_HelsinkiDowntown__TP08_HubTarget` | TP08 | 151 | 7200 | 30, 60 | 50k, 150k | 0.1216 | 12666.1 | 4055.2 | 491.44 | 72.08 |
+| `U3_MicroMobility_HelsinkiDowntown__TP09_Bimodal` | TP09 | 151 | 7200 | 60, 120 | 10k, 50k | 0.2007 | 14230.7 | 3740.1 | 739.42 | 71.17 |
+| `U3_MicroMobility_HelsinkiDowntown__TP10_Storm` | TP10 | 151 | 60 | 5, 10 | 100k, 500k | 0.0356 | 1407.5 | 1321.6 | 48.02 | 73.21 |
+| `U3_MicroMobility_HelsinkiDowntown__TP11_ManyToOne` | TP11 | 151 | 7200 | 30, 60 | 10k, 100k | 0.3351 | 7124.4 | 985.9 | 325.94 | 72.08 |
+| `U3_MicroMobility_HelsinkiDowntown__TP12_GroupToGroup` | TP12 | 151 | 7200 | 60, 120 | 50k, 150k | 0.5481 | 9585.4 | 1826.4 | 995.87 | 74.23 |
 
 ### Spatial heatmaps
 
@@ -326,38 +313,34 @@ High pedestrian count with small buffers — many fast-turnover nodes on the dow
 
 ### Interpretation
 
-More hosts increase spatial sampling of road cells; heatmaps look busier along arterials. Routing metrics diverge strongly under TP03/TP04/TP10 because buffer pressure dominates.
+Dense occupancy along paths; drop ratios rise under storm/large-message TPs.
 
 ## U4 — Congestion Hotspot {#u4-congestion-hotspot}
 
-Restrict movement to the primary road map and tighten buffers to stress corridor hotspots.
+Corridor and buffer stress with many offices.
 
-**Main lever:** `okMaps=1`, `bufferSize=44M`, `nrOfOffices=14`
+**Main lever:** `okMaps=1`, `nrOfOffices=14`
 
 | Parameter | Value |
 |-----------|-------|
-| Pedestrian hosts (+ 1 bus) | 80 + 1 |
-| Offices | 14 |
-| okMaps | 1 (main roads) |
-| Buffer | 44M |
-| workDayLength | 27900 s |
+| Hosts (TP01) | 81 |
 
 ### Traffic profiles and simulation results
 
 | Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
 |----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
-| `U4_CongestionHotspot_HelsinkiDowntown__TP01_Baseline` | TP01 | 81 | 7200 | 60, 120 | 50k, 150k | 0.3821 | 13880.6 | 72.6 | 0.00 | 66.82 |
-| `U4_CongestionHotspot_HelsinkiDowntown__TP02_LowLoad` | TP02 | 81 | 21600 | 300, 600 | 10k, 100k | 0.4063 | 10316.9 | 82.2 | 0.00 | 68.17 |
-| `U4_CongestionHotspot_HelsinkiDowntown__TP03_ManySmall` | TP03 | 81 | 7200 | 10, 30 | 1k, 10k | 0.3715 | 13160.0 | 73.2 | 0.00 | 65.46 |
-| `U4_CongestionHotspot_HelsinkiDowntown__TP04_FewLarge` | TP04 | 81 | 14400 | 180, 300 | 500k, 2M | 0.3017 | 13611.0 | 1054.2 | 307.35 | 67.72 |
-| `U4_CongestionHotspot_HelsinkiDowntown__TP05_CriticalTTL` | TP05 | 81 | 15 | 60, 120 | 10k, 100k | 0.0183 | 468.1 | 123.0 | 3.23 | 66.82 |
-| `U4_CongestionHotspot_HelsinkiDowntown__TP06_OneToMany` | TP06 | 81 | 7200 | 30, 60 | 10k, 100k | 0.5753 | 8281.9 | 243.1 | 96.17 | 68.17 |
-| `U4_CongestionHotspot_HelsinkiDowntown__TP07_BurstWindow` | TP07 | 81 | 7200 | 5, 15 | 50k, 150k | 0.5000 | 21439.1 | 75.2 | 0.00 | 66.52 |
-| `U4_CongestionHotspot_HelsinkiDowntown__TP08_HubTarget` | TP08 | 81 | 7200 | 30, 60 | 50k, 150k | 0.4010 | 12393.0 | 515.0 | 182.75 | 68.17 |
-| `U4_CongestionHotspot_HelsinkiDowntown__TP09_Bimodal` | TP09 | 81 | 7200 | 60, 120 | 10k, 50k | 0.2976 | 14320.3 | 847.2 | 237.94 | 66.82 |
-| `U4_CongestionHotspot_HelsinkiDowntown__TP10_Storm` | TP10 | 81 | 60 | 5, 10 | 100k, 500k | 0.0784 | 1702.2 | 299.2 | 24.34 | 65.76 |
-| `U4_CongestionHotspot_HelsinkiDowntown__TP11_ManyToOne` | TP11 | 81 | 7200 | 30, 60 | 10k, 100k | 0.6588 | 8555.5 | 42.8 | 0.00 | 68.17 |
-| `U4_CongestionHotspot_HelsinkiDowntown__TP12_GroupToGroup` | TP12 | 81 | 7200 | 60, 120 | 50k, 150k | 0.5849 | 7954.0 | 153.0 | 44.78 | 64.56 |
+| `U4_CongestionHotspot_HelsinkiDowntown__TP01_Baseline` | TP01 | 81 | 7200 | 60, 120 | 50k, 150k | 0.3577 | 13496.7 | 72.7 | 0.00 | 61.41 |
+| `U4_CongestionHotspot_HelsinkiDowntown__TP02_LowLoad` | TP02 | 81 | 21600 | 300, 600 | 10k, 100k | 0.3542 | 10866.7 | 83.1 | 0.00 | 62.09 |
+| `U4_CongestionHotspot_HelsinkiDowntown__TP03_ManySmall` | TP03 | 81 | 7200 | 10, 30 | 1k, 10k | 0.3237 | 14041.0 | 69.3 | 0.00 | 59.93 |
+| `U4_CongestionHotspot_HelsinkiDowntown__TP04_FewLarge` | TP04 | 81 | 14400 | 180, 300 | 500k, 2M | 0.1955 | 13544.6 | 734.1 | 133.21 | 62.77 |
+| `U4_CongestionHotspot_HelsinkiDowntown__TP05_CriticalTTL` | TP05 | 81 | 15 | 60, 120 | 10k, 100k | 0.0224 | 402.6 | 72.0 | 2.59 | 61.41 |
+| `U4_CongestionHotspot_HelsinkiDowntown__TP06_OneToMany` | TP06 | 81 | 7200 | 30, 60 | 10k, 100k | 0.5423 | 9728.0 | 122.9 | 29.02 | 62.09 |
+| `U4_CongestionHotspot_HelsinkiDowntown__TP07_BurstWindow` | TP07 | 81 | 7200 | 5, 15 | 50k, 150k | 0.5082 | 19340.4 | 74.6 | 0.00 | 61.52 |
+| `U4_CongestionHotspot_HelsinkiDowntown__TP08_HubTarget` | TP08 | 81 | 7200 | 30, 60 | 50k, 150k | 0.4361 | 13154.4 | 337.8 | 125.89 | 62.09 |
+| `U4_CongestionHotspot_HelsinkiDowntown__TP09_Bimodal` | TP09 | 81 | 7200 | 60, 120 | 10k, 50k | 0.2806 | 14112.3 | 399.7 | 98.26 | 61.41 |
+| `U4_CongestionHotspot_HelsinkiDowntown__TP10_Storm` | TP10 | 81 | 60 | 5, 10 | 100k, 500k | 0.0584 | 1667.0 | 167.2 | 10.67 | 61.86 |
+| `U4_CongestionHotspot_HelsinkiDowntown__TP11_ManyToOne` | TP11 | 81 | 7200 | 30, 60 | 10k, 100k | 0.5948 | 9124.2 | 38.3 | 0.00 | 62.09 |
+| `U4_CongestionHotspot_HelsinkiDowntown__TP12_GroupToGroup` | TP12 | 81 | 7200 | 60, 120 | 50k, 150k | 0.5685 | 8815.4 | 136.5 | 36.81 | 59.93 |
 
 ### Spatial heatmaps
 
@@ -411,36 +394,34 @@ Restrict movement to the primary road map and tighten buffers to stress corridor
 
 ### Interpretation
 
-Spatial coverage resembles other 80-host bases but routing under burst/storm TPs shows higher drop ratios when buffers fill along shared corridors.
+Hotspot corridors visible in heatmaps; overhead spikes under hub/burst TPs.
 
 ## U5 — Workday Short {#u5-workday-short}
 
-Shorter office activity window — commuters leave the CBD earlier in the simulated day.
+Shorter workday window on the same map.
 
-**Main lever:** `workDayLength=14400` (4 h)
+**Main lever:** `workDayLength=14400`
 
 | Parameter | Value |
 |-----------|-------|
-| Pedestrian hosts (+ 1 bus) | 80 + 1 |
-| Offices | 10 |
-| workDayLength | 14400 s (4 h) |
-| timeDiffSTD | 1800 s |
+| Hosts (TP01) | 81 |
 
 ### Traffic profiles and simulation results
 
 | Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
 |----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
-| `U5_WorkdayShort_HelsinkiDowntown__TP01_Baseline` | TP01 | 81 | 7200 | 60, 120 | 50k, 150k | 0.2114 | 6446.8 | 74.2 | 0.00 | 67.87 |
-| `U5_WorkdayShort_HelsinkiDowntown__TP02_LowLoad` | TP02 | 81 | 21600 | 300, 600 | 10k, 100k | 0.2292 | 6828.4 | 73.6 | 0.00 | 67.87 |
-| `U5_WorkdayShort_HelsinkiDowntown__TP03_ManySmall` | TP03 | 81 | 7200 | 10, 30 | 1k, 10k | 0.2164 | 7710.0 | 71.1 | 0.00 | 66.97 |
-| `U5_WorkdayShort_HelsinkiDowntown__TP04_FewLarge` | TP04 | 81 | 14400 | 180, 300 | 500k, 2M | 0.1955 | 7518.4 | 694.7 | 125.86 | 67.87 |
-| `U5_WorkdayShort_HelsinkiDowntown__TP05_CriticalTTL` | TP05 | 81 | 5 | 60, 120 | 10k, 100k | 0.0102 | 124.8 | 44.8 | 1.45 | 67.87 |
-| `U5_WorkdayShort_HelsinkiDowntown__TP06_OneToMany` | TP06 | 81 | 7200 | 30, 60 | 10k, 100k | 0.4175 | 4407.4 | 66.2 | 0.94 | 67.87 |
-| `U5_WorkdayShort_HelsinkiDowntown__TP07_BurstWindow` | TP07 | 81 | 7200 | 5, 15 | 50k, 150k | 0.3689 | 8723.7 | 78.5 | 0.00 | 70.29 |
-| `U5_WorkdayShort_HelsinkiDowntown__TP08_HubTarget` | TP08 | 81 | 7200 | 30, 60 | 50k, 150k | 0.2907 | 8676.9 | 52.5 | 0.00 | 67.87 |
-| `U5_WorkdayShort_HelsinkiDowntown__TP09_Bimodal` | TP09 | 81 | 7200 | 60, 120 | 10k, 50k | 0.1837 | 7667.2 | 622.9 | 104.47 | 68.78 |
-| `U5_WorkdayShort_HelsinkiDowntown__TP11_ManyToOne` | TP11 | 81 | 7200 | 30, 60 | 10k, 100k | 0.4268 | 4733.0 | 34.8 | 0.00 | 67.87 |
-| `U5_WorkdayShort_HelsinkiDowntown__TP12_GroupToGroup` | TP12 | 81 | 7200 | 60, 120 | 50k, 150k | 0.4151 | 4358.3 | 72.7 | 0.65 | 67.72 |
+| `U5_WorkdayShort_HelsinkiDowntown__TP01_Baseline` | TP01 | 81 | 7200 | 60, 120 | 50k, 150k | 0.1504 | 7343.5 | 72.6 | 0.00 | 61.18 |
+| `U5_WorkdayShort_HelsinkiDowntown__TP02_LowLoad` | TP02 | 81 | 21600 | 300, 600 | 10k, 100k | 0.1875 | 6676.7 | 65.4 | 0.00 | 61.18 |
+| `U5_WorkdayShort_HelsinkiDowntown__TP03_ManySmall` | TP03 | 81 | 7200 | 10, 30 | 1k, 10k | 0.1592 | 8237.7 | 73.8 | 0.00 | 62.54 |
+| `U5_WorkdayShort_HelsinkiDowntown__TP04_FewLarge` | TP04 | 81 | 14400 | 180, 300 | 500k, 2M | 0.1508 | 7042.5 | 371.8 | 47.70 | 61.18 |
+| `U5_WorkdayShort_HelsinkiDowntown__TP05_CriticalTTL` | TP05 | 81 | 5 | 60, 120 | 10k, 100k | 0.0000 | nan | nan | 1.18 | 61.18 |
+| `U5_WorkdayShort_HelsinkiDowntown__TP06_OneToMany` | TP06 | 81 | 7200 | 30, 60 | 10k, 100k | 0.3485 | 4165.4 | 64.9 | 0.47 | 61.18 |
+| `U5_WorkdayShort_HelsinkiDowntown__TP07_BurstWindow` | TP07 | 81 | 7200 | 5, 15 | 50k, 150k | 0.3497 | 8414.5 | 77.2 | 0.00 | 64.81 |
+| `U5_WorkdayShort_HelsinkiDowntown__TP08_HubTarget` | TP08 | 81 | 7200 | 30, 60 | 50k, 150k | 0.2196 | 7949.0 | 49.0 | 0.00 | 61.18 |
+| `U5_WorkdayShort_HelsinkiDowntown__TP09_Bimodal` | TP09 | 81 | 7200 | 60, 120 | 10k, 50k | 0.1378 | 7818.2 | 307.2 | 34.14 | 62.66 |
+| `U5_WorkdayShort_HelsinkiDowntown__TP10_Storm` | TP10 | 81 | 60 | 5, 10 | 100k, 500k | 0.0445 | 1716.7 | 146.7 | 7.42 | 60.84 |
+| `U5_WorkdayShort_HelsinkiDowntown__TP11_ManyToOne` | TP11 | 81 | 7200 | 30, 60 | 10k, 100k | 0.3649 | 5141.7 | 28.3 | 0.00 | 61.18 |
+| `U5_WorkdayShort_HelsinkiDowntown__TP12_GroupToGroup` | TP12 | 81 | 7200 | 60, 120 | 50k, 150k | 0.3599 | 4205.1 | 70.7 | 0.79 | 61.29 |
 
 ### Spatial heatmaps
 
@@ -494,38 +475,34 @@ Shorter office activity window — commuters leave the CBD earlier in the simula
 
 ### Interpretation
 
-Shorter workdays slightly reduce late-day occupancy in heatmaps; morning peaks remain visible on bus and office cells.
+Reduced active window lowers late-sim contacts; latency distribution shifts.
 
 ## U6 — Office Wait Heavy Tail {#u6-office-wait-heavy-tail}
 
-Long-tailed office dwell times (lower Pareto coefficient, higher min/max waits).
+Heavy-tail office waits (Pareto 600–2400 s).
 
-**Main lever:** `officeWaitTimeParetoCoeff=1.1`, `officeMinWaitTime=600`, `officeMaxWaitTime=2400`
+**Main lever:** Pareto office waits
 
 | Parameter | Value |
 |-----------|-------|
-| Pedestrian hosts (+ 1 bus) | 80 + 1 |
-| Offices | 6 |
-| timeDiffSTD | 2400 s |
-| office wait range | 600–2400 s |
-| Buffer | 62M |
+| Hosts (TP01) | 81 |
 
 ### Traffic profiles and simulation results
 
 | Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
 |----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
-| `U6_OfficeWaitHeavyTail_HelsinkiDowntown__TP01_Baseline` | TP01 | 81 | 7200 | 60, 120 | 50k, 150k | 0.3659 | 12543.3 | 75.9 | 0.00 | 64.10 |
-| `U6_OfficeWaitHeavyTail_HelsinkiDowntown__TP02_LowLoad` | TP02 | 81 | 21600 | 300, 600 | 10k, 100k | 0.4063 | 13046.5 | 74.6 | 0.00 | 65.76 |
-| `U6_OfficeWaitHeavyTail_HelsinkiDowntown__TP03_ManySmall` | TP03 | 81 | 7200 | 10, 30 | 1k, 10k | 0.3350 | 13044.0 | 68.3 | 0.00 | 64.40 |
-| `U6_OfficeWaitHeavyTail_HelsinkiDowntown__TP04_FewLarge` | TP04 | 81 | 14400 | 180, 300 | 500k, 2M | 0.3184 | 13259.1 | 457.5 | 131.22 | 64.10 |
-| `U6_OfficeWaitHeavyTail_HelsinkiDowntown__TP05_CriticalTTL` | TP05 | 81 | 15 | 60, 120 | 10k, 100k | 0.0224 | 262.8 | 70.8 | 2.56 | 64.10 |
-| `U6_OfficeWaitHeavyTail_HelsinkiDowntown__TP06_OneToMany` | TP06 | 81 | 7200 | 30, 60 | 10k, 100k | 0.5670 | 8055.7 | 72.2 | 0.00 | 64.10 |
-| `U6_OfficeWaitHeavyTail_HelsinkiDowntown__TP07_BurstWindow` | TP07 | 81 | 7200 | 5, 15 | 50k, 150k | 0.4727 | 20724.7 | 75.4 | 0.00 | 65.46 |
-| `U6_OfficeWaitHeavyTail_HelsinkiDowntown__TP08_HubTarget` | TP08 | 81 | 7200 | 30, 60 | 50k, 150k | 0.3206 | 12466.5 | 77.8 | 0.00 | 64.10 |
-| `U6_OfficeWaitHeavyTail_HelsinkiDowntown__TP09_Bimodal` | TP09 | 81 | 7200 | 60, 120 | 10k, 50k | 0.2908 | 12477.2 | 422.6 | 107.88 | 64.10 |
-| `U6_OfficeWaitHeavyTail_HelsinkiDowntown__TP10_Storm` | TP10 | 81 | 60 | 5, 10 | 100k, 500k | 0.0610 | 1749.9 | 60.5 | 4.58 | 64.25 |
-| `U6_OfficeWaitHeavyTail_HelsinkiDowntown__TP11_ManyToOne` | TP11 | 81 | 7200 | 30, 60 | 10k, 100k | 0.5835 | 9250.8 | 38.3 | 0.00 | 64.10 |
-| `U6_OfficeWaitHeavyTail_HelsinkiDowntown__TP12_GroupToGroup` | TP12 | 81 | 7200 | 60, 120 | 50k, 150k | 0.5930 | 7811.7 | 78.3 | 0.00 | 64.10 |
+| `U6_OfficeWaitHeavyTail_HelsinkiDowntown__TP01_Baseline` | TP01 | 81 | 7200 | 60, 120 | 50k, 150k | 0.3638 | 12408.3 | 75.5 | 0.00 | 57.66 |
+| `U6_OfficeWaitHeavyTail_HelsinkiDowntown__TP02_LowLoad` | TP02 | 81 | 21600 | 300, 600 | 10k, 100k | 0.3333 | 13464.8 | 90.9 | 0.00 | 59.70 |
+| `U6_OfficeWaitHeavyTail_HelsinkiDowntown__TP03_ManySmall` | TP03 | 81 | 7200 | 10, 30 | 1k, 10k | 0.3282 | 13178.3 | 68.6 | 0.00 | 57.89 |
+| `U6_OfficeWaitHeavyTail_HelsinkiDowntown__TP04_FewLarge` | TP04 | 81 | 14400 | 180, 300 | 500k, 2M | 0.2570 | 12269.6 | 437.0 | 97.82 | 57.66 |
+| `U6_OfficeWaitHeavyTail_HelsinkiDowntown__TP05_CriticalTTL` | TP05 | 81 | 15 | 60, 120 | 10k, 100k | 0.0183 | 257.7 | 97.1 | 2.76 | 57.66 |
+| `U6_OfficeWaitHeavyTail_HelsinkiDowntown__TP06_OneToMany` | TP06 | 81 | 7200 | 30, 60 | 10k, 100k | 0.5412 | 8360.5 | 73.7 | 0.00 | 57.66 |
+| `U6_OfficeWaitHeavyTail_HelsinkiDowntown__TP07_BurstWindow` | TP07 | 81 | 7200 | 5, 15 | 50k, 150k | 0.4781 | 18892.2 | 76.7 | 0.00 | 59.48 |
+| `U6_OfficeWaitHeavyTail_HelsinkiDowntown__TP08_HubTarget` | TP08 | 81 | 7200 | 30, 60 | 50k, 150k | 0.2825 | 11219.0 | 88.9 | 0.00 | 57.66 |
+| `U6_OfficeWaitHeavyTail_HelsinkiDowntown__TP09_Bimodal` | TP09 | 81 | 7200 | 60, 120 | 10k, 50k | 0.3146 | 12555.1 | 304.6 | 79.43 | 57.66 |
+| `U6_OfficeWaitHeavyTail_HelsinkiDowntown__TP10_Storm` | TP10 | 81 | 60 | 5, 10 | 100k, 500k | 0.0625 | 1672.5 | 56.1 | 4.41 | 57.78 |
+| `U6_OfficeWaitHeavyTail_HelsinkiDowntown__TP11_ManyToOne` | TP11 | 81 | 7200 | 30, 60 | 10k, 100k | 0.5588 | 8024.2 | 35.9 | 0.00 | 57.66 |
+| `U6_OfficeWaitHeavyTail_HelsinkiDowntown__TP12_GroupToGroup` | TP12 | 81 | 7200 | 60, 120 | 50k, 150k | 0.5501 | 8163.3 | 77.5 | 0.00 | 57.66 |
 
 ### Spatial heatmaps
 
@@ -579,37 +556,34 @@ Long-tailed office dwell times (lower Pareto coefficient, higher min/max waits).
 
 ### Interpretation
 
-Nodes linger at offices longer, reinforcing hotspot cells in spatial heatmaps and increasing mean latency under several traffic profiles.
+Long office stays increase co-location duration; delivery can improve under baseline TP.
 
 ## U7 — High Time Variance {#u7-high-time-variance}
 
-Wide spread in activity timing — smears rush peaks across the simulated workday.
+High activity time variance across the workday.
 
 **Main lever:** `timeDiffSTD=3600`
 
 | Parameter | Value |
 |-----------|-------|
-| Pedestrian hosts (+ 1 bus) | 80 + 1 |
-| Offices | 10 |
-| timeDiffSTD | 3600 s |
-| workDayLength | 29700 s |
+| Hosts (TP01) | 81 |
 
 ### Traffic profiles and simulation results
 
 | Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
 |----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
-| `U7_HighTimeVariance_HelsinkiDowntown__TP01_Baseline` | TP01 | 81 | 7200 | 60, 120 | 50k, 150k | 0.4837 | 14222.9 | 76.8 | 0.00 | 69.83 |
-| `U7_HighTimeVariance_HelsinkiDowntown__TP02_LowLoad` | TP02 | 81 | 21600 | 300, 600 | 10k, 100k | 0.3438 | 12433.7 | 94.8 | 0.00 | 68.93 |
-| `U7_HighTimeVariance_HelsinkiDowntown__TP03_ManySmall` | TP03 | 81 | 7200 | 10, 30 | 1k, 10k | 0.4400 | 14299.7 | 69.2 | 0.00 | 66.52 |
-| `U7_HighTimeVariance_HelsinkiDowntown__TP04_FewLarge` | TP04 | 81 | 14400 | 180, 300 | 500k, 2M | 0.3296 | 10051.3 | 567.9 | 175.19 | 68.93 |
-| `U7_HighTimeVariance_HelsinkiDowntown__TP05_CriticalTTL` | TP05 | 81 | 5 | 60, 120 | 10k, 100k | 0.0142 | 49.9 | 67.3 | 1.95 | 69.83 |
-| `U7_HighTimeVariance_HelsinkiDowntown__TP06_OneToMany` | TP06 | 81 | 7200 | 30, 60 | 10k, 100k | 0.6814 | 9964.1 | 276.5 | 141.05 | 65.16 |
-| `U7_HighTimeVariance_HelsinkiDowntown__TP07_BurstWindow` | TP07 | 81 | 7200 | 5, 15 | 50k, 150k | 0.5246 | 23458.5 | 75.1 | 0.00 | 64.71 |
-| `U7_HighTimeVariance_HelsinkiDowntown__TP08_HubTarget` | TP08 | 81 | 7200 | 30, 60 | 50k, 150k | 0.4485 | 14360.6 | 525.7 | 208.72 | 65.16 |
-| `U7_HighTimeVariance_HelsinkiDowntown__TP09_Bimodal` | TP09 | 81 | 7200 | 60, 120 | 10k, 50k | 0.3827 | 13887.7 | 496.7 | 174.28 | 71.04 |
-| `U7_HighTimeVariance_HelsinkiDowntown__TP10_Storm` | TP10 | 81 | 60 | 5, 10 | 100k, 500k | 0.0819 | 1682.8 | 76.2 | 6.99 | 69.68 |
-| `U7_HighTimeVariance_HelsinkiDowntown__TP11_ManyToOne` | TP11 | 81 | 7200 | 30, 60 | 10k, 100k | 0.6897 | 9349.0 | 46.3 | 0.00 | 65.16 |
-| `U7_HighTimeVariance_HelsinkiDowntown__TP12_GroupToGroup` | TP12 | 81 | 7200 | 60, 120 | 50k, 150k | 0.6605 | 9458.5 | 124.8 | 33.29 | 67.42 |
+| `U7_HighTimeVariance_HelsinkiDowntown__TP01_Baseline` | TP01 | 81 | 7200 | 60, 120 | 50k, 150k | 0.3923 | 14080.5 | 77.4 | 0.00 | 64.59 |
+| `U7_HighTimeVariance_HelsinkiDowntown__TP02_LowLoad` | TP02 | 81 | 21600 | 300, 600 | 10k, 100k | 0.4271 | 10522.8 | 75.6 | 0.00 | 64.25 |
+| `U7_HighTimeVariance_HelsinkiDowntown__TP03_ManySmall` | TP03 | 81 | 7200 | 10, 30 | 1k, 10k | 0.3837 | 14253.5 | 68.6 | 0.00 | 62.32 |
+| `U7_HighTimeVariance_HelsinkiDowntown__TP04_FewLarge` | TP04 | 81 | 14400 | 180, 300 | 500k, 2M | 0.2961 | 12766.4 | 394.8 | 105.37 | 64.25 |
+| `U7_HighTimeVariance_HelsinkiDowntown__TP05_CriticalTTL` | TP05 | 81 | 5 | 60, 120 | 10k, 100k | 0.0081 | 88.3 | 118.8 | 1.96 | 64.59 |
+| `U7_HighTimeVariance_HelsinkiDowntown__TP06_OneToMany` | TP06 | 81 | 7200 | 30, 60 | 10k, 100k | 0.6247 | 8821.5 | 149.6 | 49.61 | 62.43 |
+| `U7_HighTimeVariance_HelsinkiDowntown__TP07_BurstWindow` | TP07 | 81 | 7200 | 5, 15 | 50k, 150k | 0.4536 | 22055.3 | 80.1 | 0.00 | 61.52 |
+| `U7_HighTimeVariance_HelsinkiDowntown__TP08_HubTarget` | TP08 | 81 | 7200 | 30, 60 | 50k, 150k | 0.4052 | 14834.1 | 215.3 | 63.61 | 62.43 |
+| `U7_HighTimeVariance_HelsinkiDowntown__TP09_Bimodal` | TP09 | 81 | 7200 | 60, 120 | 10k, 50k | 0.3316 | 14186.2 | 316.2 | 89.67 | 65.95 |
+| `U7_HighTimeVariance_HelsinkiDowntown__TP10_Storm` | TP10 | 81 | 60 | 5, 10 | 100k, 500k | 0.0891 | 1672.6 | 100.8 | 9.86 | 66.17 |
+| `U7_HighTimeVariance_HelsinkiDowntown__TP11_ManyToOne` | TP11 | 81 | 7200 | 30, 60 | 10k, 100k | 0.6330 | 9529.0 | 38.4 | 0.00 | 62.43 |
+| `U7_HighTimeVariance_HelsinkiDowntown__TP12_GroupToGroup` | TP12 | 81 | 7200 | 60, 120 | 50k, 150k | 0.6462 | 8701.7 | 81.8 | 2.70 | 62.66 |
 
 ### Spatial heatmaps
 
@@ -663,20 +637,21 @@ Wide spread in activity timing — smears rush peaks across the simulated workda
 
 ### Interpretation
 
-Peaks are less sharp than U1; road-cell coverage is similar but contact timing differs, which shows up in latency variance across TPs rather than in final coverage alone.
+Diffuse rush timing; KPI spread across TPs reflects timing uncertainty.
 
 ## Validation status
 
 ```bash
-scenarios/analysis/.venv/bin/python scenarios/setup/finalize_helsinki_downtown.py --apply --install
+python3 scenarios/setup/regenerate_family_routes.py --map HelsinkiDowntown --apply --install
 ```
 
-Report: `scenarios/analysis/reports/maps/HelsinkiDowntown_final_decision.md`  
-QA figure (wiki): [HelsinkiDowntown validation](assets/urban/HelsinkiDowntown_validation.png)
+Report: `scenarios/analysis/reports/maps/map_assets_final_validation.md`  
+  
+QA figure (wiki): [validation](assets/urban/HelsinkiDowntown_validation.png)
 
 ## Notes for the paper
 
-The urban family uses a single OSM downtown extract (`HelsinkiDowntown`) for all scenarios. Within-family variation is driven by mobility and traffic parameters, not map changes. This supports commuter-like DTN evaluation with realistic POI structure and public-transit waypoints while holding street topology fixed.
+The urban family uses one Helsinki downtown OSM extract for all scenarios. Within-family differences reflect commuter density, office timing, buffer stress, and traffic profiles — not map swaps.
 
 ## Corpus size
 
@@ -686,14 +661,12 @@ The urban family uses a single OSM downtown extract (`HelsinkiDowntown`) for all
 
 | Artifact | Path |
 |----------|------|
-| Manifest (traffic params) | `scenarios/corpus_v1/manifest.csv` |
+| Manifest | `scenarios/corpus_v1/manifest.csv` |
 | Routing KPIs | `scenarios/analysis/data/output_metrics.csv` |
 | Spatial occupancy | `scenarios/analysis/data/spatial_occupancy_metrics.csv` |
-| Spatial timeseries | `scenarios/analysis/data/spatial_coverage_timeseries.csv` |
-| Per-run reports | `reports/{scenario}_MessageReport.csv`, `reports/{scenario}_spatial_occupancy_*.csv`, `reports/{scenario}_NodePositionReport.csv` |
-| Map audit | `scenarios/analysis/data/maps/HelsinkiDowntown_urban_settings_audit.csv` |
+| Per-run reports | `reports/{scenario}_*.csv` |
 
-**Simulate one urban scenario:**
+**Simulate one scenario:**
 
 ```bash
 python3 scenarios/analysis/run_all_scenarios.py \
@@ -704,15 +677,16 @@ python3 scenarios/analysis/run_all_scenarios.py \
   --jobs 1 --timeout 21600
 ```
 
-**Regenerate spatial analysis (full corpus):**
+**Regenerate spatial analysis:**
 
 ```bash
 venv/bin/python scenarios/analysis/scripts/validation/analyze_spatial_occupancy.py \
   --reports-dir reports \
   --manifest scenarios/corpus_v1/manifest.csv \
+  --families 01_urban \
   --zoom-mode roads
 ```
 
-**Regenerate wiki tables** (filter `family == 01_urban` in manifest, merge `output_metrics.csv` and `spatial_occupancy_metrics.csv` by `scenario_name`).
+**Regenerate this wiki page:** `venv/bin/python scenarios/analysis/scripts/wiki_generate_family_pages.py --family 01_urban`
 
 See also: [Traffic Profiles](06-Traffic-Profiles.md) · [Spatial Occupancy](08-Spatial-Occupancy.md) · [Scenario Families](05-Scenario-Families.md)

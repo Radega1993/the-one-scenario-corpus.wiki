@@ -49,6 +49,19 @@ Each environmental family uses **one fixed map** so within-family differences re
 - **Synthetic benchmark** with reproducible WKT maps, `.settings`, and setup/analysis scripts.
 - **Reproducible** from version-controlled scenarios, `scenarios/maps/wkt/`, and documented commands (see [Installation](03-Installation)).
 
+## Another machine / new teammate
+
+Quick setup on a fresh clone (full detail: [Installation — Setting up on another device](03-Installation#setting-up-on-another-device)):
+
+1. `git clone` the repository and `cd` to the repo root (all commands below assume this directory).
+2. `./compile.sh` (Java JDK on `PATH`).
+3. Create `scenarios/analysis/.venv` and `pip install -r requirements.txt`.
+4. `bash scenarios/setup/bootstrap_maps.sh --install` — copies WKT from git; **no OSM download required**.
+5. Verify counts: **45** base + **540** corpus `.settings`; optional `python3 scenarios/setup/validate_maps.py`.
+6. Smoke: `./one.sh` on one base scenario and one `corpus_v1` TP01 file.
+
+**Simulation coverage:** **540/540** corpus scenarios are simulable after `bootstrap_maps.sh --install` and `generate_scenario_aux_routes.py --apply --install` (22 auxiliary route WKT for R2/S1/S6) — see [Installation](03-Installation#scenario-auxiliary-routes-r2--s1--s6).
+
 ## Benchmark structure
 
 ```text
