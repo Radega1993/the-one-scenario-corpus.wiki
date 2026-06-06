@@ -44,6 +44,39 @@ The urban family models **commuter-like mobility** in a dense downtown: homes, o
 | `U6_OfficeWaitHeavyTail_HelsinkiDowntown` | Heavy-tail waits | 81 | Pareto office waits | [U6](#u6-office-wait-heavy-tail) |
 | `U7_HighTimeVariance_HelsinkiDowntown` | High time variance | 81 | `timeDiffSTD=3600` | [U7](#u7-high-time-variance) |
 
+## Design intent — what each scenario simulates
+
+All urban scenarios share the **same map** (`HelsinkiDowntown`: `roads.wkt`, homes, offices, meeting spots, bus route `A_bus.wkt`). Differences between U1–U7 come from **density, workday timing, buffer size, and corridor constraints** — not from swapping cities. Each base is expanded with **12 traffic profiles (TP01–TP12)** that vary message load, TTL, and traffic patterns without changing mobility.
+
+### Common mobility and communication model
+
+Every scenario has two node types:
+
+1. **Pedestrians** (`WorkingDayMovement`): home → office → meeting spots / shopping → home on the street graph. Many pedestrians use the bus (`busControlSystemNr = -1`).
+2. **One bus** (`BusMovement` on `A_bus.wkt`): acts as a **mobile ferry** linking parts of the map where pedestrians rarely meet directly.
+
+Communication is **opportunistic Bluetooth** (range 6–12 m depending on scenario). Contacts occur at offices, bus stops, and corridor choke points. For DTN/OppNet benchmarking, this family offers **structured but frequent** contact opportunities — morning/evening peaks, office co-location, and bus-mediated mixing.
+
+### Research questions by scenario
+
+| Scenario | Primary research question |
+|----------|---------------------------|
+| **U1** | Reference CBD: routing in “normal” dense urban commuting |
+| **U2** | How does performance scale with **low node density**? |
+| **U3** | Can routing survive **micro-device buffer stress** (many nodes, tiny buffers)? |
+| **U4** | Does routing work under **viario bottlenecks** (few corridors, many hosts)? |
+| **U5** | What happens with a **short active window** (half-day economy)? |
+| **U6** | Can protocols exploit **long office co-location** (heavy-tail waits)? |
+| **U7** | How does routing behave when **schedules are desynchronised** (no clear rush)? |
+
+### Benchmark usage
+
+- **Main tier:** U1 TP01–TP08 for protocol comparison in typical urban conditions.
+- **Stress:** U3 (buffer), U4 (corridor), TP04/TP09/TP10 (load/TTL extremes).
+- **Controls:** TP12 (cross-group), TP05 (critical TTL).
+
+Per-scenario detail below; KPI tables and heatmaps follow the narrative in each section.
+
 ## Movement models
 
 - **WorkingDayMovement:** pedestrians between home, office, and meeting POIs on `roads.wkt`.
@@ -74,7 +107,11 @@ Each base has **12 traffic-profile variants**. Tables: manifest traffic params, 
 
 ## U1 — CBD Commuting {#u1-cbd-commuting}
 
-Concentrated CBD offices and sharper morning/evening peaks.
+**Narrative:** a concentrated **central business district** where many workers commute to a small set of large offices. This is the urban **reference scenario** — a typical full workday in a dense CBD.
+
+**What it simulates:** 12 large offices (`officeSize = 60`), sharper morning/evening rush (`timeDiffSTD = 1200`), full 8 h workday (`workDayLength = 28800`), 81 hosts (80 pedestrians + 1 bus).
+
+**Expected routing behaviour:** moderate delivery (~48% TP01), high road coverage (~65%), high mean latency (~3.5 h) as messages wait for office/corridor contact windows. Neither trivial nor impossible — the anchor for comparing other urban variants.
 
 **Main lever:** `nrOfOffices=12`, `timeDiffSTD=1200`
 
@@ -151,11 +188,17 @@ Concentrated CBD offices and sharper morning/evening peaks.
 
 ### Interpretation
 
-Heatmaps show office and corridor hotspots; baseline delivery moderate with high road coverage.
+Heatmaps show office and corridor hotspots. U1 is the baseline “city that works on a predictable schedule”: compare U2 (sparse), U5 (short day), and U7 (desynchronised timing) against this anchor.
 
 ## U2 — Sparse Urban {#u2-sparse-urban}
 
-Low density on the same downtown map.
+**Narrative:** the **same downtown map** with few people and few points of interest — a sparse suburb or small town overlaid on the Helsinki graph.
+
+**What it simulates:** only 36 hosts (35 pedestrians + bus), 4 offices, 6 meeting spots, slightly larger BT range (12 m) to offset dispersion.
+
+**Expected routing behaviour:** fewer contacts → lower delivery (~32% TP01), lower road coverage (~46%), low overhead (~31). Tests whether protocols **degrade gracefully** when the network is sparse, not only when it is congested.
+
+**Contrast with U1:** same map, fewer opportunities — isolates the **density** lever from the **map** lever.
 
 **Main lever:** `nrofHosts=35`, `nrOfOffices=4`
 
@@ -232,11 +275,17 @@ Low density on the same downtown map.
 
 ### Interpretation
 
-Lower host count reduces corridor saturation; coverage and delivery drop versus U1.
+Lower host count reduces corridor saturation; coverage and delivery drop versus U1. Use U2 to ask “what if there are too few nodes?” rather than “what if the map is different?”.
 
 ## U3 — Micro Mobility {#u3-micro-mobility}
 
-Many nodes with small buffers — micro-mobility stress.
+**Narrative:** **many small devices** (wearables, sensors, connected scooters) in the same urban environment — high presence, **tiny buffers**, short messages.
+
+**What it simulates:** 151 hosts, `bufferSize = 2M`, restrictive TTL in base settings, BT range 9 m, lower transfer speed.
+
+**Expected routing behaviour:** buffer and storage stress dominate: TP01 delivery ~11%, extreme overhead and drops (~720%). High road coverage (~75%) — nodes move, but **cannot store** epidemic floods. Tests buffer management, drop policies, and replication control.
+
+**Contrast:** U1 asks “can you deliver in a dense city?”; U3 asks “can you survive when **every node is an IoT device** with minimal memory?”.
 
 **Main lever:** `nrofHosts=150`, `bufferSize=2M`
 
@@ -313,11 +362,17 @@ Many nodes with small buffers — micro-mobility stress.
 
 ### Interpretation
 
-Dense occupancy along paths; drop ratios rise under storm/large-message TPs.
+Dense occupancy along paths; drop ratios rise under storm/large-message TPs. U3 is the family's primary **buffer-stress** scenario.
 
 ## U4 — Congestion Hotspot {#u4-congestion-hotspot}
 
-Corridor and buffer stress with many offices.
+**Narrative:** a **traffic bottleneck** — road works, closure of side streets, or a main corridor where all flow concentrates.
+
+**What it simulates:** `okMaps = 1` forces pedestrians onto main roads only; 14 offices in a bounded zone; very low BT range (5 m); moderate-low buffer (`44M`).
+
+**Expected routing behaviour:** visible corridor hotspots in heatmaps; delivery ~36% baseline; overhead spikes under hub/burst TPs. Tests routing under **spatial contention** — many nodes competing for the same narrow contact windows.
+
+**Contrast with U3:** U3 stresses **buffers**; U4 stresses **contact topology** (few paths, many people).
 
 **Main lever:** `okMaps=1`, `nrOfOffices=14`
 
@@ -394,11 +449,17 @@ Corridor and buffer stress with many offices.
 
 ### Interpretation
 
-Hotspot corridors visible in heatmaps; overhead spikes under hub/burst TPs.
+Hotspot corridors visible in heatmaps; overhead spikes under hub/burst TPs. U4 is the family's primary **corridor-contention** scenario.
 
 ## U5 — Workday Short {#u5-workday-short}
 
-Shorter workday window on the same map.
+**Narrative:** a **short working day** — half-day shifts, morning-only economy, or cities where activity is concentrated in a few hours (markets, tourism, events).
+
+**What it simulates:** `workDayLength = 14400` (4 h of office activity); simulation still runs 12 h but after the work window nodes return home and **stop generating work-related contacts**. BT range 7 m.
+
+**Expected routing behaviour:** much lower baseline delivery (~15%) — less useful contact time. Shorter mean latencies (~2 h) because the active window is smaller; late messages find few relays.
+
+**Contrast:** separates **how long the network is active** from density effects. Relevant for fairs, partial recovery, or scheduled-event DTN.
 
 **Main lever:** `workDayLength=14400`
 
@@ -475,13 +536,19 @@ Shorter workday window on the same map.
 
 ### Interpretation
 
-Reduced active window lowers late-sim contacts; latency distribution shifts.
+Reduced active window lowers late-sim contacts; latency distribution shifts. U5 is the family's **temporal-window** stress scenario.
 
 ## U6 — Office Wait Heavy Tail {#u6-office-wait-heavy-tail}
 
-Heavy-tail office waits (Pareto 600–2400 s).
+**Narrative:** workers who **stay in the office a long time** with highly irregular durations — some remain for hours, others briefly (heavy-tailed **Pareto** wait distribution).
 
-**Main lever:** Pareto office waits
+**What it simulates:** office waits `600–2400 s`, Pareto coefficient 1.1 (heavier tail than default 1.4); only 6 offices but long co-location; BT range 6 m; large buffer (`62M`), high TTL.
+
+**Expected routing behaviour:** longer in-office contacts → relatively better delivery (~36% baseline) for protocols that exploit **sustained co-location**; lower road coverage (~58%) because nodes stay still longer.
+
+**Contrast with U5:** U5 shortens the workday; U6 keeps a long day but changes **how idle time is distributed** inside offices.
+
+**Main lever:** Pareto office waits (`officeMinWaitTime=600`, `officeMaxWaitTime=2400`, `officeWaitTimeParetoCoeff=1.1`)
 
 | Parameter | Value |
 |-----------|-------|
@@ -556,13 +623,19 @@ Heavy-tail office waits (Pareto 600–2400 s).
 
 ### Interpretation
 
-Long office stays increase co-location duration; delivery can improve under baseline TP.
+Long office stays increase co-location duration; delivery can improve under baseline TP. U6 tests **contact duration** rather than contact count.
 
 ## U7 — High Time Variance {#u7-high-time-variance}
 
-High activity time variance across the workday.
+**Narrative:** a city where **schedules do not align** — mixed remote/office work, rotating shifts, flex time. Morning and evening rushes are **smeared out**.
 
-**Main lever:** `timeDiffSTD=3600`
+**What it simulates:** high `timeDiffSTD` (5400 s in settings) desynchronises departure/arrival times; ~8.25 h workday; BT range 11 m — easier pairwise contact but **less predictable** in time.
+
+**Expected routing behaviour:** diffuse heatmaps without sharp rush peaks; delivery ~39% baseline; high variable latency. KPI spread across TPs is wider — prediction-based protocols (PRoPHET, MaxProp) suffer more than blind epidemic forwarding.
+
+**Contrast with U1:** U1 has synchronised rush hours; U7 asks “what if there is **no clear peak**?”.
+
+**Main lever:** `timeDiffSTD=3600` (high variance; see base settings for exact value)
 
 | Parameter | Value |
 |-----------|-------|
@@ -637,7 +710,7 @@ High activity time variance across the workday.
 
 ### Interpretation
 
-Diffuse rush timing; KPI spread across TPs reflects timing uncertainty.
+Diffuse rush timing; KPI spread across TPs reflects timing uncertainty. U7 is the family's **schedule-entropy** scenario.
 
 ## Validation status
 

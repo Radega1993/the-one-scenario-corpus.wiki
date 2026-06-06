@@ -41,6 +41,39 @@ The social family models **community structure and mixing** in a dense residenti
 | `S5_TwoLayer_StudentsStaff` | Students + staff | 75 | Two layers | [S5](#s5-two-layer-students-staff) |
 | `S6_FamilyGroups_LocalRoutines` | Family groups | 46 | 12 micro-routes | [S6](#s6-family-groups-local-routines) |
 
+## Design intent — what each scenario simulates
+
+All social scenarios share the **same map** (`KallioCommunityCompact`: compact residential OSM extract of Kallio, Helsinki, `worldSize` ~1124 × 1149 m). Differences between S1–S6 come from **community geometry, mixing intensity, mobility rhythm, and group structure** — not from swapping neighbourhoods. Each base is expanded with **12 traffic profiles (TP01–TP12)** that vary message load, TTL, and traffic patterns without changing mobility.
+
+### Common mobility and communication model
+
+Two movement styles structure the family:
+
+1. **Structured communities** (`MapRouteMovement` on per-group WKT loops): S1 (four communities + bridge route), S6 (twelve family micro-routes + shared civic loop). Contacts are **local by design** with thin cross-group connectors.
+2. **Free mixing** (`ShortestPathMapBasedMovement` on `roads.wkt`): S2–S5 — homogeneous or multi-group SPMM with levers for speed, wait, and periodic rhythm. Contacts spread across the barrio according to mixing parameters.
+
+Communication is **opportunistic Bluetooth** (range 10–13 m). The social family tests whether routing protocols can exploit **community structure** (clusters, bridges, family routines) or must cope with **high mixing** and **multi-layer populations** on a dense residential street graph.
+
+### Research questions by scenario
+
+| Scenario | Primary research question |
+|----------|---------------------------|
+| **S1** | Can messages cross **strong community boundaries** when only a few bridge nodes connect four clusters? |
+| **S2** | How does routing change under **weak communities** (high SPMM mixing, diffuse contacts)? |
+| **S3** | Can protocols exploit **quasi-periodic meeting rhythms** (narrow wait/speed bands)? |
+| **S4** | What is the **uniform-mixing control** baseline without explicit community geometry? |
+| **S5** | How do **two mobility layers** (fast students vs slow staff) affect delivery and latency? |
+| **S6** | Can **family micro-routines** plus a shared civic route sustain local DTN? |
+
+### Benchmark usage
+
+- **Structure contrast:** S1 (strong communities) vs S2 (high mixing) vs S4 (neutral control).
+- **Fine-grained structure:** S6 (12 families) vs S1 (4 communities).
+- **Rhythm / layers:** S3 (periodic), S5 (two-layer — best baseline delivery in family).
+- **Controls:** TP05 (critical TTL), TP12 (cross-group traffic).
+
+Per-scenario detail below; KPI tables and heatmaps follow the narrative in each section.
+
 ## Movement models
 
 - **SPMM (S2–S5):** map-constrained paths on `roads.wkt`.
@@ -69,13 +102,20 @@ Each base has **12 traffic-profile variants**. Tables: manifest traffic params, 
 
 ## S1 — Strong Communities Limited Mixing {#s1-strong-communities-limited-mixing}
 
-Four communities on road loops + bridge nodes on civic route.
+**Narrative:** **Four tight-knit neighbourhoods** in Kallio with minimal cross-community contact — only a few **bridge nodes** on a shared civic route link the clusters.
 
-**Main lever:** MapRoute per community, SPMM bridges
+**What it simulates:** 110 hosts in 5 groups: communities A–D (24–28 hosts each) on `S1_community_1..4.wkt` loops, 6 bridge nodes on `S1_bridge_route.wkt` (faster, shorter waits). `MapRouteMovement`, speed 0.5–1.8 m/s, BT range 10 m.
+
+**Expected routing behaviour:** Moderate delivery (~63% TP01), latency ~21 min, **low coverage ~32%** (four isolated lobes). Cross-community relay depends on bridge group; TP04/TP09 show heavy overhead under load.
+
+**Contrast:** S1 = partitioned communities; S2 = **same map, free mixing**; S6 = smaller family clusters.
+
+**Main lever:** MapRoute per community + bridge route
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 110 |
+| Groups | 4 communities + 6 bridges |
 
 ### Traffic profiles and simulation results
 
@@ -150,13 +190,21 @@ Four spatial clusters in heatmaps with thin bridges; limited mixing visible betw
 
 ## S2 — Weak Communities High Mixing {#s2-weak-communities-high-mixing}
 
-High mixing, diffuse contacts across the barrio.
+**Narrative:** **Weak community ties** — residents move freely across the barrio with high speed and short pauses, creating a small-world mixing pattern.
+
+**What it simulates:** 80 hosts, homogeneous SPMM, speed 0.9–1.9 m/s, `waitTime` 40–180 s, buffer 25M, BT range 10 m.
+
+**Expected routing behaviour:** Good delivery (~86% TP01), latency ~19 min, **high coverage ~94%**. High baseline overhead/drops (~1393%) — epidemic stress on moderate buffers despite good mixing.
+
+**Contrast:** S2 = maximum barrio mixing; S1 = **same map, community walls**.
 
 **Main lever:** SPMM high speed, short wait
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 80 |
+| Speed | 0.9–1.9 m/s |
+| Buffer | 25M |
 
 ### Traffic profiles and simulation results
 
@@ -227,17 +275,25 @@ High mixing, diffuse contacts across the barrio.
 
 ### Interpretation
 
-More uniform road-cell coverage than S1; higher baseline delivery.
+Uniform road-cell coverage vs S1; higher baseline delivery but buffer/overhead stress under epidemic load.
 
 ## S3 — Periodic Meetings Regular Rhythm {#s3-periodic-meetings-regular-rhythm}
 
-Regular meeting rhythm via wait/speed structure.
+**Narrative:** **Regular community meetings** — neighbours follow a quasi-periodic rhythm (similar wait/speed), synchronising encounter windows.
 
-**Main lever:** Periodic wait/speed
+**What it simulates:** 50 hosts, SPMM, narrow `waitTime` 240–300 s and speed 0.7–0.9 m/s, base `msgTtl = 120` min, BT range 11 m, buffer 38M.
+
+**Expected routing behaviour:** High delivery (~91% TP01), latency ~34 min, coverage ~87%. Temporal structure affects latency more than spatial coverage; rhythm enables predictable contact windows.
+
+**Contrast:** S3 = synchronised rhythm; S4 = **desynchronised uniform mixing**; S5 = two speed layers instead of one rhythm.
+
+**Main lever:** Narrow wait/speed bands (periodic encounters)
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 50 |
+| Wait | 240–300 s |
+| Base msgTtl | 120 min |
 
 ### Traffic profiles and simulation results
 
@@ -312,13 +368,21 @@ Temporal structure shows in latency more than final coverage; heatmaps stable ac
 
 ## S4 — Random Mixing No Hotspots {#s4-random-mixing-no-hotspots}
 
-Control without explicit attractors.
+**Narrative:** **Control scenario** — random SPMM across the full neighbourhood with no POI attractors or community routes.
 
-**Main lever:** Uniform SPMM
+**What it simulates:** 60 hosts, SPMM, speed 0.4–1.0 m/s, `waitTime` 120–500 s, buffer 18M, BT range 13 m.
+
+**Expected routing behaviour:** Moderate delivery (~58% TP01), latency ~41 min, coverage ~87%. Diffuse occupancy without hotspots — baseline for comparing structured S1/S6.
+
+**Contrast:** S4 = unstructured control; S1/S6 impose **explicit geometry** on the same streets.
+
+**Main lever:** Uniform SPMM, no community WKT
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 60 |
+| Buffer | 18M |
+| BT range | 13 m |
 
 ### Traffic profiles and simulation results
 
@@ -389,17 +453,25 @@ Control without explicit attractors.
 
 ### Interpretation
 
-Diffuse occupancy baseline for comparing structured S1/S6.
+Diffuse occupancy baseline for comparing structured S1/S6; moderate delivery without community bridges.
 
 ## S5 — Two Layer Students Staff {#s5-two-layer-students-staff}
 
-Students vs staff mobility layers.
+**Narrative:** **Two-layer population** — fast-moving students and slow staff share the same barrio streets (school/community centre narrative).
 
-**Main lever:** Group1/2 speed and wait
+**What it simulates:** 75 hosts in 2 groups: 55 students (speed 1.6–3.0 m/s, wait 10–90 s) + 20 staff (speed 0.15–0.5 m/s, wait 220–720 s). SPMM, BT range 11 m, buffer 50M.
+
+**Expected routing behaviour:** Very high delivery (~99% TP01), **low latency** (~10 min), coverage ~94%. Students act as mobile relays; staff provide stable co-location anchors — best social-family baseline.
+
+**Contrast:** S5 = heterogeneous speeds; S3 = **single rhythm**; S2 = homogeneous fast mixing.
+
+**Main lever:** Group1/2 speed and wait (students vs staff)
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 75 |
+| Students | 55 @ 1.6–3.0 m/s |
+| Staff | 20 @ 0.15–0.5 m/s |
 
 ### Traffic profiles and simulation results
 
@@ -470,17 +542,24 @@ Students vs staff mobility layers.
 
 ### Interpretation
 
-Two effective speeds; KPI tables show class-dependent latency spread.
+Two effective mobility layers; KPI tables show class-dependent latency spread with strong baseline delivery.
 
 ## S6 — Family Groups Local Routines {#s6-family-groups-local-routines}
 
-Twelve families on micro-routes + shared civic loop.
+**Narrative:** **Twelve families** with local daily routines on micro-routes, plus a **shared civic loop** for occasional cross-family contact.
 
-**Main lever:** MapRoute per family
+**What it simulates:** 46 hosts in 13 groups: 12 families (3–4 hosts each) on `S6_family_1..12.wkt`, 4 civic hosts on `S6_shared_civic.wkt`. `MapRouteMovement`, speed 0.35–1.2 m/s, long family waits (300–900 s).
+
+**Expected routing behaviour:** Good delivery (~85% TP01), low latency (~12 min), **moderate coverage ~46%** (many small loops). Local mixing within families; civic route provides weak global connectivity.
+
+**Contrast:** S6 = fine-grained family structure; S1 = **four macro-communities**; S2 = no structure.
+
+**Main lever:** MapRoute per family + shared civic WKT
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 46 |
+| Families | 12 micro-routes + civic loop |
 
 ### Traffic profiles and simulation results
 

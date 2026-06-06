@@ -41,6 +41,40 @@ The campus family models **pedestrian-scale movement** on a compact university p
 | `C5_Library_Quiet` | Library quiet zone | 42 | Low mobility | [C5](#c5-library-quiet) |
 | `C6_EmergencyDrill_Evacuation` | Evacuation drill | 80 | Fast evacuation speeds | [C6](#c6-emergency-drill-evacuation) |
 
+## Design intent — what each scenario simulates
+
+All campus scenarios share the **same map** (`KumpulaCampus`: `roads.wkt` on the University of Helsinki Kumpula extract). Differences between C1–C6 come from **pedestrian speed, dwell time, simulation horizon, host density, and timed traffic bursts** — not from swapping maps. Unlike the urban family there are **no buses, homes, or office POIs**: every node uses `ShortestPathMapBasedMovement` on the campus path graph. Each base is expanded with **12 traffic profiles (TP01–TP12)** that vary message load, TTL, and traffic patterns without changing mobility.
+
+### Common mobility and communication model
+
+Every scenario has a **single homogeneous group** of pedestrians on `roads.wkt`:
+
+1. **Movement** (`ShortestPathMapBasedMovement`): nodes pick random destinations on the graph, walk shortest paths, then pause for a scenario-specific `waitTime` before moving again.
+2. **Communication** (`SimpleBroadcastInterface` / `bt0`): opportunistic Bluetooth with family-tuned range (6–13 m) and transmit speed (~1.7–2.4 Mbit/s). Contacts happen when nodes co-locate on paths or at pause points.
+
+The campus family isolates **pedestrian graph mobility** at university scale (~1.1 × 1.0 km). It complements urban (commuter POI cycles + bus ferry) and vehicle families by removing structured workday schedules while keeping a realistic, connected path network for opportunistic routing benchmarks.
+
+### Research questions by scenario
+
+| Scenario | Primary research question |
+|----------|---------------------------|
+| **C1** | Reference campus day: does routing work with **periodic corridor mixing** (class changes)? |
+| **C2** | Can protocols exploit **long exam-room co-location** with very low movement? |
+| **C3** | How do relays behave over a **24 h horizon** with sustained desk-bound activity? |
+| **C4** | Can routing survive **ingress/egress bursts** when most activity is temporally concentrated? |
+| **C5** | What happens under **ultra-low mobility** (library quiet zone, rare contacts)? |
+| **C6** | How does routing change under **fast evacuation** (fleeting, high-speed corridor contacts)? |
+
+### Benchmark usage
+
+- **Main tier:** C1 TP01–TP08 for protocol comparison in typical campus conditions.
+- **Duration stress:** C3 (24 h sim, high baseline latency/overhead).
+- **Temporal stress:** C4 (dual peak windows), TP07/TP10 burst profiles.
+- **Mobility extremes:** C5 (static) vs C6 (evacuation speed) as a **slow/fast contrast pair**.
+- **Controls:** TP05 (critical TTL), TP12 (cross-group traffic).
+
+Per-scenario detail below; KPI tables and heatmaps follow the narrative in each section.
+
 ## Movement models
 
 - **ShortestPathMapBasedMovement** for all groups on `roads.wkt` with family-specific speed and `waitTime`.
@@ -67,13 +101,21 @@ Each base has **12 traffic-profile variants**. Tables: manifest traffic params, 
 
 ## C1 — Campus Class Change {#c1-campus-class-change}
 
-Traffic waves every ~50 minutes mimicking class-change intervals on the campus graph.
+**Narrative:** A **normal academic day** on campus: students and staff move between lecture buildings at regular intervals, creating recurring waves of corridor traffic. Campus **reference scenario**.
 
-**Main lever:** SPMM, periodic mobility / class-change timing
+**What it simulates:** 60 hosts, 12 h sim (`endTime = 43200`), speed 0.8–1.5 m/s, `waitTime` 60–300 s, BT range 10 m. Base traffic interval ~50 min (`Events1.interval = 2900–3100` s) mimics class-change message bursts.
+
+**Expected routing behaviour:** Very high delivery (~98% TP01), moderate mean latency (~21 min), road coverage ~91%. Periodic movement keeps the epidemic graph well mixed along main connectors.
+
+**Contrast:** C1 = steady pedestrian day; C4 = **temporal spikes**; C5/C2 = much lower mobility.
+
+**Main lever:** SPMM speed/wait + ~50 min message interval
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 60 |
+| Simulation | 12 h |
+| Speed | 0.8–1.5 m/s |
 | Movement | ShortestPathMapBasedMovement |
 
 ### Traffic profiles and simulation results
@@ -145,17 +187,24 @@ Traffic waves every ~50 minutes mimicking class-change intervals on the campus g
 
 ### Interpretation
 
-Heatmaps show corridor use between lecture buildings; coverage is moderate and stable across TPs except under storm/critical-TTL loads.
+Heatmaps show corridor use between lecture buildings; coverage is high and stable across TPs except under storm/critical-TTL loads.
 
 ## C2 — Exam Day Long Stays {#c2-exam-day-long-stays}
 
-Few sessions, long stays — low mobility and long wait times (exam rooms).
+**Narrative:** **Exam day** — students spend long blocks in the same rooms with minimal movement between sessions.
+
+**What it simulates:** 48 hosts, speed 0.2–0.5 m/s, `waitTime` 600–1800 s (10–30 min pauses), BT range 13 m (widest in family). Base message interval 180–420 s; spatial occupancy concentrates in fewer cells than C1.
+
+**Expected routing behaviour:** Good delivery (~86% TP01) but **very high latency** (~92 min): nodes co-locate for long intervals, so copies spread slowly despite strong local mixing. Coverage ~82%.
+
+**Contrast:** C1 = moving corridors; C2 = **static exam rooms** with longer contact duration.
 
 **Main lever:** Low speed, very long `waitTime`
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 48 |
+| Speed | 0.2–0.5 m/s |
 | Mobility pattern | Long stays, slow movement |
 
 ### Traffic profiles and simulation results
@@ -231,13 +280,21 @@ Spatial occupancy concentrates in fewer cells than C1; routing latency rises whe
 
 ## C3 — Hackathon 24h {#c3-hackathon-24h}
 
-Sustained 24 h event density on the campus map.
+**Narrative:** A **24-hour hackathon** or overnight study event: participants stay at desks with very little roaming.
 
-**Main lever:** Extended `Scenario.endTime`, event-oriented host count
+**What it simulates:** 40 hosts, `endTime = 86400` (24 h), speed 0.1–0.4 m/s, `waitTime` 1200–3600 s. Two event generators: day phase (0–6 h, prefix `M`) and night phase (6–24 h, prefix `N`, faster intervals). Base `msgTtl = 3200` min in settings.
+
+**Expected routing behaviour:** Moderate delivery (~69% TP01), **extreme mean latency** (~3.2 h) and high overhead (~231) under baseline load. Prolonged co-location fills core paths (coverage ~86%) but relay chains are slow.
+
+**Contrast:** C2 = half-day exam; C3 = **multi-day desk-bound** activity with dual traffic phases.
+
+**Main lever:** Extended `Scenario.endTime`, very low mobility
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 40 |
+| Simulation | 24 h |
+| Speed | 0.1–0.4 m/s |
 
 ### Traffic profiles and simulation results
 
@@ -312,13 +369,20 @@ Prolonged activity fills core path cells; road coverage is among the highest in 
 
 ## C4 — Campus Event Ingress/Egress {#c4-campus-event-ingress-egress}
 
-Two strong traffic peaks (arrival and departure) via timed event generators.
+**Narrative:** A **campus event** (open day, concert, graduation): a crowd **arrives in a short window**, disperses, then **leaves in another burst**.
+
+**What it simulates:** 80 hosts, 3 h sim (`endTime = 10800`), speed 0.5–1.2 m/s. Dual timed generators: ingress `I` (0–900 s, interval 5–15 s) and egress `E` (6300–7200 s). Long quiet middle — most mobility and traffic are temporally concentrated.
+
+**Expected routing behaviour:** Strong delivery (~86% TP01), **low latency** (~24 min): dense corridor contacts during peaks carry copies quickly. Coverage ~80%. TP07 burst can reach 100% delivery.
+
+**Contrast:** C1 = steady 12 h day; C4 = **bimodal temporal stress** with idle middle.
 
 **Main lever:** `Events1` / `Events2` time windows for ingress + egress
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 80 |
+| Simulation | 3 h |
 
 ### Traffic profiles and simulation results
 
@@ -393,13 +457,21 @@ Heatmaps show burst occupancy along main connectors during event windows; delive
 
 ## C5 — Library Quiet {#c5-library-quiet}
 
-Very low mobility and long stays — quiet study areas with rare but long contacts.
+**Narrative:** **Library or quiet study zone** — people sit almost still for long periods with rare short walks.
 
-**Main lever:** Low speed, high `waitTime`
+**What it simulates:** 42 hosts, speed 0.05–0.2 m/s (slowest in family), `waitTime` 900–2400 s, BT range **6 m** (shortest). 12 h sim; nodes barely roam beyond a small set of path cells.
+
+**Expected routing behaviour:** Moderate delivery (~60% TP01), **very high latency** (~3.6 h), lowest family coverage (~73%). Contacts are rare but can be long when they occur; epidemic spread is slow and local.
+
+**Contrast:** C2 = exam rooms with wider radio; C5 = **quieter, shorter range, least roaming**. Opposite pole to C6.
+
+**Main lever:** Very low speed, high `waitTime`, short `transmitRange`
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 42 |
+| Speed | 0.05–0.2 m/s |
+| BT range | 6 m |
 
 ### Traffic profiles and simulation results
 
@@ -474,14 +546,21 @@ Low `coverage_road_cells_pct` reflects limited roaming; when contacts occur they
 
 ## C6 — Emergency Drill Evacuation {#c6-emergency-drill-evacuation}
 
-Fast directional evacuation movement (2–4 m/s, minimal wait).
+**Narrative:** **Emergency evacuation drill** — everyone moves quickly along corridors toward exits with almost no pauses.
 
-**Main lever:** High SPMM speed, evacuation-oriented init
+**What it simulates:** 80 hosts, 2 h sim (`endTime = 7200`), speed **2–4 m/s** (running pace), `waitTime` 0–10 s, `updateInterval = 0.5`. Fast SPMM on the same campus graph — no special exit POIs, but mobility mimics a directed surge.
+
+**Expected routing behaviour:** Very high delivery (~94% TP01), **very low latency** (~6 min): many fleeting corridor contacts at high speed create a fast-moving relay front. Coverage ~77%.
+
+**Contrast:** C5 = static library; C6 = **high-velocity sweep**. Tests routing under short contact duration, not sparse graphs.
+
+**Main lever:** High SPMM speed, minimal `waitTime`
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 80 |
 | Speed | 2–4 m/s |
+| Simulation | 2 h |
 
 ### Traffic profiles and simulation results
 

@@ -45,14 +45,54 @@ Low delivery, high latency, and partitioning can be **expected outcomes** and sh
 | `D5_UAVMule_FastRoute_HelsinkiDisrupted` | UAV mule route | 62 | `A_emergency_route.wkt` | [D5](#d5-uavmule-fast-route-helsinki-disrupted) |
 | `D6_ShortTtlCritical_5to10min` | Short TTL critical | 54 | TTL 5–10 min | [D6](#d6-short-ttl-critical-5to10min) |
 | `D7_HighLoad_TrafficStorm` | Traffic storm | 70 | High event rate | [D7](#d7-high-load-traffic-storm) |
-| `D8_InfrastructureReturns_BackboneLinks` | Infrastructure returns | 80 | CONN events | [D8](#d8-infrastructure-returns-backbone-links) |
+| `D8_EmergencyBackbone_IntermittentBridges` | Emergency backbone | 80 | Intermittent CONN | [D8](#d8-emergency-backbone-intermittent-bridges) |
 | `D9_Critical_1minTTL` | 1 min TTL | 44 | TTL 1 min | [D9](#d9-critical-1minttl) |
+
+## Design intent — what each scenario simulates
+
+All disaster scenarios share the **same map** (`HelsinkiDisrupted`: degraded OSM extract of Kalasatama / Sörnäinen, `worldSize` ~1711 × 1874 m). Differences between D1–D9 come from **mobility model, partitioning, carrier types, TTL policy, traffic load, and scheduled infrastructure events** — not from swapping cities. Each base is expanded with **12 traffic profiles (TP01–TP12)** that vary message load, TTL, and traffic patterns without changing mobility.
+
+### Common mobility and communication model
+
+Three mobility patterns appear across the family:
+
+1. **Shelter / street SPMM** (`ShortestPathMapBasedMovement`): civilians near shelters (D1), erratic movement (D3), triage classes (D4), TTL/load stress (D6–D9).
+2. **Fixed emergency carriers** (`MapRouteMovement`): responders/mules on `A_emergency_route.wkt` or `B_mule_route.wkt` (D1, D5).
+3. **Partitioned clusters** (`ClusterMovement` + optional bridges): isolated groups (D2 mule, D8 intermittent `bb0` CONN events).
+
+Communication is **opportunistic Bluetooth** on `bt0` (range 6–20 m depending on scenario). D8 adds logical interface `bb0` (`transmitRange = 0`) activated only by **`ExternalEventsQueue` CONN up/down** windows — modelling partial backbone restoration.
+
+Low delivery, high latency, partitioning, and buffer drops are **often intentional** stress outcomes, not misconfiguration.
+
+### Research questions by scenario
+
+| Scenario | Primary research question |
+|----------|---------------------------|
+| **D1** | Can **shelter hotspots + emergency mules** sustain DTN in a disrupted city? |
+| **D2** | Does a **single mobile mule** bridge two partitioned clusters? |
+| **D3** | How does **erratic post-disaster movement** affect contact stability? |
+| **D4** | Can routing distinguish **critical vs routine traffic** (two TTL classes)? |
+| **D5** | Can **fast UAV mules** on an emergency route improve delivery? |
+| **D6** | What happens with **5–10 minute critical TTL** messages? |
+| **D7** | Can protocols survive a **traffic storm** (tiny buffers, extreme event rate)? |
+| **D8** | Does **intermittent backbone restoration** (scheduled CONN windows) enable cross-partition relay? |
+| **D9** | What is the failure mode at **1-minute TTL** (radical disaster control)? |
+
+### Benchmark usage
+
+- **Reference disaster:** D1 TP01 (shelters + carriers).
+- **Partition / bridge:** D2 (mule) vs **D8** (intermittent infrastructure).
+- **TTL axis:** D6 → D9 (escalating TTL stress); TP05 on any base.
+- **Carrier stress:** D5 (UAV), D7 (buffer storm).
+- **Controls:** TP12 (cross-group), TP04/TP10 (load extremes).
+
+Per-scenario detail below; KPI tables and heatmaps follow the narrative in each section.
 
 ## Movement models
 
 - **ShortestPathMapBasedMovement:** civilians near shelters (D1), erratic/disrupted movement (D3), triage classes (D4).
 - **MapRouteMovement:** D1 mule/emergency routes, D5 UAV on `A_emergency_route.wkt`.
-- **Partition / CONN events:** D2, D8 approximate infrastructure limits.
+- **Partition / CONN events:** D2 mule bridge; D8 intermittent `bb0` backbone via `ExternalEventsQueue`.
 
 ## WKT assets
 
@@ -77,13 +117,20 @@ Each base has **12 traffic-profile variants**. Tables: manifest traffic params, 
 
 ## D1 — Shelter Hotspots Emergency Mobility {#d1-shelter-hotspots-emergency-mobility}
 
-Shelter areas with civilians + emergency/mule MapRoute carriers.
+**Narrative:** **Post-disaster shelters** — civilians cluster near three shelter zones while emergency responders and aid mules follow fixed routes between hotspots.
 
-**Main lever:** SPMM shelters + dual routes
+**What it simulates:** 80 hosts: 70 civilians in 3 shelter SPMM groups + 4 on `A_emergency_route.wkt` + 6 mules on `B_mule_route.wkt`, 12 h sim, BT range 10 m.
+
+**Expected routing behaviour:** Good delivery (~86% TP01), latency ~38 min, high coverage ~89%. Shelter clustering plus mule corridors create local mixing with emergency relay paths.
+
+**Contrast:** D1 = shelter + mule reference; D2 = **partitions without shelters**; D5 = **UAV instead of ground mules**.
+
+**Main lever:** SPMM shelter groups + dual MapRoute carriers
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 80 |
+| Groups | 3 shelters + emergency + mule |
 
 ### Traffic profiles and simulation results
 
@@ -158,13 +205,20 @@ Heatmaps cluster at shelter zones and emergency corridors; post-repair map-aware
 
 ## D2 — Partitioned City Mule Bridge {#d2-partitioned-city-mule-bridge}
 
-Partitioned groups with mule bridge narrative.
+**Narrative:** **City cut in two** — two refugee clusters with a single fast mule roaming the full map as the only bridge.
 
-**Main lever:** Group partitioning + mule SPMM
+**What it simulates:** 71 hosts: 35+35 in `ClusterMovement` partitions + 1 mule SPMM (2–4 m/s), 12 h sim.
+
+**Expected routing behaviour:** Moderate delivery (~50% TP01), low latency (~10 min), **low coverage ~32%** (two lobes). Cross-partition delivery depends entirely on the lone mule.
+
+**Contrast:** D2 = continuous mule; D8 = **scheduled backbone windows** instead of always-on bridge.
+
+**Main lever:** ClusterMovement partitions + single mule
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 71 |
+| Partitions | 2 × 35 + 1 mule |
 
 ### Traffic profiles and simulation results
 
@@ -239,13 +293,20 @@ Low cross-partition delivery by design; spatial coverage split by partition.
 
 ## D3 — Aftershock Erratic Mobility {#d3-aftershock-erratic-mobility}
 
-Erratic SPMM after disruption.
+**Narrative:** **Aftershock chaos** — civilians move unpredictably with very wide speed and wait ranges after initial disruption.
 
-**Main lever:** High randomness in movement
+**What it simulates:** 54 hosts, SPMM, speed 0.1–3.5 m/s, `waitTime` 0–900 s, base `msgTtl = 30` min, BT range 8 m.
+
+**Expected routing behaviour:** High delivery (~94% TP01), latency ~43 min, coverage ~84%. Erratic movement still yields frequent contacts on the urban graph.
+
+**Contrast:** D3 = mobility randomness; D6/D9 = **TTL randomness** with calmer movement.
+
+**Main lever:** Wide SPMM speed/wait ranges
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 54 |
+| Speed | 0.1–3.5 m/s |
 
 ### Traffic profiles and simulation results
 
@@ -320,13 +381,20 @@ Diffuse occupancy; unstable contact graphs across TPs.
 
 ## D4 — Medical Triage Two Classes {#d4-medical-triage-two-classes}
 
-Two mobility classes (triage priority).
+**Narrative:** **Medical triage** — small responder team sends critical short-TTL messages; civilians carry routine long-TTL traffic.
 
-**Main lever:** Dual group speeds/waits
+**What it simulates:** 50 hosts: 10 medics (`msgTtl = 10` min) + 40 civilians (`msgTtl = 720` min), dual event generators (`C` critical, `R` routine).
+
+**Expected routing behaviour:** High delivery (~94% TP01), latency ~46 min, coverage ~86%. Two TTL classes create bimodal latency in KPI tables.
+
+**Contrast:** D4 = two message classes; D6 = **all critical TTL**; D9 = **extreme 1 min TTL**.
+
+**Main lever:** Dual group `msgTtl` + dual generators
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 50 |
+| Medics / civilians | 10 / 40 |
 
 ### Traffic profiles and simulation results
 
@@ -401,13 +469,20 @@ Bimodal contact behaviour; KPI spread between student-like fast and staff-like s
 
 ## D5 — UAV Mule Fast Route {#d5-uavmule-fast-route-helsinki-disrupted}
 
-Fast UAV on `A_emergency_route.wkt` + slower civilians.
+**Narrative:** **UAV relay** — two fast aerial mules loop on `A_emergency_route.wkt` while civilians move on streets below.
 
-**Main lever:** MapRoute UAV high speed
+**What it simulates:** 62 hosts: 60 SPMM civilians + 2 UAV `MapRouteMovement` at 12–18 m/s, buffer 200M on UAV group.
+
+**Expected routing behaviour:** Very high delivery (~97% TP01), low latency (~19 min), coverage ~91%. Bright corridor along emergency WKT in heatmaps.
+
+**Contrast:** D5 = aerial fast carrier; D1/D2 = **ground mules**; D8 = **infrastructure link** not mobile UAV.
+
+**Main lever:** MapRoute UAV high speed on `A_emergency_route.wkt`
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 62 |
+| UAV speed | 12–18 m/s |
 
 ### Traffic profiles and simulation results
 
@@ -482,13 +557,21 @@ Bright corridor along emergency WKT; UAV-dominated spatial replay.
 
 ## D6 — Short TTL Critical {#d6-short-ttl-critical-5to10min}
 
-Critical messages with 5–10 minute TTL.
+**Narrative:** **Critical alerts** — small messages with 5–10 minute TTL in a 4 h disaster window.
 
-**Main lever:** `msgTtl` 5–10 min
+**What it simulates:** 54 hosts, SPMM, base `msgTtl = 7` min, messages 0.5–5 kB, 4 h sim, BT range 8 m.
+
+**Expected routing behaviour:** High delivery (~95% TP01 under profile TTL), latency ~12 min. **TP05 collapses delivery** — TTL stress benchmark.
+
+**Contrast:** D6 = short TTL all hosts; D4 = **mixed classes**; D9 = **1 min radical TTL**.
+
+**Main lever:** Base `msgTtl` 7 min, small event sizes
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 54 |
+| Simulation | 4 h |
+| Base msgTtl | 7 min |
 
 ### Traffic profiles and simulation results
 
@@ -563,13 +646,21 @@ TP05/TP09 drive delivery collapse; heatmaps similar to D3 but routing fails earl
 
 ## D7 — High Load Traffic Storm {#d7-high-load-traffic-storm}
 
-Very high message generation to stress buffers.
+**Narrative:** **Traffic storm** — extremely frequent message generation stresses tiny buffers during disaster response.
 
-**Main lever:** Tiny `Events1.interval`
+**What it simulates:** 70 hosts, SPMM, `bufferSize = 16M`, event interval 2–8 s, 4 h sim, BT range 6 m.
+
+**Expected routing behaviour:** High delivery (~96% TP01), low latency (~10 min), coverage ~81%. Drops rise under TP04/TP10 despite moderate spatial coverage.
+
+**Contrast:** D7 = **load/buffer** stress; D6/D9 = **TTL** stress; D3 = mobility stress.
+
+**Main lever:** Tiny `Events1.interval` (2–8 s), small buffer
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 70 |
+| Buffer | 16M |
+| Simulation | 4 h |
 
 ### Traffic profiles and simulation results
 
@@ -642,96 +733,112 @@ Very high message generation to stress buffers.
 
 High drop under storm/burst TPs despite moderate spatial coverage.
 
-## D8 — Infrastructure Returns {#d8-infrastructure-returns-backbone-links}
+## D8 — Emergency Backbone Intermittent Bridges {#d8-emergency-backbone-intermittent-bridges}
 
-Mid-simulation CONN-up events approximate returning backbone.
+**Narrative:** **Partial infrastructure return** — two isolated refugee partitions stay disconnected for 6 h, then **intermittent backbone gateways** (`bb0` CONN up/down) open scheduled cross-partition windows.
 
-**Main lever:** ExternalEventsQueue CONN
+**What it simulates:** 80 hosts: 40+40 in `ClusterMovement` partitions, dual interfaces (`bt0` + logical `bb0` with `transmitRange = 0`). `ExternalEventsQueue` from `D8_emergency_backbone_events.txt` — 600 s up windows from t=21600 s. Validated: **0 inter-partition contacts before backbone, 12 after**.
+
+**Expected routing behaviour:** High delivery (~98% TP01), latency ~57 min, **low coverage ~3.4%** (cluster-bound mobility). Intermittent bridges enable epidemic relay; TP05 drops to ~19%; TP07 reaches 100%.
+
+**Contrast:** D8 = scheduled infrastructure; D2 = **single mobile mule**; replaces legacy `D8_InfrastructureReturns` (~49% delivery).
+
+**Main lever:** ExternalEventsQueue CONN up/down on `bb0`
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 80 |
+| Backbone start | 21600 s (6 h) |
+| Inter-partition contacts post-backbone | 12 |
 
 ### Traffic profiles and simulation results
 
 | Scenario | TP | Hosts | TTL (min) | Event interval | Event size | Delivery | Latency (s) | Overhead | Drop % | Road coverage % |
 |----------|-----|------:|----------:|------------------|------------|----------:|------------:|---------:|-------:|----------------:|
-| `D8_InfrastructureReturns_BackboneLinks__TP01_Baseline` | TP01 | 80 | 7200 | 60, 120 | 50k, 150k | 0.4918 | 332.0 | 77.7 | 0.00 | 2.62 |
-| `D8_InfrastructureReturns_BackboneLinks__TP02_LowLoad` | TP02 | 80 | 21600 | 300, 600 | 10k, 100k | 0.4688 | 325.7 | 81.3 | 0.00 | 2.69 |
-| `D8_InfrastructureReturns_BackboneLinks__TP03_ManySmall` | TP03 | 80 | 7200 | 10, 30 | 1k, 10k | 0.4716 | 341.1 | 80.9 | 0.00 | 2.62 |
-| `D8_InfrastructureReturns_BackboneLinks__TP04_FewLarge` | TP04 | 80 | 14400 | 180, 300 | 500k, 2M | 0.3911 | 390.7 | 3814.3 | 1475.64 | 2.69 |
-| `D8_InfrastructureReturns_BackboneLinks__TP05_CriticalTTL` | TP05 | 80 | 5 | 60, 120 | 10k, 100k | 0.1831 | 160.4 | 65.9 | 13.03 | 2.62 |
-| `D8_InfrastructureReturns_BackboneLinks__TP06_OneToMany` | TP06 | 80 | 7200 | 30, 60 | 10k, 100k | 0.5082 | 359.1 | 335.1 | 134.58 | 2.69 |
-| `D8_InfrastructureReturns_BackboneLinks__TP07_BurstWindow` | TP07 | 80 | 7200 | 5, 15 | 50k, 150k | 0.4890 | 344.1 | 78.8 | 0.00 | 2.62 |
-| `D8_InfrastructureReturns_BackboneLinks__TP08_HubTarget` | TP08 | 80 | 7200 | 30, 60 | 50k, 150k | 0.4464 | 351.7 | 411.5 | 147.12 | 2.69 |
-| `D8_InfrastructureReturns_BackboneLinks__TP09_Bimodal` | TP09 | 80 | 7200 | 60, 120 | 10k, 50k | 0.4021 | 471.6 | 3102.3 | 1230.24 | 2.69 |
-| `D8_InfrastructureReturns_BackboneLinks__TP10_Storm` | TP10 | 80 | 60 | 5, 10 | 100k, 500k | 0.4238 | 518.9 | 624.6 | 263.66 | 2.69 |
-| `D8_InfrastructureReturns_BackboneLinks__TP11_ManyToOne` | TP11 | 80 | 7200 | 30, 60 | 10k, 100k | 0.5072 | 324.3 | 75.3 | 0.00 | 2.69 |
-| `D8_InfrastructureReturns_BackboneLinks__TP12_GroupToGroup` | TP12 | 80 | 7200 | 60, 120 | 50k, 150k | 0.0000 | nan | nan | 0.00 | 2.62 |
+| `D8_EmergencyBackbone_IntermittentBridges__TP01_Baseline` | TP01 | 80 | 7200 | 60, 120 | 50k, 150k | 0.9815 | 3430.5 | 77.5 | 0.00 | 3.44 |
+| `D8_EmergencyBackbone_IntermittentBridges__TP02_LowLoad` | TP02 | 80 | 21600 | 300, 600 | 10k, 100k | 0.9688 | 3689.5 | 78.8 | 0.00 | 3.52 |
+| `D8_EmergencyBackbone_IntermittentBridges__TP03_ManySmall` | TP03 | 80 | 7200 | 10, 30 | 1k, 10k | 0.9737 | 3450.8 | 78.1 | 0.00 | 3.44 |
+| `D8_EmergencyBackbone_IntermittentBridges__TP04_FewLarge` | TP04 | 80 | 14400 | 180, 300 | 500k, 2M | 0.6257 | 5914.5 | 2486.5 | 96.20 | 3.48 |
+| `D8_EmergencyBackbone_IntermittentBridges__TP05_CriticalTTL` | TP05 | 80 | 5 | 60, 120 | 10k, 100k | 0.1893 | 160.7 | 65.7 | 106.14 | 3.44 |
+| `D8_EmergencyBackbone_IntermittentBridges__TP06_OneToMany` | TP06 | 80 | 7200 | 30, 60 | 10k, 100k | 0.9608 | 3390.7 | 328.5 | 76.80 | 3.44 |
+| `D8_EmergencyBackbone_IntermittentBridges__TP07_BurstWindow` | TP07 | 80 | 7200 | 5, 15 | 50k, 150k | 1.0000 | 6136.7 | 78.0 | 0.00 | 3.44 |
+| `D8_EmergencyBackbone_IntermittentBridges__TP08_HubTarget` | TP08 | 80 | 7200 | 30, 60 | 50k, 150k | 0.8082 | 4665.0 | 2388.9 | 97.91 | 3.44 |
+| `D8_EmergencyBackbone_IntermittentBridges__TP09_Bimodal` | TP09 | 80 | 7200 | 60, 120 | 10k, 50k | 0.7216 | 5829.8 | 2148.4 | 97.72 | 3.52 |
+| `D8_EmergencyBackbone_IntermittentBridges__TP10_Storm` | TP10 | 80 | 60 | 5, 10 | 100k, 500k | 0.5512 | 958.2 | 499.1 | 98.98 | 3.44 |
+| `D8_EmergencyBackbone_IntermittentBridges__TP11_ManyToOne` | TP11 | 80 | 7200 | 30, 60 | 10k, 100k | 0.9608 | 3163.8 | 266.9 | 71.89 | 3.44 |
+| `D8_EmergencyBackbone_IntermittentBridges__TP12_GroupToGroup` | TP12 | 80 | 7200 | 60, 120 | 50k, 150k | 0.9632 | 6254.1 | 79.2 | 0.00 | 3.40 |
 
 ### Spatial heatmaps
 
 **TP01 — Baseline**
 
-![D8_InfrastructureReturns_BackboneLinks__TP01_Baseline](assets/disaster/heatmaps/D8_InfrastructureReturns_BackboneLinks/D8_InfrastructureReturns_BackboneLinks__TP01_Baseline.png)
+![D8_EmergencyBackbone_IntermittentBridges__TP01_Baseline](assets/disaster/heatmaps/D8_EmergencyBackbone_IntermittentBridges/D8_EmergencyBackbone_IntermittentBridges__TP01_Baseline.png)
 
 **TP02 — LowLoad**
 
-![D8_InfrastructureReturns_BackboneLinks__TP02_LowLoad](assets/disaster/heatmaps/D8_InfrastructureReturns_BackboneLinks/D8_InfrastructureReturns_BackboneLinks__TP02_LowLoad.png)
+![D8_EmergencyBackbone_IntermittentBridges__TP02_LowLoad](assets/disaster/heatmaps/D8_EmergencyBackbone_IntermittentBridges/D8_EmergencyBackbone_IntermittentBridges__TP02_LowLoad.png)
 
 **TP03 — ManySmall**
 
-![D8_InfrastructureReturns_BackboneLinks__TP03_ManySmall](assets/disaster/heatmaps/D8_InfrastructureReturns_BackboneLinks/D8_InfrastructureReturns_BackboneLinks__TP03_ManySmall.png)
+![D8_EmergencyBackbone_IntermittentBridges__TP03_ManySmall](assets/disaster/heatmaps/D8_EmergencyBackbone_IntermittentBridges/D8_EmergencyBackbone_IntermittentBridges__TP03_ManySmall.png)
 
 **TP04 — FewLarge**
 
-![D8_InfrastructureReturns_BackboneLinks__TP04_FewLarge](assets/disaster/heatmaps/D8_InfrastructureReturns_BackboneLinks/D8_InfrastructureReturns_BackboneLinks__TP04_FewLarge.png)
+![D8_EmergencyBackbone_IntermittentBridges__TP04_FewLarge](assets/disaster/heatmaps/D8_EmergencyBackbone_IntermittentBridges/D8_EmergencyBackbone_IntermittentBridges__TP04_FewLarge.png)
 
 **TP05 — CriticalTTL**
 
-![D8_InfrastructureReturns_BackboneLinks__TP05_CriticalTTL](assets/disaster/heatmaps/D8_InfrastructureReturns_BackboneLinks/D8_InfrastructureReturns_BackboneLinks__TP05_CriticalTTL.png)
+![D8_EmergencyBackbone_IntermittentBridges__TP05_CriticalTTL](assets/disaster/heatmaps/D8_EmergencyBackbone_IntermittentBridges/D8_EmergencyBackbone_IntermittentBridges__TP05_CriticalTTL.png)
 
 **TP06 — OneToMany**
 
-![D8_InfrastructureReturns_BackboneLinks__TP06_OneToMany](assets/disaster/heatmaps/D8_InfrastructureReturns_BackboneLinks/D8_InfrastructureReturns_BackboneLinks__TP06_OneToMany.png)
+![D8_EmergencyBackbone_IntermittentBridges__TP06_OneToMany](assets/disaster/heatmaps/D8_EmergencyBackbone_IntermittentBridges/D8_EmergencyBackbone_IntermittentBridges__TP06_OneToMany.png)
 
 **TP07 — BurstWindow**
 
-![D8_InfrastructureReturns_BackboneLinks__TP07_BurstWindow](assets/disaster/heatmaps/D8_InfrastructureReturns_BackboneLinks/D8_InfrastructureReturns_BackboneLinks__TP07_BurstWindow.png)
+![D8_EmergencyBackbone_IntermittentBridges__TP07_BurstWindow](assets/disaster/heatmaps/D8_EmergencyBackbone_IntermittentBridges/D8_EmergencyBackbone_IntermittentBridges__TP07_BurstWindow.png)
 
 **TP08 — HubTarget**
 
-![D8_InfrastructureReturns_BackboneLinks__TP08_HubTarget](assets/disaster/heatmaps/D8_InfrastructureReturns_BackboneLinks/D8_InfrastructureReturns_BackboneLinks__TP08_HubTarget.png)
+![D8_EmergencyBackbone_IntermittentBridges__TP08_HubTarget](assets/disaster/heatmaps/D8_EmergencyBackbone_IntermittentBridges/D8_EmergencyBackbone_IntermittentBridges__TP08_HubTarget.png)
 
 **TP09 — Bimodal**
 
-![D8_InfrastructureReturns_BackboneLinks__TP09_Bimodal](assets/disaster/heatmaps/D8_InfrastructureReturns_BackboneLinks/D8_InfrastructureReturns_BackboneLinks__TP09_Bimodal.png)
+![D8_EmergencyBackbone_IntermittentBridges__TP09_Bimodal](assets/disaster/heatmaps/D8_EmergencyBackbone_IntermittentBridges/D8_EmergencyBackbone_IntermittentBridges__TP09_Bimodal.png)
 
 **TP10 — Storm**
 
-![D8_InfrastructureReturns_BackboneLinks__TP10_Storm](assets/disaster/heatmaps/D8_InfrastructureReturns_BackboneLinks/D8_InfrastructureReturns_BackboneLinks__TP10_Storm.png)
+![D8_EmergencyBackbone_IntermittentBridges__TP10_Storm](assets/disaster/heatmaps/D8_EmergencyBackbone_IntermittentBridges/D8_EmergencyBackbone_IntermittentBridges__TP10_Storm.png)
 
 **TP11 — ManyToOne**
 
-![D8_InfrastructureReturns_BackboneLinks__TP11_ManyToOne](assets/disaster/heatmaps/D8_InfrastructureReturns_BackboneLinks/D8_InfrastructureReturns_BackboneLinks__TP11_ManyToOne.png)
+![D8_EmergencyBackbone_IntermittentBridges__TP11_ManyToOne](assets/disaster/heatmaps/D8_EmergencyBackbone_IntermittentBridges/D8_EmergencyBackbone_IntermittentBridges__TP11_ManyToOne.png)
 
 **TP12 — GroupToGroup**
 
-![D8_InfrastructureReturns_BackboneLinks__TP12_GroupToGroup](assets/disaster/heatmaps/D8_InfrastructureReturns_BackboneLinks/D8_InfrastructureReturns_BackboneLinks__TP12_GroupToGroup.png)
+![D8_EmergencyBackbone_IntermittentBridges__TP12_GroupToGroup](assets/disaster/heatmaps/D8_EmergencyBackbone_IntermittentBridges/D8_EmergencyBackbone_IntermittentBridges__TP12_GroupToGroup.png)
 
 ### Interpretation
 
-Delivery jumps after mid-sim link events; spatial pattern shows shelter clusters.
+Two partition lobes in heatmaps; delivery enabled by sparse scheduled bridging (12 inter-partition contacts after t=6 h), not a permanent mesh. Re-simulation May 2026: all 13 scenarios PASS backbone validation.
 
 ## D9 — Critical 1 min TTL {#d9-critical-1minttl}
 
-Radical 1-minute TTL disaster control.
+**Narrative:** **Radical disaster control** — all messages expire after **1 minute** in base settings; tests protocol failure floor.
 
-**Main lever:** `msgTtl` 1 min
+**What it simulates:** 44 hosts, SPMM, base `msgTtl = 1` min, BT range 20 m, speed 0.2–1.2 m/s, 12 h sim.
+
+**Expected routing behaviour:** High delivery (~93% TP01) when traffic profiles override TTL; **TP05 (~3% delivery)** shows native 1 min TTL failure mode.
+
+**Contrast:** D9 = TTL floor; D6 = 7 min; D4 = **class-based TTL**.
+
+**Main lever:** Base `msgTtl` 1 min
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 44 |
+| Base msgTtl | 1 min |
+| BT range | 20 m |
 
 ### Traffic profiles and simulation results
 
@@ -802,7 +909,7 @@ Radical 1-minute TTL disaster control.
 
 ### Interpretation
 
-Near-zero delivery except TP05; documents protocol failure mode under extreme TTL.
+Near-zero delivery under native TTL (TP05); documents extreme TTL failure mode.
 
 ## Validation status
 

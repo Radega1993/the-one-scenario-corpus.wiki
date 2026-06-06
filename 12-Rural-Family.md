@@ -51,6 +51,53 @@ Low spatial coverage, low encounter rates, and low delivery ratios are **expecte
 | `R11_SpeedExtremeLow` | Very slow | 28 | Low speed | [R11](#r11-speed-extreme-low) |
 | `R12_SpeedExtremeHigh` | Very fast | 40 | High speed | [R12](#r12-speed-extreme-high) |
 
+## Design intent — what each scenario simulates
+
+All rural scenarios share the **same map** (`NuuksioSparseTrails`: sparse OSM trail graph in Nuuksio National Park, `worldSize` ~2470 × 2565 m). Differences between R1–R12 come from **movement model, host density, route structure, and resource levers** (range, buffer, speed, active times) — not from swapping maps. Each base is expanded with **12 traffic profiles (TP01–TP12)** that vary message load, TTL, and traffic patterns without changing mobility.
+
+### Common mobility and communication model
+
+Two movement patterns dominate:
+
+1. **Trail walking** (`ShortestPathMapBasedMovement`): random destinations on `roads.wkt` with rural speed/wait (R1, R3, R5, R6–R12). Contacts occur when hikers meet on shared trail segments.
+2. **Fixed routes** (`MapRouteMovement`): village loops and patrol paths on dedicated WKT files (R2 village groups + inter-village patrol; R4 `A_ranger_patrol.wkt` mules).
+
+Communication is **opportunistic Bluetooth** (typically 10 m baseline; R6/R9 extend to 200 m, R10 shrinks to 5 m). The family targets **challenging DTN conditions** — long delays, partition risk, buffer stress — but KPIs **vary by scenario**: homogeneous SPMM on this connected trail graph can yield high delivery (R1, R12), while slow wildlife (R3), village isolation (R2), tiny buffers (R7), or critical TTL (R5 TP05) produce structurally hard cases.
+
+### Two scenario tiers
+
+| Tier | Scenarios | Purpose |
+|------|-----------|--------|
+| **Narrative (R1–R5)** | Sparse trails, villages, wildlife, rangers, rescue | Realistic rural use cases on Nuuksio |
+| **Resource extremes (R6–R12)** | Range, buffer, power, speed controls | Isolate one DTN resource axis on the same map |
+
+### Research questions by scenario
+
+| Scenario | Primary research question |
+|----------|---------------------------|
+| **R1** | Reference rural SPMM: how does epidemic routing behave on sparse trails with few hosts? |
+| **R2** | Can **inter-village patrol mules** bridge three isolated village loops? |
+| **R3** | What happens with **ultra-slow wildlife** tracking and long message TTL? |
+| **R4** | Can **3 ranger mules** on a long patrol route sustain DTN? |
+| **R5** | Can **critical rescue messages** (short TTL, small size) deliver in time? |
+| **R6** | Does **LoRa-like long range** (200 m, slow bitrate) compensate for sparse nodes? |
+| **R7** | Can routing survive **tiny buffers** (500 kB) under moderate trail traffic? |
+| **R8** | How does **intermittent power** (`activeTimes` windows) reduce effective contacts? |
+| **R9** | What is the upper bound when **200 m range** meets normal SPMM? |
+| **R10** | How does **5 m range** partition the trail graph? |
+| **R11** | How does **extreme low speed** (0.2–0.3 m/s) stretch latency? |
+| **R12** | How does **extreme high speed** (12–15 m/s) change contact frequency? |
+
+### Benchmark usage
+
+- **Narrative tier:** R1 TP01 (reference), R2 (multi-cluster), R3 (slow/delay stress).
+- **Critical TTL:** R5 + TP05; compare with D6 disaster family.
+- **Resource axis:** R9↔R10 (range), R11↔R12 (speed), R7 (buffer), R8 (temporal sparsity).
+- **Mule/patrol:** R4 (few carriers), R2 Group4 patrol connectors.
+- **Controls:** TP05 (critical TTL), TP04/TP10 (load extremes).
+
+Per-scenario detail below; KPI tables and heatmaps follow the narrative in each section.
+
 ## Movement models
 
 - **SPMM:** trail walking (R1, R5, R6–R12 controls).
@@ -79,13 +126,21 @@ Each base has **12 traffic-profile variants**. Tables: manifest traffic params, 
 
 ## R1 — Rural Sparse SPMM {#r1-rural-sparse-spmm}
 
-Large world, few hosts on sparse trails.
+**Narrative:** **Reference rural trail walking** — few hikers on a large sparse trail network. Rural family baseline.
 
-**Main lever:** Low `nrofHosts`, SPMM
+**What it simulates:** 25 hosts, `ShortestPathMapBasedMovement` on `roads.wkt`, speed 0.4–1.0 m/s, `waitTime` 120–600 s, BT range 10 m, 12 h sim. Large `worldSize` (2470 × 2565 m).
+
+**Expected routing behaviour:** High delivery (~97% TP01), moderate latency (~25 min), **very high road coverage** (~97%) on this connected trail graph. Few hosts still mix well via epidemic relay along shared paths.
+
+**Contrast:** R1 = homogeneous SPMM reference; R2 = **clustered villages**; R3 = much slower wildlife.
+
+**Main lever:** Low `nrofHosts`, SPMM on sparse trails
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 25 |
+| Speed | 0.4–1.0 m/s |
+| BT range | 10 m |
 
 ### Traffic profiles and simulation results
 
@@ -156,17 +211,24 @@ Large world, few hosts on sparse trails.
 
 ### Interpretation
 
-Very low road-cell coverage; baseline delivery often near zero — structural sparsity.
+High trail coverage under baseline; delivery drops under TP04/TP05 load/TTL stress despite structural connectivity.
 
 ## R2 — Villages Trails Inter-Village {#r2-villages-trails-inter-village}
 
-Three village loops + inter-village patrol (map-aware).
+**Narrative:** **Three forest villages** linked by trails, plus rangers patrolling inter-village routes — clustered rural topology.
 
-**Main lever:** MapRouteMovement per village + patrol
+**What it simulates:** 36 hosts in 4 groups: 11+11+11 on village loops (`R2_village_1/2/3.wkt`), 3 patrol on `R2_inter_village.wkt`, `MapRouteMovement`, speed 0.3–1.5 m/s depending on group.
+
+**Expected routing behaviour:** Moderate delivery (~72% TP01), **high latency** (~85 min), coverage ~59%. Intra-village mixing works; cross-village relay depends on patrol mules.
+
+**Contrast:** R1 = flat SPMM; R2 = **geographic clusters + connector mules**.
+
+**Main lever:** MapRouteMovement per village + inter-village patrol
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 36 |
+| Groups | 3 villages + 3 patrol |
 
 ### Traffic profiles and simulation results
 
@@ -237,17 +299,25 @@ Three village loops + inter-village patrol (map-aware).
 
 ### Interpretation
 
-Heatmaps show three trail clusters linked by patrol path; higher local coverage than R1.
+Heatmaps show three trail clusters linked by patrol path; cross-village latency dominates baseline KPIs.
 
 ## R3 — Wildlife Tracking {#r3-wildlife-tracking}
 
-Dispersed nodes with wide roaming on trails.
+**Narrative:** **Wildlife or sensor collars** — very slow, wide-ranging nodes with delay-tolerant data.
 
-**Main lever:** SPMM dispersion
+**What it simulates:** 20 hosts, SPMM, speed 0.05–0.2 m/s, `waitTime` 600–2400 s, base `msgTtl = 10080` min, low message rate (interval 600–1200 s), small messages 10–50 kB.
+
+**Expected routing behaviour:** Low delivery (~41% TP01), **extreme latency** (~4.2 h), coverage ~75%. Contacts are rare; long TTL helps but slow movement limits relay chains.
+
+**Contrast:** R1 = normal hiking speed; R3 = **slowest narrative scenario** in the family.
+
+**Main lever:** SPMM dispersion, very low speed, long TTL
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 20 |
+| Speed | 0.05–0.2 m/s |
+| Base msgTtl | 10080 min |
 
 ### Traffic profiles and simulation results
 
@@ -318,17 +388,24 @@ Dispersed nodes with wide roaming on trails.
 
 ### Interpretation
 
-Diffuse, low-intensity occupancy across large bbox; contacts are rare.
+Diffuse, low-intensity occupancy; structurally hard case for latency-sensitive protocols.
 
 ## R4 — Park Rangers {#r4-park-rangers-nuuksio-sparse-trails}
 
-Few mules on long `A_ranger_patrol.wkt` route.
+**Narrative:** **Park ranger patrol mules** — few carriers on a long fixed route through the park.
 
-**Main lever:** MapRouteMovement, 3 hosts
+**What it simulates:** 3 hosts, `MapRouteMovement` on `A_ranger_patrol.wkt`, speed 1.2–2.0 m/s, `waitTime` 60–300 s, BT range 10 m.
+
+**Expected routing behaviour:** Good delivery (~91% TP01) but **high latency** (~71 min), low coverage ~42% (thin patrol line). Very low overhead (~1.0) — minimal epidemic duplication with only 3 mules.
+
+**Contrast:** R4 = few scheduled mules; R2 patrol = **connectors between clusters**; R1 = many random walkers.
+
+**Main lever:** MapRouteMovement, 3 hosts on long patrol WKT
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 3 |
+| Route | `A_ranger_patrol.wkt` |
 
 ### Traffic profiles and simulation results
 
@@ -399,17 +476,25 @@ Few mules on long `A_ranger_patrol.wkt` route.
 
 ### Interpretation
 
-Thin lines along patrol WKT; minimal coverage by design.
+Thin lines along patrol WKT; high delivery despite low spatial coverage — mules revisit the same corridor.
 
 ## R5 — Mountain Rescue {#r5-mountain-rescue}
 
-Critical small messages, short TTL rescue narrative.
+**Narrative:** **Mountain rescue operation** — critical small alerts that must reach teams before TTL expires.
 
-**Main lever:** Low `msgTtl`, small event sizes
+**What it simulates:** 26 hosts, SPMM, 4 h sim (`endTime = 14400`), base `msgTtl = 10` min, messages 1–5 kB, interval 25–70 s, BT range 12 m, speed 0.4–1.0 m/s.
+
+**Expected routing behaviour:** Moderate delivery (~76% TP01 under profile TTL override), latency ~52 min. **TP05 critical TTL collapses delivery** (~2%) — intended TTL stress test.
+
+**Contrast:** R5 = time-critical rescue; R3 = **delay-tolerant** wildlife. Compare with D6 disaster TTL scenarios.
+
+**Main lever:** Low base `msgTtl`, small event sizes
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 26 |
+| Base msgTtl | 10 min |
+| Simulation | 4 h |
 
 ### Traffic profiles and simulation results
 
@@ -480,17 +565,25 @@ Critical small messages, short TTL rescue narrative.
 
 ### Interpretation
 
-SPMM rescue mobility; TP05/TP09 show TTL-sensitive delivery collapse.
+SPMM rescue mobility; TP05/TP09 show TTL-sensitive delivery collapse while heatmaps stay similar.
 
 ## R6 — Sparse Long Range {#r6-sparse-long-range}
 
-Sparse nodes with extended radio range.
+**Narrative:** **LoRa-like sparse network** — few nodes with extended 200 m radio on a large trail area.
 
-**Main lever:** `transmitRange` high
+**What it simulates:** 18 hosts, SPMM, `transmitRange = 200` m, `transmitSpeed = 250` kbit/s, speed 0.3–0.8 m/s, `waitTime` 200–800 s.
+
+**Expected routing behaviour:** High delivery (~92% TP01), high latency (~68 min), coverage ~90%. Long range compensates for low node count — quasi-connected despite sparse movement.
+
+**Contrast:** R6 = sparse + long range; R9 = **more hosts, same 200 m**; R10 = **opposite (5 m)**.
+
+**Main lever:** `transmitRange=200`, low `transmitSpeed`, few hosts
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 18 |
+| BT range | 200 m |
+| Bitrate | 250 kbit/s |
 
 ### Traffic profiles and simulation results
 
@@ -561,17 +654,24 @@ Sparse nodes with extended radio range.
 
 ### Interpretation
 
-Low spatial coverage but routing can improve vs R1 when range compensates sparsity.
+Long range lifts delivery vs density-matched short-range scenarios; spatial coverage still trail-limited.
 
 ## R7 — Sparse Tiny Buffer {#r7-sparse-tiny-buffer}
 
-Small buffers under moderate traffic — buffer stress.
+**Narrative:** **Resource-constrained sensors** — moderate trail traffic but only **500 kB buffers**.
 
-**Main lever:** Small `bufferSize`
+**What it simulates:** 38 hosts, SPMM, `bufferSize = 500k`, speed 0.4–1.0 m/s, BT range 12 m, moderate message load.
+
+**Expected routing behaviour:** Low delivery (~22% TP01), moderate latency (~54 min), high coverage ~97%. **Buffer stress** — epidemic floods exceed tiny storage despite good spatial mixing.
+
+**Contrast:** R1 = 50M buffers, high delivery; R7 = **same mobility, buffer bottleneck**.
+
+**Main lever:** Small `bufferSize` (500 kB)
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 38 |
+| Buffer | 500 kB |
 
 ### Traffic profiles and simulation results
 
@@ -642,17 +742,24 @@ Small buffers under moderate traffic — buffer stress.
 
 ### Interpretation
 
-Drop ratios rise under TP04/TP10 while heatmaps stay sparse.
+Drop ratios rise under TP04/TP10 while heatmaps stay dense — routing fails from storage, not geography.
 
 ## R8 — Intermittent Power {#r8-intermittent-power}
 
-Nodes active only in scheduled time windows.
+**Narrative:** **Solar/battery nodes** — devices active only 1 h every 2 h (`activeTimes` windows).
 
-**Main lever:** `activeTimes` windows
+**What it simulates:** 35 hosts, SPMM, `activeTimes = 0–3600, 7200–10800, …` (six 1 h windows in 12 h), speed 0.4–1.0 m/s, BT range 10 m.
+
+**Expected routing behaviour:** Good delivery (~80% TP01), high latency (~1.8 h), coverage ~94%. **Temporal sparsity** halves effective contact time without changing trail paths.
+
+**Contrast:** R8 = scheduled sleep; R3 = **always on but slow**; R11 = always on, very slow movement.
+
+**Main lever:** `activeTimes` windows (1 h on / 1 h off)
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 35 |
+| Active windows | 6 × 1 h in 12 h sim |
 
 ### Traffic profiles and simulation results
 
@@ -727,13 +834,20 @@ Temporal sparsity lowers effective contacts even when spatial paths are reused.
 
 ## R9 — Extreme Range 200m {#r9-extreme-range-200m}
 
-Quasi fully connected via 200 m range.
+**Narrative:** **Upper-bound range test** — 200 m Bluetooth on normal SPMM with more hosts.
+
+**What it simulates:** 40 hosts, SPMM, `transmitRange = 200` m, normal 2 Mbit/s, speed 0.5–1.2 m/s.
+
+**Expected routing behaviour:** Very high delivery (~97% TP01), low latency (~19 min), coverage ~98%. Quasi-fully-connected contact graph on the trail network — **range ceiling** benchmark.
+
+**Contrast:** R9 = range max with normal speed; R10 = **range min (5 m)** on same map.
 
 **Main lever:** `transmitRange=200`
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 40 |
+| BT range | 200 m |
 
 ### Traffic profiles and simulation results
 
@@ -804,17 +918,24 @@ Quasi fully connected via 200 m range.
 
 ### Interpretation
 
-Spatial coverage still trail-limited; delivery can be high despite low movement area.
+Spatial coverage still trail-limited in heatmaps; delivery near ceiling due to long-range mixing.
 
 ## R10 — Tiny Range 5m {#r10-tiny-range-5m}
 
-Extreme partition — 5 m radio range.
+**Narrative:** **Extreme partition test** — 5 m radio range on slow trail walking.
+
+**What it simulates:** 32 hosts, SPMM, `transmitRange = 5` m, speed 0.2–0.5 m/s, `waitTime` 180–600 s.
+
+**Expected routing behaviour:** Moderate delivery (~86% TP01) on connected trails where co-location is tight; **TP05 drops to ~1.5%**. Partition stress under critical TTL, not always under baseline.
+
+**Contrast:** R10 = range floor; R9 = **range ceiling**. Heatmaps unchanged — failure is in contact graph.
 
 **Main lever:** `transmitRange=5`
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 32 |
+| BT range | 5 m |
 
 ### Traffic profiles and simulation results
 
@@ -885,17 +1006,24 @@ Extreme partition — 5 m radio range.
 
 ### Interpretation
 
-Near-zero delivery under most TPs; heatmaps unchanged but routing graph effectively disconnected.
+Baseline can still deliver on narrow trails; TP05/TP09 expose partition sensitivity under TTL pressure.
 
 ## R11 — Speed Extreme Low {#r11-speed-extreme-low}
 
-Very slow movement on trails.
+**Narrative:** **Extreme slow movement** — hikers or trackers at 0.2–0.3 m/s with long pauses.
 
-**Main lever:** Minimal SPMM speed
+**What it simulates:** 28 hosts, SPMM, speed 0.2–0.3 m/s, `waitTime` 300–900 s, BT range 10 m.
+
+**Expected routing behaviour:** High delivery (~93% TP01), moderate latency (~41 min), coverage ~96%. Slow speed stretches encounter timing but trail co-location still enables epidemic spread.
+
+**Contrast:** R11 = speed floor; R12 = **speed ceiling (12–15 m/s)**.
+
+**Main lever:** Minimal SPMM speed (0.2–0.3 m/s)
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 28 |
+| Speed | 0.2–0.3 m/s |
 
 ### Traffic profiles and simulation results
 
@@ -966,17 +1094,24 @@ Very slow movement on trails.
 
 ### Interpretation
 
-Low coverage growth over sim time; latency grows when contacts occur.
+Low speed increases latency vs R12; coverage grows slowly over sim time.
 
 ## R12 — Speed Extreme High {#r12-speed-extreme-high}
 
-Very fast movement along trails.
+**Narrative:** **Extreme fast movement** — vehicles or runners at 12–15 m/s along trails.
 
-**Main lever:** High SPMM speed
+**What it simulates:** 40 hosts, SPMM, speed 12–15 m/s, `waitTime` 5–30 s, BT range 10 m.
+
+**Expected routing behaviour:** Near-perfect delivery (~99.6% TP01), **very low latency** (~3 min), coverage ~99%. Fast sweeping samples almost all trail cells with frequent fleeting contacts.
+
+**Contrast:** R12 = speed max; R11 = **speed min**. Best-case rural relay on this map.
+
+**Main lever:** High SPMM speed (12–15 m/s)
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 40 |
+| Speed | 12–15 m/s |
 
 ### Traffic profiles and simulation results
 
@@ -1047,7 +1182,7 @@ Very fast movement along trails.
 
 ### Interpretation
 
-Broader spatial sampling along trails vs R11; contacts more frequent but still sparse globally.
+Broadest spatial sampling in the family; contacts frequent despite sparse global topology.
 
 ## Validation status
 

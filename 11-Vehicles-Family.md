@@ -40,6 +40,40 @@ The vehicles family models **road-constrained carriers**: taxis (`MapRouteMoveme
 | `V4_CarOwnership_0_ManhattanMidtownGrid` | WDM, no cars | 81 | `ownCarProb=0` | [V4](#v4-car-ownership-0) |
 | `V5_CarOwnership_100_ManhattanMidtownGrid` | WDM, full cars | 82 | `ownCarProb=1` | [V5](#v5-car-ownership-100) |
 
+## Design intent — what each scenario simulates
+
+All vehicle scenarios share the **same map** (`ManhattanMidtownGrid`: `roads.wkt` plus `A_vehicle_route.wkt` / `B_vehicle_route.wkt` on a Midtown Manhattan OSM grid). Differences between V1–V5 come from **movement model, carrier density, route assignment, and car-ownership policy** — not from swapping cities. Each base is expanded with **12 traffic profiles (TP01–TP12)** that vary message load, TTL, and traffic patterns without changing mobility.
+
+### Common mobility and communication model
+
+The family spans three mobility archetypes on one drive network:
+
+1. **Route-following taxis** (`MapRouteMovement`, V1/V2): nodes loop through waypoints on `A_vehicle_route.wkt` at road speed (8–17 m/s), with short stops. Contacts occur when taxis share corridor segments.
+2. **Scheduled bus mules** (`BusMovement`, V3 and V4/V5 bus groups): fixed routes on `A_vehicle_route` and/or `B_vehicle_route`; orthogonal A/B axes create predictable but axis-separated encounter patterns.
+3. **Commuter pedestrians** (`WorkingDayMovement`, V4/V5): home → office → meeting/shopping cycles on the grid POIs (`A_homes`, `A_offices`, `A_meetingspots`), with **`ownCarProb`** controlling bus vs car transfers.
+
+Communication is **opportunistic Bluetooth** (range 8–17 m depending on scenario). Road coverage in heatmaps stays **low for pure vehicular scenarios** (V1–V3: ~17–25%) because carriers sample narrow corridor subsets; V4/V5 reach ~48–62% as pedestrians roam POIs.
+
+### Research questions by scenario
+
+| Scenario | Primary research question |
+|----------|---------------------------|
+| **V1** | Can **sparse mobile carriers** (few fast taxis) sustain DTN on a grid corridor? |
+| **V2** | How does **high taxi density** change relay speed and delivery on the same route? |
+| **V3** | What does a **pure bus-mule network** look like with no pedestrians (orthogonal A/B routes)? |
+| **V4** | How does **bus-only commuting** (`ownCarProb=0`) perform on a vehicle-family grid? |
+| **V5** | How does **full car ownership** shift contact patterns and routing on identical topology? |
+
+### Benchmark usage
+
+- **Pure vehicular relay:** V2 TP01–TP08 (high taxi density) or V3 (bus-only mules).
+- **Density contrast:** V1 vs V2 on the **same A route** — isolates carrier count.
+- **Modality contrast:** V4 vs V5 — **bus-only vs car-only** commuters on fixed POIs.
+- **Bridge to urban family:** V4/V5 use WDM like U1–U7 but on the Manhattan grid instead of Helsinki CBD.
+- **Controls:** TP05 (critical TTL), TP04/TP10 (load extremes).
+
+Per-scenario detail below; KPI tables and heatmaps follow the narrative in each section.
+
 ## Movement models
 
 - **MapRouteMovement:** taxis on `A_vehicle_route.wkt`.
@@ -70,13 +104,20 @@ Each base has **12 traffic-profile variants**. Tables: manifest traffic params, 
 
 ## V1 — Taxi Low {#v1-taxi-low}
 
-Few taxis with high speed on a single vehicle route.
+**Narrative:** A **small taxi fleet** on a fixed grid corridor — few mobile carriers acting as intermittent DTN mules.
+
+**What it simulates:** 5 hosts, `MapRouteMovement` on `A_vehicle_route.wkt`, speed 8–14 m/s, `waitTime` 8–25 s, BT range 8 m, buffer 30M. 12 h sim; base message interval 35–55 s.
+
+**Expected routing behaviour:** Moderate delivery (~81% TP01), high mean latency (~74 min), **very low road coverage** (~18%). Sparse taxis meet rarely but move fast when routes overlap; low overhead (~2.5).
+
+**Contrast:** V1 = sparse mules; V2 = **same route, 26 taxis**. V3 = scheduled buses instead of taxis.
 
 **Main lever:** Low `nrofHosts`, MapRouteMovement, high speed
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 5 |
+| Speed | 8–14 m/s |
 | Model | MapRouteMovement |
 
 ### Traffic profiles and simulation results
@@ -152,13 +193,21 @@ Sparse taxis sample a narrow set of grid corridors; road coverage is low but con
 
 ## V2 — Taxi High {#v2-taxi-high}
 
-Many taxis with short stops — frequent corridor encounters.
+**Narrative:** A **dense taxi fleet** on the same A-route — many carriers with very short stops, frequent corridor encounters.
+
+**What it simulates:** 26 hosts, same `MapRouteMovement` / `A_vehicle_route.wkt`, speed 11–17 m/s, `waitTime` 3–10 s, BT range 16 m, buffer 50M. Faster message interval (12–22 s).
+
+**Expected routing behaviour:** Very high delivery (~99% TP01), **low latency** (~7 min), coverage still ~18% (route-limited). Many overlapping taxis create a well-mixed epidemic graph along the corridor.
+
+**Contrast:** V1 = sparse; V2 = **density lever on identical topology**. Best pure-vehicular baseline in the family.
 
 **Main lever:** High taxi count, low `waitTime`
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 26 |
+| Speed | 11–17 m/s |
+| BT range | 16 m |
 
 ### Traffic profiles and simulation results
 
@@ -229,17 +278,25 @@ Many taxis with short stops — frequent corridor encounters.
 
 ### Interpretation
 
-Higher host count increases visited road cells and delivery under baseline; storm TPs stress buffers along A/B routes.
+Higher host count increases corridor encounters and delivery under baseline; storm TPs stress buffers along the A route.
 
 ## V3 — Bus Only Carriers {#v3-bus-only-carriers}
 
-Two bus groups on orthogonal vehicle routes (no pedestrians).
+**Narrative:** **Bus-only DTN carriers** — no pedestrians, only scheduled mules on two orthogonal vehicle routes.
+
+**What it simulates:** 9 hosts in 2 groups: 4 buses on `A_vehicle_route` (system 0), 5 on `B_vehicle_route` (system 1), `BusMovement`, speed 7–10 m/s. Dual event generators (`M` intra-group, `B` background). BT range 10 m.
+
+**Expected routing behaviour:** Very high delivery (~96% TP01), moderate latency (~20 min), coverage ~25% (two axis-aligned corridors). Cross-route contacts happen at grid intersections; pure **mule-network** benchmark.
+
+**Contrast:** V2 = many taxis on one route; V3 = **fewer hosts, two orthogonal bus axes**, no POI mixing.
 
 **Main lever:** BusMovement on `A_vehicle_route` / `B_vehicle_route`
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 9 |
+| Groups | 4 on A + 5 on B |
+| Model | BusMovement only |
 
 ### Traffic profiles and simulation results
 
@@ -314,13 +371,21 @@ Heatmaps highlight axis-aligned bus corridors; coverage is route-limited by desi
 
 ## V4 — Car Ownership 0% {#v4-car-ownership-0}
 
-Working-day pedestrians with `ownCarProb=0` (bus-oriented).
+**Narrative:** A **public-transit city** on the Manhattan grid — all commuters use the bus (`ownCarProb = 0`).
 
-**Main lever:** WDM + POIs, no private cars
+**What it simulates:** 81 hosts (80 pedestrians + 1 bus), `WorkingDayMovement` with POIs, 7 h workday (`workDayLength = 25200`), 10 offices, BT range 17 m. Dual traffic phases: morning `M` (0–5 h) and afternoon `V` (5–12 h). `probGoShoppingAfterWork = 0.5–0.6`.
+
+**Expected routing behaviour:** Moderate delivery (~41% TP01), **high latency** (~3.1 h), coverage ~48%. Bus-mediated mixing plus office co-location; slower than pure vehicular V2/V3.
+
+**Contrast:** Same grid/POIs as V5 but **no private cars** — isolates the car-ownership lever.
+
+**Main lever:** WDM + POIs, `ownCarProb=0`
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 81 |
+| Workday | 7 h |
+| Car ownership | 0% |
 
 ### Traffic profiles and simulation results
 
@@ -395,13 +460,21 @@ Combines grid POI mobility with vehicle-family map — spatial pattern resembles
 
 ## V5 — Car Ownership 100% {#v5-car-ownership-100}
 
-Full car ownership workday variant on the same grid.
+**Narrative:** A **car-centric commuter grid** — everyone drives (`ownCarProb = 1`); bus remains for WDM internals only.
+
+**What it simulates:** 82 hosts (80 pedestrians + 2 buses), `WorkingDayMovement`, 9 h workday (`workDayLength = 32400`), 7 offices (more dispersed), 12 meeting spots, BT range 14 m, lower post-work shopping (`probGoShoppingAfterWork = 0.1–0.3`).
+
+**Expected routing behaviour:** Moderate delivery (~48% TP01), high latency (~3.5 h), **higher coverage** (~62%) than V4. Cars spread activity across more grid cells but contacts may be briefer than bus-stop mixing.
+
+**Contrast:** V4 = bus-only; V5 = **full car ownership** on identical map — modality A/B test.
 
 **Main lever:** WDM, `ownCarProb=1`
 
 | Parameter | Value |
 |-----------|-------|
 | Hosts (TP01) | 82 |
+| Workday | 9 h |
+| Car ownership | 100% |
 
 ### Traffic profiles and simulation results
 
